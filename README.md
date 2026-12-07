@@ -1,4 +1,3 @@
-# AI-Health-Assistant
 # AI Health Assistant
 ## Proje Tanıtım ve Mimari Dokümantasyonu
 
