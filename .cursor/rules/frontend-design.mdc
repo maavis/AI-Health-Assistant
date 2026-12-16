@@ -1,0 +1,41 @@
+---
+description: AI Health Assistant Front-End tasarım kalitesi kuralları — bileşen mimarisi, Tailwind CSS v4 standartları, görsel hiyerarşi ve responsive tasarım.
+globs: ["src/**/*.tsx", "src/**/*.css"]
+alwaysApply: true
+---
+
+# Front-End Design Quality Rules (Öncelik #4)
+
+Arayüz modern, güven veren, temiz, tutarlı ve uzun vadede bakımı kolay bir tasarım sistemi üzerine kurulmalıdır.
+
+## 1. Görsel Kimlik ve Renk Sistemi
+
+- Sağlık alanı için güven ve sakinlik hissi veren dengeli nötr (`slate`) ve klinik vurgu (`teal`) renk paleti korunur; durum renkleri (`amber` uyarı/planlanan, `rose`/`red` kritik hata) tutarlı anlamlarla kullanılır.
+- Hem açık hem koyu tema (`prefers-color-scheme`) eksiksiz desteklenir; tüm metinler en az `4.5:1`, büyük başlık ve UI bileşenleri en az `3:1` kontrast oranını karşılar.
+- Aşırı parlak gradyanlar, görsel gürültü ve tutarsız gölgelerden kaçınılır; net tipografi, temiz kenarlıklar ve ferah boşluklar ön planda tutulur.
+
+## 2. Tipografi ve Boşluk Hiyerarşisi
+
+- Her sayfada tam olarak bir adet `<h1>` bulunur ve başlık seviyeleri (`h1` -> `h2` -> `h3`) atlanmadan sıralanır.
+- Uzun okuma metinleri `max-w-2xl` / `max-w-prose` genişliği ile sınırlandırılarak göz yorgunluğu önlenir.
+- Boşluklar Tailwind ölçeğine (`4px` katları: `gap-4`, `p-6`, `py-12`, `space-y-5` vb.) sadık kalır; keyfi piksel değerlerinden kaçınılır.
+
+## 3. Modüler ve Tekrar Kullanılabilir Bileşen Mimarisi
+
+- Ortak arayüz yapı taşları `src/components/ui/` altında (`Card`, `Badge`, ilerleyen fazlarda `Button`, `Input`, `Alert` vb.), sayfa iskeleti bileşenleri `src/components/layout/` altında (`Container`, `Header`, `Footer`) toplanır.
+- Bileşen prop'ları katı TypeScript arayüzleriyle (`readonly` prop'lar ve açık varyant union tipleri) tanımlanır; `any` kullanılmaz.
+- Koşullu sınıf birleştirmeleri her zaman `src/lib/cn.ts` içindeki `cn()` yardımcısı üzerinden yapılır.
+- Bileşenler tek sorumluluk ilkesine uygun, okunabilir ve kolay test edilebilir boyutta tutulur.
+
+## 4. Responsive Tasarım Standartları
+
+- Tüm düzenler mobil öncelikli (`mobile-first`) yaklaşımla yazılır; `sm:`, `md:`, `lg:` kırılım noktalarıyla tablet ve masaüstüne kademeli genişletilir.
+- Hiçbir ekran boyutunda (`375px` mobil dahil) istenmeyen yatay kaydırma (`overflow-x`) oluşmamalıdır.
+- `Container` bileşeni ile sayfa içi yatay hizalama ve maksimum içerik genişliği tüm sayfalarda tutarlı tutulur.
+
+## 5. Etkileşim ve Hareket Disiplini
+
+- Tüm etkileşimli öğelerde açık `:hover`, `:focus-visible`, `:active` ve `:disabled` durumları tanımlanır.
+- Geçiş animasyonları kısa, sade ve işlevsel tutulur; `motion-reduce:transition-none` / `prefers-reduced-motion` ile hareket hassasiyetine saygı gösterilir.
+- Tailwind CSS v4 `@import "tailwindcss";` ve `@theme inline` yapısı korunur; gereksiz özel CSS yazmak yerine Tailwind yardımcı sınıfları tercih edilir.
+

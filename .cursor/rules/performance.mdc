@@ -1,0 +1,41 @@
+---
+description: AI Health Assistant performans kuralları — Server Components önceliği, paket boyutu kontrolü, veri çekimi ve Core Web Vitals standartları.
+globs: ["src/**/*", "next.config.*"]
+alwaysApply: true
+---
+
+# Performance Rules (Öncelik #2)
+
+Uygulama hem masaüstünde hem de düşük donanımlı mobil cihazlarda hızlı, akıcı ve düşük bant genişliği dostu olmalıdır.
+
+## 1. React Server Components (RSC) Önceliği
+
+- Next.js App Router bileşenleri varsayılan olarak **Server Component** yazılır.
+- `"use client"` yönergesi yalnızca tarayıcı API'si, olay dinleyicisi veya etkileşimli istemci durumu gerçekten gerektiğinde ve bileşen ağacının mümkün olan en alt yaprak (leaf) seviyesinde kullanılır.
+- Büyük veri işleme, doğrulama ve API anahtarı gerektiren tüm mantık sunucu tarafında tutulur.
+
+## 2. Bağımlılık ve İstemci Paket Boyutu (Bundle Size)
+
+- Küçük yardımcı işlemler (ör. sınıf birleştirme, basit tarih/metin biçimlendirme) için harici kütüphane eklenmez; `src/lib/` altında sıfır bağımlılıklı modüller kullanılır.
+- Ağır kütüphaneler (grafik, zengin editör vb.) yalnızca gerektiğinde ve dinamik içe aktarma (`next/dynamic`) ile yüklenir.
+- Tüm paketlerden modüler / tree-shakeable içe aktarmalar yapılır; dev barrel dosyalarından gereksiz kod çekilmez.
+
+## 3. Veri Çekimi ve Önbellekleme
+
+- Bağımsız sunucu sorguları sıralı `await` yerine `Promise.all` ile paralel yürütülerek istek şelalesi (waterfall) önlenir.
+- Veritabanı sorgularında `SELECT *` yerine yalnızca ekranda gereken sütunlar seçilir ve listeler mutlaka sayfalama / limit ile sınırlandırılır.
+- Yavaş veya bağımsız ekran blokları React `<Suspense>` sınırlarıyla sarılarak sayfanın geri kalanının anında görüntülenmesi sağlanır.
+- Akışlı AI yanıtlarında `ReadableStream` / SSE ve iptal için `AbortSignal` kullanılır.
+
+## 4. Render ve Hidrasyon Verimliliği
+
+- `useEffect` ile türetilebilecek değerler için gereksiz state oluşturulmaz; harici tarayıcı aboneliklerinde `useSyncExternalStore` tercih edilir.
+- Gereksiz yeniden render'ları önlemek için state, onu kullanan en yakın bileşene yerleştirilir.
+- Liste öğelerinde dizi indeksi yerine kararlı, benzersiz kimlik (`key`) kullanılır.
+
+## 5. Varlıklar, Fontlar ve Core Web Vitals
+
+- Hedef metrikler: `LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1`.
+- Görsellerde `next/image` ile açık genişlik/yükseklik ve uygun boyutlandırma kullanılır; yükleme iskeletleri (skeleton) gerçek içeriğin boyutuna uyumlu tutularak düzen kayması (CLS) engellenir.
+- Harici engelleyici betikler ve gereksiz üçüncü taraf ağ çağrıları eklenmez.
+

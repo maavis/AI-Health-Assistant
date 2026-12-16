@@ -1,0 +1,49 @@
+---
+description: AI Health Assistant güvenlik kuralları — gizli anahtar koruması, veri izolasyonu, girdi doğrulama, tıbbi AI güvenlik sınırları ve güvenli HTTP yapılandırması.
+globs: ["**/*"]
+alwaysApply: true
+---
+
+# Security Rules (Öncelik #1)
+
+Bu proje hassas sağlık verileri işleyeceği için güvenlik **birinci önceliktir**. Güvenliği zayıflatan hiçbir kısayol kabul edilmez.
+
+## 1. Gizli Anahtarlar ve Ortam Değişkenleri
+
+- Hiçbir API anahtarı, servis rolü anahtarı, token, şifre veya bağlantı dizesi kaynak koda, test dosyalarına, dokümantasyona veya `.env.example` dosyasına yazılmamalıdır.
+- `.env`, `.env.local` ve `.env.*.local` dosyaları her zaman `.gitignore` içinde tutulmalıdır.
+- Yalnızca tarayıcıya güvenli biçimde açılabilen genel değerlerde `NEXT_PUBLIC_` öneki kullanılır. `OPENAI_API_KEY` ve `SUPABASE_SERVICE_ROLE_KEY` gibi sunucu sırları **asla** `NEXT_PUBLIC_` öneki alamaz ve `"use client"` dosyalarında okunamaz.
+- Ortam değişkenleri kullanılmadan önce çalışma zamanında doğrulanmalı, eksik veya hatalı yapılandırmada güvenli hata verilmelidir.
+
+## 2. Kimlik Doğrulama ve Yetkilendirme (Faz 3+)
+
+- Tüm korumalı sayfalar, Route Handler'lar ve Server Action'lar sunucu tarafında oturum doğrulaması yapmalıdır.
+- Sunucu tarafında güvenilir kullanıcı kimliği için istemciden gelen `userId` alanına asla güvenilmez; kimlik her zaman sunucuda doğrulanan oturumdan (ör. Supabase `getUser()`) alınır.
+- Tüm veritabanı tablolarında **Row Level Security (RLS)** etkinleştirilmeli ve en az ayrıcalık ilkesi (`auth.uid() = user_id`) uygulanmalıdır.
+- Giriş/kayıt/şifre sıfırlama hata mesajları kayıtlı hesapların varlığını ifşa etmemelidir (account enumeration koruması).
+
+## 3. Girdi Doğrulama ve Enjeksiyon Koruması
+
+- İstemci tarafı doğrulama yalnızca UX içindir; tüm form, URL parametresi, başlık ve API gövdeleri sunucu tarafında şema ve sınır değerleriyle (tip, uzunluk, sayısal aralık) doğrulanmalıdır.
+- Kullanıcı veya yapay zeka kaynaklı hiçbir metin `dangerouslySetInnerHTML`, `innerHTML` veya güvensiz HTML işleyicileriyle DOM'a basılmamalıdır.
+- Dış URL yönlendirmelerinde açık yönlendirme (open redirect) riskini engellemek için yalnızca izin verilen göreli yollar veya doğrulanmış origin'ler kabul edilmelidir.
+- SQL sorgularında ham dize birleştirme yapılmaz; yalnızca parametreli sorgu oluşturucuları kullanılır.
+
+## 4. Sağlık Verisi Gizliliği (PHI) ve Loglama
+
+- Sağlık profili, semptom, ilaç ve sohbet içerikleri sunucu konsol loglarına, hata izleme servislerine veya URL query parametrelerine ham olarak yazılmamalıdır.
+- Kullanıcılara dönen hata mesajları genel ve anlaşılır olmalı; yığın izleri (stack trace), veritabanı şema adları veya harici API iç hataları istemciye sızdırılmamalıdır.
+
+## 5. Yapay Zekâ ve Tıbbi Güvenlik Sınırları (Faz 4+ ve Faz 7)
+
+- OpenAI API çağrıları yalnızca sunucu tarafında yapılmalı; kullanıcı bazlı hız sınırlaması (rate limiting), maksimum girdi uzunluğu ve zaman aşımı zorunlu olmalıdır.
+- Sistem talimatları ile kullanıcı girdileri kesin rollerle ayrılmalı, prompt injection girişimlerine karşı sunucu kuralları korunmalıdır.
+- Asistan kesin tıbbi teşhis koymamalı, ilaç veya doz reçete etmemelidir.
+- Önceden belirlenen **8 acil belirti kategorisi** için yapay zekâdan bağımsız, deterministik sunucu kontrolü (Faz 7) çalıştırılmalı ve acil durumda derhal Türkiye `112` / acil servise yönlendirilmelidir.
+
+## 6. Tarayıcı İzinleri, HTTP Güvenlik Başlıkları ve Bağımlılık Hijyeni
+
+- `next.config.ts` içinde `poweredByHeader: false` ve güvenlik başlıkları (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, üretimde `CSP`/`HSTS`) korunmalıdır.
+- Mikrofon (Faz 6) ve konum (Faz 8) izinleri yalnızca ilgili fazlarda, `Permissions-Policy` üzerinde yalnızca `(self)` kapsamıyla ve kullanıcı açık eylemiyle etkinleştirilmelidir; ham ses kaydı veya hassas GPS koordinatı veritabanında/loglarda kalıcı olarak saklanmamalıdır.
+- Gereksiz paket eklenmemeli; yeni her bağımlılık eklenmeden önce bakım durumu, eş bağımlılık uyumu ve `npm audit` sonucu kontrol edilmelidir.
+

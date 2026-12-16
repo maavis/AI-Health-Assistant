@@ -1,0 +1,45 @@
+---
+description: AI Health Assistant kullanıcı deneyimi (UX) kuralları — net sağlık iletişimi, erişilebilirlik, durum geri bildirimi ve mobil öncelikli akışlar.
+globs: ["src/**/*"]
+alwaysApply: true
+---
+
+# UX Rules (Öncelik #3)
+
+Sağlık alanındaki bir uygulamada kullanıcılar stresli, aceleci veya düşük teknik bilgiye sahip olabilir. Arayüz her zaman sakin, açık, öngörülebilir ve affedici olmalıdır.
+
+## 1. Açık ve Sakin Sağlık İletişimi
+
+- Arayüz metinleri sade, anlaşılır ve tutarlı Türkçe ile yazılır; gereksiz teknik veya tıbbi jargon kullanılmaz.
+- Yapay zeka özellikleri eklendiğinde tıbbi sorumluluk reddi (teşhis ve tedavi yerine geçmediği) gizlenmeden, sade ve güven verici biçimde gösterilir.
+- Acil durum uyarıları paniğe sürüklemeden, tek bakışta anlaşılır ve doğrudan eyleme yönlendirici (`112` / en yakın acil servis) olmalıdır.
+
+## 2. Tam Durum Yönetimi (Loading, Empty, Error, Success)
+
+- Her veri listesi ve ekran şu 4 durumu bilinçli olarak ele almalıdır:
+  1. **Yükleniyor (Loading):** İçerik kaymasını önleyen iskelet veya açık bekleme göstergesi.
+  2. **Boş Durum (Empty):** Ne yapabileceğini açıklayan yönlendirici mesaj ve net bir birincil eylem.
+  3. **Hata (Error):** Teknik kod göstermeden sorunu açıklayan ve "Tekrar Dene" seçeneği sunan mesaj.
+  4. **Başarı (Success):** İşlemin tamamlandığını doğrulayan net görsel geri bildirim.
+- Form gönderimlerinde buton devre dışı bırakılarak çift gönderim engellenir ve durum açıkça belirtilir.
+
+## 3. Hata Önleme ve Affedicilik
+
+- Silme veya geri alınamaz işlemler öncesinde açık onay adımı sunulur.
+- Form doğrulama hataları yalnızca üstte genel bir uyarı olarak değil, ilgili alanın hemen altında açık düzeltme yönlendirmesiyle gösterilir.
+- Ağ veya API hatasında kullanıcının yazdığı form/mesaj içeriği kaybolmadan korunur.
+
+## 4. Erişilebilirlik (WCAG 2.1 AA)
+
+- Semantik HTML5 öğeleri (`header`, `nav`, `main`, `section`, `article`, `footer`, `button`, `label`) doğru hiyerarşiyle kullanılır; tıklanabilir öğeler için `div` yerine `button` veya `a` tercih edilir.
+- Tüm form alanlarının ilişkili `<label>` etiketi, hata durumunda `aria-invalid` ve `aria-describedby` bağlantıları bulunur.
+- Tüm etkileşimli akışlar yalnızca klavye (`Tab`, `Shift+Tab`, `Enter`, `Space`, `Escape`) ile sorunsuz tamamlanabilir olmalıdır.
+- Bilgi ve durumlar hiçbir zaman yalnızca renkle iletilmez; her zaman açıklayıcı metin veya ikon etiketi eşlik eder.
+- Dinamik bildirimler ve akışlı sohbet yanıtları uygun `aria-live` bölgeleriyle ekran okuyuculara duyurulur.
+
+## 5. Mobil Öncelikli ve Bilişsel Yük Kontrolü
+
+- Her ekranda tek bir belirgin birincil aksiyon bulunur; kullanıcı gereksiz seçeneklerle yorulmaz.
+- Mobil dokunma hedefleri en az `44x44px` boyutunda ve birbirinden rahatça ayırt edilebilir mesafede tasarlanır.
+- Uzun formlar mantıksal adımlara veya bölümlere ayrılır; sayısal sağlık ölçümlerinde uygun birim ve klavye (`inputMode`) desteği sağlanır.
+
