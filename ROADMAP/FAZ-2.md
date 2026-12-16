@@ -1,6 +1,6 @@
 # FAZ 2 — Proje Altyapısı ve Geliştirme Ortamının Kurulması
 
-**Durum:** Tamamlandı (Yerel Git ve ilk commit'ler hazır; Private GitHub `origin` bağlantısı kullanıcı oluşturma/onay adımında)
+**Durum:** Tamamlandı (Yerel Git ve Private GitHub `origin` bağlantısı kuruldu; main dalı GitHub ile senkronize edildi ve teknik kontroller başarıyla tamamlandı.)
 **Ön Koşullar / Bağımlılıklar:** [FAZ-1.md](./FAZ-1.md) tamamlanmış olmalı
 **Gezinme:** [ROADMAP](./ROADMAP.md) · Önceki: [FAZ-1.md](./FAZ-1.md) · Sonraki: [FAZ-3.md](./FAZ-3.md) · [TECH_STACK](../TECH_STACK.md)
 
@@ -25,7 +25,7 @@ Next.js, React, TypeScript, Tailwind CSS, ESLint ve Supabase altyapısını haz�
 - [x] **2.4. Güvenlik başlıkları ve ortam şablonu:** `next.config.ts` (`poweredByHeader: false` ve temel HTTP başlıkları), `.env.example` (gizli anahtarsız) ve `.gitignore` (`.env`, `.env.local`, `node_modules`, `.next` dışlamaları) yapılandırması.
 - [x] **2.5. Geliştirme standartları ve README:** [README.md](../README.md), [TECH_STACK.md](../TECH_STACK.md), [AGENTS.md](../AGENTS.md) ve `.cursor/rules/` dosyalarının hazırlanması ve `npm run lint`, `npm run typecheck`, `npm run build` komutlarının doğrulanması.
 - [x] **2.6. Supabase temel altyapı hazırlığı:** `@supabase/supabase-js@2.120.0` ve `@supabase/ssr@0.12.7` paketlerinin kurulması, `src/lib/supabase/` (`env.ts`, `client.ts`, `server.ts`) istemci/sunucu yardımcılarının ve ortam değişkeni doğrulamasının eklenmesi, [TECH_STACK.md](../TECH_STACK.md) sürüm kaydının güncellenmesi.
-- [x] **2.7. Git ve GitHub deposu kurulumu:** Yerel Git deposu (`main`) başlatıldı, `user.name` / `user.email` yapılandırıldı, `.gitignore` ve 44 dosyalık gizli anahtar/PHI taraması (`SECRET_SCAN_OK`) doğrulandı ve Conventional Commits standardıyla ilk yerel commit'ler alındı. Private GitHub uzak deposu bağlantısı ve `git push` kullanıcı onayıyla gerçekleştirilmek üzere hazırlandı.
+- [x] **2.7. Git ve GitHub deposu kurulumu:** Yerel Git deposu (`main`) başlatıldı, `user.name` / `user.email` yapılandırıldı, `.gitignore` ve 44 dosyalık gizli anahtar/PHI taraması (`SECRET_SCAN_OK`) doğrulandı. Conventional Commits standardıyla commit'ler alındı. Private GitHub deposu `origin` olarak bağlandı ve `main` dalı GitHub'a gönderildi. `git fetch origin` ve `git status -sb` ile yerel ve uzak deponun `cdc8874` commit'inde senkronize olduğu doğrulandı.
 
 ## Kullanılacak Teknolojiler
 
@@ -81,4 +81,4 @@ Next.js, React, TypeScript, Tailwind CSS, ESLint ve Supabase altyapısını haz�
 - **Gizli Bilgi ve `.gitignore` Taraması:** 44 aday dosya tarandı (`SECRET_SCAN_OK`: 0 gizli anahtar, 0 yasaklı `.env` dosyası); `git check-ignore -v` ile `.env`, `.env.local`, `node_modules` ve `.next` dışlamaları doğrulandı.
 - **Supabase Ortam Duman Testi (`SUPABASE_ENV_SMOKE_OK`):** Eksik ve geçersiz (`javascript:`) URL'ler güvenli biçimde reddedildi; geçerli `https://` yapılandırması doğrulandı.
 - **Kod Kalitesi ve Derleme:** `npm run lint` (`EXIT=0`), `npm run typecheck` (`EXIT=0`), `npm run build` (`EXIT=0`, Next.js `16.5.0` Turbopack).
-- **Git / GitHub Durumu:** Yerel `main` dalında Conventional Commits ile ilk commit'ler alındı; `AGENTS.md` kuralı gereği kullanıcı Private GitHub reposunu oluşturup URL paylaştıktan sonra `origin` bağlanıp `git push -u origin main` çalıştırılacaktır.
+- **Git / GitHub Durumu:** Private GitHub deposu `origin` olarak bağlandı ve `main` dalı GitHub'a gönderildi; `git fetch origin` ve `git status -sb` ile yerel ve uzak deponun `cdc8874` commit'inde senkronize olduğu doğrulandı.
