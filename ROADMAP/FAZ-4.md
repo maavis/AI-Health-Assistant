@@ -1,6 +1,6 @@
 # FAZ 4 — Yapay Zekâ Entegrasyonu ve Sağlık Asistanı Motoru
 
-**Durum:** Planlandı
+**Durum:** Kod & SQL Göçü Tamamlandı (Canlı `OPENAI_API_KEY` ve Supabase göç testi bekleniyor)
 **Ön Koşullar / Bağımlılıklar:** [FAZ-3.md](./FAZ-3.md) tamamlanmış olmalı
 **Gezinme:** [ROADMAP](./ROADMAP.md) · Önceki: [FAZ-3.md](./FAZ-3.md) · Sonraki: [FAZ-5.md](./FAZ-5.md) · [TECH_STACK](../TECH_STACK.md)
 
@@ -18,21 +18,21 @@ OpenAI API'yi yalnızca sunucu tarafında güvenli biçimde entegre ederek; tıb
 
 ## Açıklamalı TODO Listesi
 
-- [ ] **4.1. OpenAI SDK kurulumu:** Resmi `openai` paketinin kurulması, `OPENAI_API_KEY` sunucu ortam doğrulaması ve [TECH_STACK.md](../TECH_STACK.md) dosyasının güncellenmesi.
-- [ ] **4.2. Sohbet veritabanı şeması:** `chat_sessions` ve `chat_messages` tablolarının tarih/oturum indeksleri ve kullanıcı bazlı RLS politikalarıyla eklenmesi.
-- [ ] **4.3. Sistem talimatları ve güvenli yanıt sınırları:** Kesin tanı koymayan, ilaç/doz önermeyen, belirsiz durumlarda açıklayıcı takip soruları soran ve hekime danışmayı hatırlatan Türkçe sistem isteminin tasarlanması.
-- [ ] **4.4. Bağlam yönetimi ve PII minimizasyonu:** Yalnızca gerekli sağlık bağlamını (yaş aralığı, bilinen alerji/kronik durum özeti) kimlik bilgileri olmadan modele ileten ve uzun geçmişi pencereleyen bağlam oluşturucunun yazılması.
-- [ ] **4.5. Hatalı yönlendirme ve prompt injection koruması:** Sistem/kullanıcı rol ayrımı, çıktı güvenliği filtreleri ve zararlı/kapsam dışı taleplerde güvenli red yanıt mekanizmasının kurulması.
-- [ ] **4.6. Akışlı API uç noktası:** Oturum kontrolü, şema doğrulaması, kullanıcı bazlı rate-limit, `AbortSignal` iptal desteği ve akışlı (`ReadableStream`) yanıt üreten `/api/assistant/chat` rotasının geliştirilmesi.
-- [ ] **4.7. Motor doğrulaması ve faz kapanışı:** Güvenlik sınır testleri, hata/zaman aşımı simülasyonları ve `npm run lint`, `npm run typecheck`, `npm run build` onayının kaydedilmesi.
+- [x] **4.1. OpenAI SDK kurulumu:** Resmi `openai@7.80.0` paketinin kurulması, sunucu tarafı ortam doğrulaması ([src/lib/ai/env.ts](../src/lib/ai/env.ts), [src/lib/ai/client.ts](../src/lib/ai/client.ts)) ve [TECH_STACK.md](../TECH_STACK.md) dosyasının güncellenmesi.
+- [x] **4.2. Sohbet veritabanı şeması:** [supabase/migrations/202612210001_phase4_chat_sessions_and_messages.sql](../supabase/migrations/202612210001_phase4_chat_sessions_and_messages.sql) içinde `chat_sessions` ve `chat_messages` tablolarının indeksler, oturum dokunma tetikleyicisi, `FORCE ROW LEVEL SECURITY` ve kullanıcı/oturum sahipliği RLS politikalarıyla eklenmesi; [src/types/database.ts](../src/types/database.ts) güncellemesi.
+- [x] **4.3. Sistem talimatları ve güvenli yanıt sınırları:** [src/lib/ai/prompts.ts](../src/lib/ai/prompts.ts) içinde kesin tanı/reçete koymayan, takip soruları soran ve tıbbi sorumluluk reddini koruyan Türkçe sistem isteminin tasarlanması.
+- [x] **4.4. Bağlam yönetimi ve PII minimizasyonu:** [src/lib/ai/context.ts](../src/lib/ai/context.ts) içinde `full_name`/`email`/`user_id` dışlayan, serbest metin notlarından T.C. kimlik/telefon/e-posta maskeleyen sağlık bağlamı ve pencerelemeli mesaj geçmişi oluşturucusunun yazılması.
+- [x] **4.5. Hatalı yönlendirme ve prompt injection koruması:** [src/lib/ai/guardrails.ts](../src/lib/ai/guardrails.ts) içinde OpenAI çağrısı öncesi deterministik prompt injection/gizli anahtar sızdırma/zararlı talep engellemesi ve HTML çıktı temizleyicisinin kurulması.
+- [x] **4.6. Akışlı API uç noktası:** [src/app/api/assistant/chat/route.ts](../src/app/api/assistant/chat/route.ts), [src/lib/ai/chatService.ts](../src/lib/ai/chatService.ts), [src/lib/validations/chat.ts](../src/lib/validations/chat.ts) ve [src/types/chat.ts](../src/types/chat.ts) ile `getUser()` doğrulamalı, kullanıcı bazlı rate-limitli, `store: false`, `AbortSignal` + 30s zaman aşımına sahip SSE akışlı uç noktanın geliştirilmesi.
+- [x] **4.7. Motor doğrulaması ve faz kapanışı:** Güvenlik sınırları, PII maskeleme, prompt injection, rate-limit, SQL RLS statik denetimi ve `npm run lint`, `npm run typecheck`, `npm run build` doğrulamalarının tamamlanıp kaydedilmesi.
 
 ## Kullanılacak Teknolojiler
 
 - **Next.js** `16.5.0` (App Router, Streaming Route Handlers)
 - **TypeScript** `6.0.3` (`strict` mode)
-- **OpenAI API** (`openai` SDK — Faz 4'te kurulacak, yalnızca sunucu tarafı)
+- **OpenAI API** (`openai@7.80.0` — Kuruldu, yalnızca sunucu tarafı, `store: false`)
 - **Supabase PostgreSQL & Auth** ([FAZ-3.md](./FAZ-3.md) altyapısı)
-- **Zod** (İstek gövdesi ve yapılandırılmış çıktı doğrulaması)
+- **Zod** `4.6.7` (İstek gövdesi ve sınır doğrulaması)
 
 ## Güvenlik Gereksinimleri
 
@@ -77,3 +77,10 @@ OpenAI API'yi yalnızca sunucu tarafında güvenli biçimde entegre ederek; tıb
 - Faz 4 TODO maddelerinin tamamının `- [x]` olarak işaretlenmesi.
 - Güvenlik ve tıbbi sınır test kayıtlarının eklenmesi ve [TECH_STACK.md](../TECH_STACK.md) sürüm güncellemesi.
 - `npm run lint`, `npm run typecheck` ve `npm run build` komutlarının sıfır hata ile geçmesi.
+
+## Doğrulama Sonuçları ve Test Kayıtları
+
+- **Tarih:** 2026-12-21
+- **Güvenlik, Guardrail, PII ve SQL RLS Denetimi (`FAZ4_ENGINE_AUDIT_OK`):** Zod sohbet sınırları, TR/EN prompt injection ve API anahtarı sızdırma reddi, zararlı/kriz güvenlik engeli, PII minimizasyonu (T.C. kimlik/e-posta/telefon maskeleme), pencerelemeli bağlam bütçesi, HTML çıktı temizliği, kullanıcı bazlı rate-limit, `chat_sessions`/`chat_messages` RLS + sahiplik denetimi ve 15 paketin `TECH_STACK.md` uyumu doğrulandı.
+- **Kod Kalitesi ve Derleme:** `npm run lint` (`EXIT=0`), `npm run typecheck` (`EXIT=0`), `npm run build` (`EXIT=0` — `/api/assistant/chat` dinamik Route Handler derlendi), `npm audit` (`0 vulnerabilities`).
+- **Canlı Ortam Notu:** `.env.local` içine `OPENAI_API_KEY` eklendiğinde ve Faz 3 + Faz 4 SQL göçleri Supabase SQL Editor'da çalıştırıldığında canlı akışlı yanıtlar anında devreye girecektir.

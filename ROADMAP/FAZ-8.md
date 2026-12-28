@@ -1,6 +1,6 @@
 # FAZ 8 — Konum Tabanlı Sağlık Kuruluşu Bulma
 
-**Durum:** Planlandı
+**Durum:** Tamamlandı
 **Ön Koşullar / Bağımlılıklar:** [FAZ-2.md](./FAZ-2.md) ve [FAZ-7.md](./FAZ-7.md) tamamlanmış olmalı
 **Gezinme:** [ROADMAP](./ROADMAP.md) · Önceki: [FAZ-7.md](./FAZ-7.md) · Sonraki: [FAZ-9.md](./FAZ-9.md) · [TECH_STACK](../TECH_STACK.md)
 
@@ -19,19 +19,19 @@ Kullanıcının açık izniyle konum bilgisini alarak yakındaki hastaneleri, ac
 
 ## Açıklamalı TODO Listesi
 
-- [ ] **8.1. İzin politikası ve harita paketi seçimi:** `next.config.ts` içinde `geolocation=(self)` ayarının güncellenmesi, hafif/uyumlu harita paketinin kurulması ve [TECH_STACK.md](../TECH_STACK.md) dosyasının güncellenmesi.
-- [ ] **8.2. Sunucu tarafı sağlık kuruluşu arama API'si:** Enlem/boylam aralıklarını (`lat: -90..90`, `lng: -180..180`), yarıçap ve kategori filtresini Zod ile doğrulayan, rate-limit ve kısa süreli önbellekleme uygulayan `/api/facilities/nearby` uç noktasının yazılması.
-- [ ] **8.3. İzin tabanlı konum hook'u:** `src/hooks/useGeolocation.ts` modülünün açık kullanıcı eylemiyle konum isteme, zaman aşımı ve izin reddi durumlarını yöneterek geliştirilmesi.
-- [ ] **8.4. Harita ve erişilebilir liste bileşeni:** Kod bölünmüş (`next/dynamic`, `ssr: false`) harita görünümü, kuruluş işaretçileri, kategori filtreleri (Acil Servis, Hastane, Aile Sağlığı Merkezi, Eczane) ve klavye erişimli liste görünümünün oluşturulması.
-- [ ] **8.5. Manuel konum yedeği ve acil akış bağlantısı:** Konum izni reddedildiğinde manuel il/ilçe seçimi ile arama desteğinin ve [FAZ-7.md](./FAZ-7.md) acil kartından doğrudan acil servis filtreli yönlendirmenin eklenmesi.
-- [ ] **8.6. Doğrulama ve faz kapanışı:** Konum izin/red senaryoları, koordinat doğrulama testleri ve `npm run lint`, `npm run typecheck`, `npm run build` onayının kaydedilmesi.
+- [x] **8.1. İzin politikası ve harita paketi seçimi:** [next.config.ts](../next.config.ts) içinde `Permissions-Policy: camera=(), microphone=(self), geolocation=(self)` güncellendi, `leaflet@1.9.4` ve `@types/leaflet@1.9.23` kuruldu ve [TECH_STACK.md](../TECH_STACK.md) `package-lock.json` ile senkronize edildi.
+- [x] **8.2. Sunucu tarafı sağlık kuruluşu arama API'si:** [src/app/api/facilities/nearby/route.ts](../src/app/api/facilities/nearby/route.ts), [src/lib/validations/facilities.ts](../src/lib/validations/facilities.ts), [src/lib/facilities/distance.ts](../src/lib/facilities/distance.ts) ve [src/lib/facilities/overpass.ts](../src/lib/facilities/overpass.ts) ile Zod doğrulamalı (`lat`, `lng`, `radius`, `category`), Haversine mesafeli, katı `emergency=yes` doğrulamalı, kaba ızgara önbellekli ve rate-limitli canlı OpenStreetMap Overpass uç noktası geliştirildi.
+- [x] **8.3. İzin tabanlı konum hook'u:** [src/hooks/useGeolocation.ts](../src/hooks/useGeolocation.ts) açık kullanıcı tıklamasıyla çalışan, izin reddi/zaman aşımı/desteklenmeyen tarayıcı durumlarını yöneten ve koordinat saklamayan/loglamayan yapıda yazıldı.
+- [x] **8.4. Harita ve erişilebilir liste bileşeni:** Kod bölünmüş (`next/dynamic`, `ssr: false`) [FacilitiesMapCanvas.tsx](../src/components/facilities/FacilitiesMapCanvas.tsx), [MapErrorBoundary.tsx](../src/components/facilities/MapErrorBoundary.tsx), [FacilityListCard.tsx](../src/components/facilities/FacilityListCard.tsx), [FacilitiesFinder.tsx](../src/components/facilities/FacilitiesFinder.tsx) ve [src/app/facilities/page.tsx](../src/app/facilities/page.tsx) geliştirildi.
+- [x] **8.5. Manuel konum yedeği ve acil akış bağlantısı:** [src/lib/facilities/turkeyLocations.ts](../src/lib/facilities/turkeyLocations.ts) ile manuel İl/İlçe seçimi eklendi ve [ChatWorkspaceWithEmergency.tsx](../src/components/chat/ChatWorkspaceWithEmergency.tsx) üzerinden Faz 7 `EmergencyAlertCard` bileşenine `/facilities?category=emergency` bağlantısı bağlandı.
+- [x] **8.6. Doğrulama ve faz kapanışı:** Koordinat doğrulama, Haversine mesafe, katı `emergency=yes` filtreleme, manuel il/ilçe, harita hata sınırı, `npm run lint`, `npm run typecheck`, `npm run build` ve `npm audit` doğrulamaları tamamlanıp kaydedildi.
 
 ## Kullanılacak Teknolojiler
 
 - **Next.js** `16.5.0` (App Router, `next/dynamic`, Route Handlers)
 - **React** `19.3.1` & **TypeScript** `6.0.3` & **Tailwind CSS** `4.3.5`
 - **Tarayıcı Geolocation API** (Yerleşik API — açık kullanıcı izniyle)
-- **Harita ve Yerel Sağlık Kuruluşu Servisi** (Örn. Leaflet + OpenStreetMap / Overpass veya kullanıcı seçimine göre Google Maps API — Faz 8'de kurulup [TECH_STACK.md](../TECH_STACK.md) içine işlenecek)
+- **Leaflet** `1.9.4` (`@types/leaflet@1.9.23`) + **OpenStreetMap / Overpass API** (Canlı veri, API anahtarsız, `next/dynamic` ile kod bölünmüş)
 
 ## Güvenlik Gereksinimleri
 
@@ -77,3 +77,9 @@ Kullanıcının açık izniyle konum bilgisini alarak yakındaki hastaneleri, ac
 - Faz 8 TODO maddelerinin tamamının `- [x]` olarak işaretlenmesi.
 - Harita/konum entegrasyonu ve gizlilik doğrulama sonuçlarının kaydedilmesi.
 - [TECH_STACK.md](../TECH_STACK.md) güncellemesi ve `npm run lint`, `npm run typecheck`, `npm run build` onayı.
+
+## Doğrulama Sonuçları ve Test Kayıtları
+
+- **Tarih:** 2026-12-21
+- **Faz 8 Konum, Mesafe, Filtreleme ve Güvenlik Denetimi (`FAZ8_FACILITIES_AUDIT_OK`):** Zod koordinat/yarıçap sınır doğrulaması, Haversine mesafe hesabı (Kadıköy–Beşiktaş referans testi), katı `emergency=yes` doğrulaması (etiketsiz hastane ve eczane dışlandı), manuel Türkiye il/ilçe yedeği, `Permissions-Policy: geolocation=(self)`, `next/dynamic` (`ssr: false`) + `MapErrorBoundary` + `tileerror` yedeği, `POST` gizliliği, Faz 7 `EmergencyAlertCard` bağlantısı, sıfır koordinat saklama/loglama ve 17 paketin `TECH_STACK.md` uyumu doğrulandı.
+- **Kod Kalitesi, Derleme ve Güvenlik Taraması:** `npm run lint` (`EXIT=0`, 0 hata, 0 uyarı), `npm run typecheck` (`EXIT=0`), `npm run build` (`EXIT=0` — `/facilities` ve `/api/facilities/nearby` derlendi), `npm audit` (`found 0 vulnerabilities`).

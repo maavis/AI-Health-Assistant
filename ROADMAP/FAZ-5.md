@@ -1,6 +1,6 @@
 # FAZ 5 — Akıllı Sohbet Arayüzü ve Kullanıcı Etkileşimi
 
-**Durum:** Planlandı
+**Durum:** Tamamlandı (Kod ve doğrulamalar hazır; canlı sohbet testi Supabase göçleri ve `OPENAI_API_KEY` ile yapılır)
 **Ön Koşullar / Bağımlılıklar:** [FAZ-4.md](./FAZ-4.md) tamamlanmış olmalı
 **Gezinme:** [ROADMAP](./ROADMAP.md) · Önceki: [FAZ-4.md](./FAZ-4.md) · Sonraki: [FAZ-6.md](./FAZ-6.md) · [TECH_STACK](../TECH_STACK.md)
 
@@ -18,13 +18,13 @@ Kullanıcının sağlık şikâyetlerini yazılı olarak kolayca iletebildiği, 
 
 ## Açıklamalı TODO Listesi
 
-- [ ] **5.1. Sohbet sayfa iskeleti ve rota yapısı:** Korumalı `/chat` ve `/chat/[sessionId]` rotalarının Server Component veri yükleme ve `<Suspense>` sınırlarıyla kurulması.
-- [ ] **5.2. Mesaj listesi ve akışlı yanıt bileşeni:** Kullanıcı ve asistan mesaj baloncuklarının güvenli metin işleme (XSS korumalı, ham HTML'siz) ve akışlı güncelleme desteğiyle geliştirilmesi.
-- [ ] **5.3. Mesaj giriş çubuğu ve etkileşim:** Çok satırlı metin alanı (`Enter` gönder, `Shift+Enter` yeni satır), karakter sınırı göstergesi, gönder/durdur butonları ve [FAZ-6.md](./FAZ-6.md) mikrofon butonu için temiz genişletme noktası eklenmesi.
-- [ ] **5.4. Sohbet geçmişi ve oturum yönetimi:** Kullanıcının geçmiş sohbet oturumlarını listeleme, seçme, yeni sohbet başlatma ve onaylı silme akışlarının eklenmesi.
-- [ ] **5.5. Durum yönetimi ve tıbbi uyarı:** Yüklenme göstergesi, boş sohbet örnek şikâyet önerileri, hata anında kullanıcı mesajını koruyan "Tekrar Dene" akışı ve kalıcı tıbbi sorumluluk reddi şeridinin eklenmesi.
-- [ ] **5.6. Mobil uyumluluk ve erişilebilirlik:** Mobilde sanal klavye uyumu, kenar çekmece navigasyonu, `aria-live="polite"` ve klavye odak yönetiminin tamamlanması.
-- [ ] **5.7. Doğrulama ve faz kapanışı:** Etkileşim, responsive görünüm ve `npm run lint`, `npm run typecheck`, `npm run build` testlerinin kaydedilmesi.
+- [x] **5.1. Sohbet sayfa iskeleti ve rota yapısı:** Korumalı `/chat` ([src/app/chat/page.tsx](../src/app/chat/page.tsx)), `/chat/[sessionId]` ([src/app/chat/[sessionId]/page.tsx](../src/app/chat/[sessionId]/page.tsx)), `<Suspense>` sınırları, [ChatWorkspaceServer.tsx](../src/components/chat/ChatWorkspaceServer.tsx) ve [ChatSkeleton.tsx](../src/components/chat/ChatSkeleton.tsx) iskeletlerinin kurulması.
+- [x] **5.2. Mesaj listesi ve akışlı yanıt bileşeni:** `React.memo` ile optimize edilmiş, `dangerouslySetInnerHTML` içermeyen güvenli metin ayrıştırıcılı ([src/lib/chat/format.ts](../src/lib/chat/format.ts)) [ChatMessageBubble.tsx](../src/components/chat/ChatMessageBubble.tsx) ve UTF-8 güvenli SSE akış ayrıştırıcısının ([src/lib/chat/sse.ts](../src/lib/chat/sse.ts)) geliştirilmesi.
+- [x] **5.3. Mesaj giriş çubuğu ve etkileşim:** [ChatComposer.tsx](../src/components/chat/ChatComposer.tsx) içinde otomatik büyüyen çok satırlı giriş (`Enter` gönder, `Shift+Enter` yeni satır), `2000` karakter sayacı, Gönder/Durdur butonları ve [FAZ-6.md](./FAZ-6.md) mikrofon butonu için `leadingAction` genişletme yuvasının eklenmesi.
+- [x] **5.4. Sohbet geçmişi ve oturum yönetimi:** [ChatSessionSidebar.tsx](../src/components/chat/ChatSessionSidebar.tsx) ve sunucu doğrulamalı [deleteChatSessionAction](../src/lib/chat/actions.ts) ile oturum listeleme, aktif oturum vurgusu (`aria-current="page"`), yeni sohbet başlatma ve 2 adımlı onaylı silme akışlarının eklenmesi.
+- [x] **5.5. Durum yönetimi ve tıbbi uyarı:** [ChatWorkspace.tsx](../src/components/chat/ChatWorkspace.tsx) ve [MedicalDisclaimerBanner.tsx](../src/components/chat/MedicalDisclaimerBanner.tsx) içinde kalıcı tıbbi sorumluluk reddi, 4 örnek başlangıç şikâyeti, `AbortController` ile akış durdurma, hata anında mesajı koruyan "Tekrar Dene" akışı, akıllı kaydırma ve [FAZ-7.md](./FAZ-7.md) `emergencyBannerSlot` yuvasının eklenmesi.
+- [x] **5.6. Mobil uyumluluk ve erişilebilirlik:** Mobil çekmece navigasyonu (`Escape` kapanışı), `44x44px` dokunma hedefleri, `aria-live="polite"`, `max-w-prose` satır genişliği ve [Header.tsx](../src/components/layout/Header.tsx) / [page.tsx](../src/app/page.tsx) gezinme bağlantılarının tamamlanması.
+- [x] **5.7. Doğrulama ve faz kapanışı:** SSE parça birleştirme, XSS/HTML güvenliği, `dangerouslySetInnerHTML` sıfır kullanım denetimi ve `npm run lint`, `npm run typecheck`, `npm run build` doğrulamalarının tamamlanıp kaydedilmesi.
 
 ## Kullanılacak Teknolojiler
 
@@ -78,3 +78,9 @@ Kullanıcının sağlık şikâyetlerini yazılı olarak kolayca iletebildiği, 
 - Faz 5 TODO maddelerinin tamamının `- [x]` olarak işaretlenmesi.
 - Responsive ve erişilebilirlik test sonuçlarının kaydedilmesi.
 - `npm run lint`, `npm run typecheck` ve `npm run build` komutlarının sıfır hata ile geçmesi.
+
+## Doğrulama Sonuçları ve Test Kayıtları
+
+- **Tarih:** 2026-12-21
+- **Faz 5 Güvenlik ve İşlev Denetimi (`FAZ5_CHAT_UI_AUDIT_OK`):** UTF-8 Türkçe çok baytlı SSE parça birleştirme, ham HTML/XSS metinlerinin güvenli düz metin olarak ayrıştırılması, tüm `src/` genelinde sıfır `dangerouslySetInnerHTML` kullanımı, Faz 6 (`composerLeadingSlot`/`leadingAction`) ve Faz 7 (`emergencyBannerSlot`) genişletme yuvalarının varlığı doğrulandı.
+- **Kod Kalitesi ve Derleme:** `npm run lint` (`EXIT=0`), `npm run typecheck` (`EXIT=0`), `npm run build` (`EXIT=0` — `/chat` ve `/chat/[sessionId]` dinamik rotaları derlendi).

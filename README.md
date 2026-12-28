@@ -4,7 +4,7 @@ AI Health Assistant, kullanıcıların sağlık şikâyetlerini daha anlaşılı
 
 > **Tıbbi Sorumluluk Reddi:** AI Health Assistant bir **teşhis veya tedavi sistemi değildir**; hiçbir durumda bir hekimin veya sağlık kuruluşunun yerini almaz. Uygulama yalnızca destekleyici genel ön bilgilendirme sağlamayı, doktor görüşmesine hazırlığı kolaylaştırmayı ve acil durumlarda profesyonel sağlık hizmetlerine (`112`) yönlendirmeyi amaçlar.
 
-> **Proje Durumu:** **Faz 1** (Proje Analizi ve Gereksinimler) ve **Faz 2** (Proje Altyapısı ve Geliştirme Ortamı — Next.js `16.5.0`, React `19.3.1`, TypeScript `6.0.3` `strict`, Tailwind CSS `4.3.5`, ESLint `9.39.5`, Supabase SDK temel modülleri ve yerel Git) tamamlanmıştır. Kimlik doğrulama, veritabanı şeması, yapay zekâ sohbeti, sesli giriş, 8 kategorili acil durum kontrolü, konum tabanlı sağlık kuruluşu bulma ve şikâyet raporlama özellikleri **henüz geliştirilmemiş olup** [10 Fazlık Yol Haritası](#5-yol-haritası-ve-proje-dokümantasyonu) kapsamında **Faz 3–10** aşamalarında aşamalı olarak geliştirilecektir.
+> **Proje Durumu:** **Faz 1–2** tamamlanmıştır. **Faz 3** (Supabase Auth/RLS ve `/profile`), **Faz 4** (`openai@7.80.0` asistan motoru), **Faz 5** (`/chat`), **Faz 6** (Türkçe sesli giriş ve NLP), **Faz 7** (8 kategorili AI-bağımsız `112` acil kontrol), **Faz 8** (konum tabanlı `/facilities` harita/liste) ve **Faz 9** (`health_reports` SQL/RLS göçü, sohbetten rapor taslağı, `/dashboard` paneli ve yazdırılabilir `/reports/[id]` detay ekranı) kod olarak geliştirilmiştir (canlı Supabase SQL göçleri ve canlı RLS testleri kullanıcı ortamında doğrulama beklemektedir). **Faz 10** (otomatik test paketi, güvenlik/performans denetimi, CI/CD ve Vercel yayını) sıradaki fazdır.
 
 ---
 
@@ -58,12 +58,12 @@ Aşağıdaki tablo projenin çekirdek altyapısı ile planlanan sistem modüller
 | Modül | Açıklama | Durum | Hedef Faz |
 | --- | --- | --- | --- |
 | **Temel Web ve SDK Altyapısı** | Next.js App Router, strict TypeScript, Tailwind CSS, ESLint, HTTP güvenlik başlıkları ve Supabase SSR/Browser istemci yardımcıları. | Tamamlandı | [Faz 2](./ROADMAP/FAZ-2.md) |
-| **Kullanıcı Yönetimi ve Güvenlik** | Supabase Authentication ile kayıt, giriş, oturum yönetimi, korumalı sayfalar ve PostgreSQL Row Level Security (RLS) politikaları. | Planlandı | [Faz 3](./ROADMAP/FAZ-3.md) |
-| **Yapay Zekâ Destekli Sağlık Asistanı** | Kullanıcıların şikâyetlerini doğal dilde aktarabildiği, OpenAI API tabanlı güvenli sohbet motoru ve akışlı sohbet arayüzü. | Planlandı | [Faz 4](./ROADMAP/FAZ-4.md) – [Faz 5](./ROADMAP/FAZ-5.md) |
-| **Sesli Şikâyet Girişi** | Web Speech API (`tr-TR`) ile Türkçe sesli anlatımların metne dönüştürülmesi ve NLP metin temizleme adımı. | Planlandı | [Faz 6](./ROADMAP/FAZ-6.md) |
-| **Güvenlik ve Acil Durum Kontrolleri** | Önceden tanımlanmış **8 acil belirti kategorisini** yapay zekâdan bağımsız değerlendiren deterministik kontrol motoru ve Türkiye `112` Acil Çağrı Merkezi yönlendirmesi. | Planlandı | [Faz 7](./ROADMAP/FAZ-7.md) |
-| **Sağlık Kuruluşu Bulma** | Kullanıcı iznine bağlı konum servisleri (ve manuel il/ilçe yedeği) ile yakındaki hastanelerin, acil servislerin, sağlık ocaklarının ve eczanelerin harita ve listede gösterilmesi. | Planlandı | [Faz 8](./ROADMAP/FAZ-8.md) |
-| **Doktor Görüşmesi Raporları ve Geçmiş** | Kimlik doğrulama ve RLS ile korunan etkileşim geçmişi ile tıbbi teşhis içermeyen, doktor görüşmesine yardımcı düzenli şikâyet raporları. | Planlandı | [Faz 9](./ROADMAP/FAZ-9.md) |
+| **Kullanıcı Yönetimi ve Güvenlik** | Supabase Authentication ile kayıt, giriş, oturum yönetimi, korumalı sayfalar ve PostgreSQL Row Level Security (RLS) politikaları. | Kod & SQL Hazır | [Faz 3](./ROADMAP/FAZ-3.md) |
+| **Yapay Zekâ Destekli Sağlık Asistanı** | Sunucu tarafı OpenAI API güvenli asistan motoru (Faz 4) ve mobil uyumlu akışlı sohbet arayüzü `/chat` (Faz 5). | Kod & SQL Hazır | [Faz 4](./ROADMAP/FAZ-4.md) – [Faz 5](./ROADMAP/FAZ-5.md) |
+| **Sesli Şikâyet Girişi** | Web Speech API (`tr-TR`) ile Türkçe sesli anlatımların metne dönüştürülmesi, NLP metin temizleme ve kullanıcı onaylı metin kutusu aktarımı. | Tamamlandı | [Faz 6](./ROADMAP/FAZ-6.md) |
+| **Güvenlik ve Acil Durum Kontrolleri** | Önceden tanımlanmış **8 acil belirti kategorisini** yapay zekâdan bağımsız değerlendiren deterministik kontrol motoru (`src/lib/emergency/`) ve Türkiye `112` Acil Çağrı Merkezi yönlendirmesi. | Tamamlandı | [Faz 7](./ROADMAP/FAZ-7.md) |
+| **Sağlık Kuruluşu Bulma** | Açık izinli Geolocation API (ve manuel Türkiye il/ilçe yedeği), canlı OpenStreetMap Overpass `/api/facilities/nearby`, katı `emergency=yes` doğrulaması ve kod bölünmüş Leaflet harita/liste (`/facilities`). | Tamamlandı | [Faz 8](./ROADMAP/FAZ-8.md) |
+| **Doktor Görüşmesi Raporları ve Geçmiş** | `health_reports` SQL/RLS şeması, sohbetten onaylı taslak oluşturma, `/dashboard` paneli, arama/filtreleme ve `@media print` yazdırılabilir `/reports/[id]` detay görünümü. | Kod & SQL Hazır | [Faz 9](./ROADMAP/FAZ-9.md) |
 
 ---
 
@@ -134,14 +134,14 @@ Sağlık verileri özel nitelikli hassas veriler olduğundan veri güvenliği ve
 - **TypeScript** `6.0.3` (`strict` mode aktif)
 - **Tailwind CSS** `4.3.5` (`@tailwindcss/postcss` `4.3.5`)
 - **ESLint** `9.39.5` (`eslint-config-next` `16.5.0`)
-- **Supabase SDK** (`@supabase/supabase-js` `2.120.0`, `@supabase/ssr` `0.12.7`) — temel istemci/sunucu yardımcıları hazır
+- **Supabase SDK** (`@supabase/supabase-js` `2.120.0`, `@supabase/ssr` `0.12.7`) — istemci, sunucu ve `proxy.ts` oturum yardımcıları hazır
+- **Zod** `4.6.7` — sunucu ve form doğrulama şemaları
+- **OpenAI SDK** (`openai` `7.80.0`) — yalnızca sunucu tarafında çalışan akışlı sağlık asistanı motoru (`store: false`)
+- **Web Speech API** (Tarayıcı yerleşik `tr-TR`) — `useSpeechRecognition` ve sıfır bağımlılıklı Türkçe NLP metin temizleme (Faz 6)
+- **Leaflet** `1.9.4` (`@types/leaflet` `1.9.23`) + **Geolocation API & OpenStreetMap Overpass** — kod bölünmüş canlı sağlık kuruluşu haritası ve listesi (Faz 8)
 
 ### 4.2. İlerleyen Fazlarda Entegre Edilecek Teknolojiler (Planlanan)
 
-- **Supabase PostgreSQL, Auth & RLS + Zod** *(Faz 3 — Veritabanı şeması, oturum yönetimi ve doğrulama)*
-- **OpenAI API** *(Faz 4 — Sunucu tarafı akışlı sağlık asistanı motoru)*
-- **Web Speech API** *(Faz 6 — Tarayıcı üzerinden Türkçe sesli şikâyet girişi)*
-- **Geolocation API & Harita Katmanı** *(Faz 8 — Konum tabanlı sağlık kuruluşu bulma)*
 - **Vitest, Playwright, GitHub Actions & Vercel** *(Faz 10 — Test otomasyonu, CI ve canlı yayın)*
 
 `package.json` ve `package-lock.json` üzerinden doğrulanan tüm paket sürümleri için [TECH_STACK.md](./TECH_STACK.md) dosyasına bakın.
@@ -165,14 +165,14 @@ Sağlık verileri özel nitelikli hassas veriler olduğundan veri güvenliği ve
 | --- | --- | --- | --- |
 | **Faz 1** | Proje Analizi ve Gereksinimlerin Belirlenmesi | Tamamlandı | [FAZ-1.md](./ROADMAP/FAZ-1.md) |
 | **Faz 2** | Proje Altyapısı ve Geliştirme Ortamının Kurulması | Tamamlandı | [FAZ-2.md](./ROADMAP/FAZ-2.md) |
-| **Faz 3** | Veritabanı, Kullanıcı Yönetimi ve Güvenlik | Sıradaki Faz | [FAZ-3.md](./ROADMAP/FAZ-3.md) |
-| **Faz 4** | Yapay Zekâ Entegrasyonu ve Sağlık Asistanı Motoru | Planlandı | [FAZ-4.md](./ROADMAP/FAZ-4.md) |
-| **Faz 5** | Akıllı Sohbet Arayüzü ve Kullanıcı Etkileşimi | Planlandı | [FAZ-5.md](./ROADMAP/FAZ-5.md) |
-| **Faz 6** | Sesli Giriş ve Doğal Dil İşleme | Planlandı | [FAZ-6.md](./ROADMAP/FAZ-6.md) |
-| **Faz 7** | Acil Durum Belirti Kontrol ve Yönlendirme Sistemi | Planlandı | [FAZ-7.md](./ROADMAP/FAZ-7.md) |
-| **Faz 8** | Konum Tabanlı Sağlık Kuruluşu Bulma | Planlandı | [FAZ-8.md](./ROADMAP/FAZ-8.md) |
-| **Faz 9** | Sağlık Raporlama, Geçmiş ve Kullanıcı Paneli | Planlandı | [FAZ-9.md](./ROADMAP/FAZ-9.md) |
-| **Faz 10** | Test, Performans, Yayına Alma ve Bakım | Planlandı | [FAZ-10.md](./ROADMAP/FAZ-10.md) |
+| **Faz 3** | Veritabanı, Kullanıcı Yönetimi ve Güvenlik | Kod & SQL Hazır | [FAZ-3.md](./ROADMAP/FAZ-3.md) |
+| **Faz 4** | Yapay Zekâ Entegrasyonu ve Sağlık Asistanı Motoru | Kod & SQL Hazır | [FAZ-4.md](./ROADMAP/FAZ-4.md) |
+| **Faz 5** | Akıllı Sohbet Arayüzü ve Kullanıcı Etkileşimi | Kod Hazır | [FAZ-5.md](./ROADMAP/FAZ-5.md) |
+| **Faz 6** | Sesli Giriş ve Doğal Dil İşleme | Tamamlandı | [FAZ-6.md](./ROADMAP/FAZ-6.md) |
+| **Faz 7** | Acil Durum Belirti Kontrol ve Yönlendirme Sistemi | Tamamlandı | [FAZ-7.md](./ROADMAP/FAZ-7.md) |
+| **Faz 8** | Konum Tabanlı Sağlık Kuruluşu Bulma | Tamamlandı | [FAZ-8.md](./ROADMAP/FAZ-8.md) |
+| **Faz 9** | Sağlık Raporlama, Geçmiş ve Kullanıcı Paneli | Kod & SQL Hazır | [FAZ-9.md](./ROADMAP/FAZ-9.md) |
+| **Faz 10** | Test, Performans, Yayına Alma ve Bakım | Sıradaki Faz | [FAZ-10.md](./ROADMAP/FAZ-10.md) |
 
 ---
 

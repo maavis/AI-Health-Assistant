@@ -1,6 +1,6 @@
 # FAZ 7 — Acil Durum Belirti Kontrol ve Yönlendirme Sistemi
 
-**Durum:** Planlandı
+**Durum:** Tamamlandı
 **Ön Koşullar / Bağımlılıklar:** [FAZ-5.md](./FAZ-5.md) tamamlanmış olmalı ([FAZ-6.md](./FAZ-6.md) sesli girdileriyle de tam uyumlu çalışır)
 **Gezinme:** [ROADMAP](./ROADMAP.md) · Önceki: [FAZ-6.md](./FAZ-6.md) · Sonraki: [FAZ-8.md](./FAZ-8.md) · [TECH_STACK](../TECH_STACK.md)
 
@@ -26,12 +26,12 @@
 
 ## Açıklamalı TODO Listesi
 
-- [ ] **7.1. 8 acil belirti kategorisi sözlüğü ve kuralları:** `src/lib/emergency/categories.ts` içinde 8 kategorinin Türkçe anahtar ifade, eş anlamlı, bağlam ve şiddet kurallarının katı TypeScript tipleriyle tanımlanması.
-- [ ] **7.2. Deterministik tespit motoru:** `src/lib/emergency/detectEmergency.ts` modülünün Türkçe karakter normalizasyonu (küçük harf, ek/yazım toleransı) ve düşük gecikmeli kural eşleştirmesiyle yazılması.
-- [ ] **7.3. Sunucu tarafı AI öncesi güvenlik kapısı:** `/api/assistant/chat` içinde her mesajın OpenAI çağrısından önce acil kontrol motorundan geçirilmesi; acil durumda LLM'e bağımlı kalmadan standart acil yönlendirme yanıtı ve yapılandırılmış acil durum meta verisi dönülmesi.
-- [ ] **7.4. Acil durum uyarı ve 112 yönlendirme bileşeni:** `src/components/emergency/EmergencyAlertCard.tsx` bileşeninin yüksek kontrastlı, sakin, net `112` arama bağlantılı (`tel:112`) ve `role="alert"` erişilebilirlik niteliğiyle geliştirilmesi.
-- [ ] **7.5. Sohbet akışına entegrasyon:** Yazılı ([FAZ-5.md](./FAZ-5.md)) veya sesli ([FAZ-6.md](./FAZ-6.md)) acil belirti girildiğinde sohbet ekranında öncelikli acil uyarı kartının ve [FAZ-8.md](./FAZ-8.md) yakındaki sağlık kuruluşlarına hızlı geçiş butonunun gösterilmesi.
-- [ ] **7.6. Kapsamlı doğrulama ve test seti:** 8 kategorinin her biri için pozitif/negatif test vakalarının doğrulanması ve `npm run lint`, `npm run typecheck`, `npm run build` onayının kaydedilmesi.
+- [x] **7.1. 8 acil belirti kategorisi sözlüğü ve kuralları:** [src/lib/emergency/categories.ts](../src/lib/emergency/categories.ts) içinde 8 kategorinin (`CHEST_PAIN_CARDIAC`, `SEVERE_DYSPNEA`, `STROKE_SIGNS`, `CONSCIOUSNESS_SEIZURE`, `SEVERE_BLEEDING_TRAUMA`, `ANAPHYLAXIS`, `POISONING_OVERDOSE`, `SELF_HARM_CRISIS`) Türkçe anahtar ifade, eş anlamlı, bağlam ve dışlama kuralları katı TypeScript tipleriyle tanımlandı.
+- [x] **7.2. Deterministik tespit motoru:** [src/lib/emergency/detectEmergency.ts](../src/lib/emergency/detectEmergency.ts) Türkçe karakter/aksan normalizasyonu, cümlecik bazlı olumsuzlama ayrımı, ortalama `0.035ms` çalışma süresi ve garanti edilmeme uyarısıyla (`EMERGENCY_NON_GUARANTEE_NOTICE_TR`) yazıldı.
+- [x] **7.3. Sunucu tarafı AI öncesi güvenlik kapısı:** [src/lib/ai/guardrails.ts](../src/lib/ai/guardrails.ts), [src/app/api/assistant/chat/route.ts](../src/app/api/assistant/chat/route.ts) ve [src/types/chat.ts](../src/types/chat.ts) güncellenerek tüm 8 kategori kontrolü `isOpenAIConfigured()` ve OpenAI çağrısından önce zorunlu hale getirildi; yalnızca anonim kategori kodu loglanır.
+- [x] **7.4. Acil durum uyarı ve 112 yönlendirme bileşeni:** [src/components/emergency/EmergencyAlertCard.tsx](../src/components/emergency/EmergencyAlertCard.tsx) yüksek kontrastlı görünüm, `role="alert"`, `aria-live="assertive"`, tek dokunuşla `tel:112` butonu, Faz 8 harita bağlantısı yuvası ve sakin yanlış-pozitif çıkış butonuyla geliştirildi; [MedicalDisclaimerBanner.tsx](../src/components/chat/MedicalDisclaimerBanner.tsx) garanti edilmeme notuyla güncellendi.
+- [x] **7.5. Sohbet akışına entegrasyon:** [ChatWorkspaceWithEmergency.tsx](../src/components/chat/ChatWorkspaceWithEmergency.tsx), [ChatWorkspace.tsx](../src/components/chat/ChatWorkspace.tsx), [ChatComposerWithVoice.tsx](../src/components/chat/ChatComposerWithVoice.tsx) ve [useSpeechRecognition.ts](../src/hooks/useSpeechRecognition.ts) ile hem yazılı hem sesli girişlerde acil uyarı doğrudan `ChatWorkspace`'in `emergencyBannerSlot` yuvasından gösterilecek şekilde entegre edildi.
+- [x] **7.6. Kapsamlı doğrulama ve test seti:** 8 kategoride 24/24 pozitif, karma cümlecik, 10/10 yanlış-pozitif, `OPENAI_API_KEY` yokken 24/24 sunucu bağımsızlık testi, `npm run lint`, `npm run typecheck`, `npm run build` ve `npm audit` tamamlanıp kaydedildi.
 
 ## Kullanılacak Teknolojiler
 
@@ -81,3 +81,15 @@
 - Faz 7 TODO maddelerinin tamamının `- [x]` olarak işaretlenmesi.
 - 8 kategorinin tamamına ait test sonuçlarının kaydedilmesi.
 - `npm run lint`, `npm run typecheck` ve `npm run build` komutlarının sıfır hata ile geçmesi.
+
+## Doğrulama Sonuçları ve Test Kayıtları
+
+- **Tarih:** 2026-12-21
+- **Faz 7 Acil Motor ve Güvenlik Denetimi (`FAZ7_EMERGENCY_AUDIT_OK`):**
+  - 8 kategorinin tamamında 24/24 pozitif senaryo (Türkçe eş anlamlılar, aksansız yazım ve sesli giriş metinleri dahil) doğru tespit edildi.
+  - Karma cümlecik testi (`nefes darlığım yok ama göğsümde şiddetli baskı var`) doğru ayrıştırıldı.
+  - 10/10 yanlış-pozitif testi (sıradan belirtiler ve açık olumsuzlamalar) gereksiz alarm üretmedi; garanti edilmeme notu doğrulandı.
+  - Ortalama değerlendirme süresi `0.035ms` (`< 5ms` hedefinin çok altında).
+  - `OPENAI_API_KEY` tanımsızken 24/24 sunucu güvenlik kapısı testi geçti; `POST` içinde `inspectUserMessage()` çağrısının `isOpenAIConfigured()` öncesi çalıştığı doğrulandı.
+  - `emergencyBannerSlot`, `role="alert"`, `aria-live="assertive"`, `tel:112`, sıfır PHI `console.log` ve 0 yeni npm paketi doğrulandı.
+- **Kod Kalitesi, Derleme ve Güvenlik Taraması:** `npm run lint` (`EXIT=0`), `npm run typecheck` (`EXIT=0`), `npm run build` (`EXIT=0`), `npm audit` (`found 0 vulnerabilities`).

@@ -1,6 +1,6 @@
 # FAZ 6 — Sesli Giriş ve Doğal Dil İşleme
 
-**Durum:** Planlandı
+**Durum:** Tamamlandı
 **Ön Koşullar / Bağımlılıklar:** [FAZ-5.md](./FAZ-5.md) tamamlanmış olmalı
 **Gezinme:** [ROADMAP](./ROADMAP.md) · Önceki: [FAZ-5.md](./FAZ-5.md) · Sonraki: [FAZ-7.md](./FAZ-7.md) · [TECH_STACK](../TECH_STACK.md)
 
@@ -18,12 +18,12 @@ Web Speech API kullanarak Türkçe sesli şikâyet girişini sağlamak; konuşma
 
 ## Açıklamalı TODO Listesi
 
-- [ ] **6.1. İzin politikası güncellemesi:** `next.config.ts` içindeki `Permissions-Policy` başlığının `microphone=(self)` olarak güncellenmesi (diğer gereksiz izinler kapalı kalır).
-- [ ] **6.2. Türkçe ses tanıma hook'u:** `src/hooks/useSpeechRecognition.ts` modülünün tarayıcı desteği algılama, `tr-TR` dil ayarı, ara/kesin (interim/final) transkript yönetimi, zaman aşımı ve bileşen ayrılırken mikrofon kaynağını serbest bırakma desteğiyle yazılması.
-- [ ] **6.3. Türkçe metin temizleme (NLP) katmanı:** `src/lib/nlp/cleanTurkishTranscript.ts` yardımcı modülünün tekrarlayan dolgu sözcükleri, gereksiz boşluklar, büyük/küçük harf (Türkçe `i/İ`, `ı/I` duyarlı) ve temel noktalama temizliğiyle geliştirilmesi.
-- [ ] **6.4. Sohbet arayüzü bütünleştirmesi:** [FAZ-5.md](./FAZ-5.md) mesaj giriş bileşenine mikrofon butonu, canlı ses kaydı durum göstergesi ve transkripti otomatik göndermeden önce kullanıcının gözden geçirip düzenleyebileceği onaylı aktarım akışının eklenmesi.
-- [ ] **6.5. Hata ve tarayıcı uyum yönetimi:** Mikrofon izni reddedildiğinde, sessizlik zaman aşımında veya Web Speech API desteklenmeyen tarayıcılarda açıklayıcı Türkçe yönlendirme ve yazılı girişe kesintisiz geçişin sağlanması.
-- [ ] **6.6. Doğrulama ve faz kapanışı:** Türkçe ses/metin temizleme testleri, tarayıcı yedek senaryoları ve `npm run lint`, `npm run typecheck`, `npm run build` onayının kaydedilmesi.
+- [x] **6.1. İzin politikası güncellemesi:** [next.config.ts](../next.config.ts) içindeki `Permissions-Policy` başlığı yalnızca aynı köken için `camera=(), microphone=(self), geolocation=()` olarak güncellendi.
+- [x] **6.2. Türkçe ses tanıma hook'u:** [src/hooks/useSpeechRecognition.ts](../src/hooks/useSpeechRecognition.ts) SSR güvenli tarayıcı algılama (`useSyncExternalStore`), `tr-TR` dil ayarı, pasif izin sorgulama, ara/kesin transkript, `12s` sessizlik / `45s` azami süre zaman aşımı ve `unmount` temizliğiyle yazıldı.
+- [x] **6.3. Türkçe metin temizleme (NLP) katmanı:** [src/lib/nlp/cleanTurkishTranscript.ts](../src/lib/nlp/cleanTurkishTranscript.ts) sıfır bağımlılıkla dolgu ses/ifade temizliği, tekrarlı sözcük birleştirme, `i/İ` ve `ı/I` duyarlı cümle başı büyütme, noktalama normalizasyonu, `2000` karakter sınırı ve mevcut metinle güvenli birleştirme (`mergeTranscriptIntoDraft`) özellikleriyle geliştirildi.
+- [x] **6.4. Sohbet arayüzü bütünleştirmesi:** [ChatComposer.tsx](../src/components/chat/ChatComposer.tsx) üzerindeki `leadingAction` ve `statusBanner` yuvaları kullanılarak [ChatComposerWithVoice.tsx](../src/components/chat/ChatComposerWithVoice.tsx) yaprak bileşeni [ChatWorkspace.tsx](../src/components/chat/ChatWorkspace.tsx) içine entegre edildi; tanınan metin otomatik gönderilmeden önizleme/onay kartıyla düzenlenebilir metin kutusuna aktarılıyor.
+- [x] **6.5. Hata ve tarayıcı uyum yönetimi:** Mikrofon izni reddi (`not-allowed`), ses algılanamama (`no-speech`), mikrofon bulunamama (`audio-capture`), ağ hatası, güvensiz bağlam (`!isSecureContext`) ve desteklenmeyen tarayıcı senaryoları için açıklayıcı Türkçe yönlendirme ve kesintisiz yazılı giriş yedeği eklendi.
+- [x] **6.6. Doğrulama ve faz kapanışı:** Türkçe NLP temizleme, güvenlik/gizlilik denetimi (`FAZ6_VOICE_NLP_AUDIT_OK`), `npm run lint`, `npm run typecheck`, `npm run build` ve `npm audit` tamamlanıp kaydedildi.
 
 ## Kullanılacak Teknolojiler
 
@@ -74,3 +74,9 @@ Web Speech API kullanarak Türkçe sesli şikâyet girişini sağlamak; konuşma
 - Faz 6 TODO maddelerinin tamamının `- [x]` olarak işaretlenmesi.
 - Türkçe metin temizleme ve tarayıcı uyum testlerinin kaydedilmesi.
 - `npm run lint`, `npm run typecheck` ve `npm run build` komutlarının sıfır hata ile geçmesi.
+
+## Doğrulama Sonuçları ve Test Kayıtları
+
+- **Tarih:** 2026-12-21
+- **Faz 6 Güvenlik, Gizlilik ve Türkçe NLP Denetimi (`FAZ6_VOICE_NLP_AUDIT_OK`):** Türkçe karakter (`ı/İ/ş/ğ/ü/ö/ç`), dolgu ses/ifade temizleme, tekrarlı sözcük birleştirme, `2000` karakter sınırı, taslak birleştirme, `Permissions-Policy: microphone=(self)`, `ChatComposer` `leadingAction` entegrasyonu, otomatik gönderimsiz kullanıcı onayı, PHI loglama yasağı, `unmount` mikrofon temizliği ve 0 yeni npm paketi doğrulandı.
+- **Kod Kalitesi, Derleme ve Güvenlik Taraması:** `npm run lint` (`EXIT=0`), `npm run typecheck` (`EXIT=0`), `npm run build` (`EXIT=0`), `npm audit` (`0 vulnerabilities`).
