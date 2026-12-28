@@ -21,11 +21,12 @@ Bu dosya, **AI Health Assistant** projesinin **10 fazlı** yüksek seviyeli öze
 | **Faz 7** | Acil Durum Belirti Kontrol ve Yönlendirme Sistemi | [Faz 5](./FAZ-5.md) | Tamamlandı | [FAZ-7.md](./FAZ-7.md) |
 | **Faz 8** | Konum Tabanlı Sağlık Kuruluşu Bulma | [Faz 2](./FAZ-2.md), [Faz 7](./FAZ-7.md) | Tamamlandı | [FAZ-8.md](./FAZ-8.md) |
 | **Faz 9** | Sağlık Raporlama, Geçmiş ve Kullanıcı Paneli | [Faz 3](./FAZ-3.md), [Faz 5](./FAZ-5.md), [Faz 7](./FAZ-7.md) | Kod & SQL Hazır (Canlı RLS Testi Bekliyor) | [FAZ-9.md](./FAZ-9.md) |
-| **Faz 10** | Test, Performans, Yayına Alma ve Bakım | [Faz 1](./FAZ-1.md)–[Faz 9](./FAZ-9.md) | Sıradaki Faz | [FAZ-10.md](./FAZ-10.md) |
+| **Faz 10** | Test, Performans, Yayına Alma ve Bakım | [Faz 1](./FAZ-1.md)–[Faz 9](./FAZ-9.md) | Test, Güvenlik & CI Hazır (Vercel Yayını Bekliyor) | [FAZ-10.md](./FAZ-10.md) |
 
 ## İlgili Temel Dokümanlar
 
 - [docs/GEREKSINIM_ANALIZI.md](../docs/GEREKSINIM_ANALIZI.md) — Kullanıcı senaryoları, fonksiyonel/teknik gereksinimler ve sistem/veri mimarisi diyagramları
+- [docs/DEPLOYMENT_AND_MAINTENANCE.md](../docs/DEPLOYMENT_AND_MAINTENANCE.md) — Vercel yayına alma, PHI maskeli izleme, yedekleme, rollback ve bakım kılavuzu
 - [AGENTS.md](../AGENTS.md) — Antigravity ve AI geliştirme ilkeleri (Security, Performance, UX, Front-End Design)
 - [TECH_STACK.md](../TECH_STACK.md) — Kurulu ve planlanan teknolojilerin kesin sürüm envanteri
 - [PROJE_MAKALESI.md](../PROJE_MAKALESI.md) — Problem tanımı, çözüm mimarisi, hedef kitle ve kazanımlar

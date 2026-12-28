@@ -120,9 +120,9 @@ export const EMERGENCY_CATEGORIES: readonly EmergencyCategoryDefinition[] = [
       "Kişiye yiyecek veya içecek vermeyin ve güvenli bir pozisyonda bekleyin.",
     ],
     directPatterns: [
-      /\binme\s+(?:gecir\w*|belirti\w*|oldu)\b/,
-      /\bfelc\s+(?:gecir\w*|indi|oldu|geldi)\b/,
-      /\b(?:yuzum\w*|yuzu|agzi|agzim)\s+(?:kaydi|egildi|yamuldu|sarkti|asimetri\w*)\b/,
+      /\binme\s+(?:gecir\w*|belirti\w*|oldu|olabilir|suphe\w*)\b/,
+      /\bfelc\s+(?:gecir\w*|indi|oldu|geldi|olabilir|suphe\w*)\b/,
+      /\b(?:yuzum\w*|yuzu\w*|agzi\w*|agzim\w*)\s+(?:(?:bir\s+)?(?:taraf\w*|yarisi\w*)\s+)?(?:kaydi|egildi|yamuldu|sarkti|asimetri\w*)\b/,
       /\b(?:kolum\w*|bacagim\w*|sol\s+taraf\w*|sag\s+taraf\w*)\s+(?:aniden\s+)?(?:tutmuyor|kalkmiyor|his\s+yok|uyustu\s+ve\s+tutmuyor|gucsuz\s+kaldi)\b/,
       /\b(?:aniden|birden)\s+(?:konusamiyor\w*|peltek\s+konus\w*|konusma\w*\s+bozuldu)\b/,
       /\bkonusma\w*\s+(?:aniden\s+)?(?:bozuldu|pelteklesti|anlasilmiyor)\b/,
@@ -131,8 +131,8 @@ export const EMERGENCY_CATEGORIES: readonly EmergencyCategoryDefinition[] = [
     contextRules: [
       {
         allGroups: [
-          [/\byuz\w*|\bagiz\w*|\bkol\w*|\bbacak\w*|\btek\s+taraf\w*/],
-          [/\bani\s+gucsuzluk\b|\bkayma\b|\btutmuyor\b|\bfelc\b|\bpeltek\b|\bkonusma\s+bozuklug\w*/],
+          [/\byuz\w*|\bagiz\w*|\bkol\w*|\bbacak\w*|\btek\s+taraf\w*|\bbir\s+taraf\w*/],
+          [/\bani\s+gucsuzluk\b|\bkayma\w*|\bkaydi\b|\bsarkti\b|\byamuldu\b|\btutmuyor\b|\bfelc\b|\bpeltek\b|\bkonusma\s+bozuklug\w*|\bkonusamiyor\w*/],
         ],
       },
     ],

@@ -139,10 +139,11 @@ Sağlık verileri özel nitelikli hassas veriler olduğundan veri güvenliği ve
 - **OpenAI SDK** (`openai` `7.80.0`) — yalnızca sunucu tarafında çalışan akışlı sağlık asistanı motoru (`store: false`)
 - **Web Speech API** (Tarayıcı yerleşik `tr-TR`) — `useSpeechRecognition` ve sıfır bağımlılıklı Türkçe NLP metin temizleme (Faz 6)
 - **Leaflet** `1.9.4` (`@types/leaflet` `1.9.23`) + **Geolocation API & OpenStreetMap Overpass** — kod bölünmüş canlı sağlık kuruluşu haritası ve listesi (Faz 8)
+- **Vitest** `5.1.2` + **Testing Library** (`@testing-library/react` `16.3.3`) + **Playwright** `1.66.1` + **GitHub Actions CI** — otomatik birim, bileşen, masaüstü/mobil E2E testleri ve CI geçidi (Faz 10)
 
-### 4.2. İlerleyen Fazlarda Entegre Edilecek Teknolojiler (Planlanan)
+### 4.2. Canlı Kurulum Bekleyen Platformlar
 
-- **Vitest, Playwright, GitHub Actions & Vercel** *(Faz 10 — Test otomasyonu, CI ve canlı yayın)*
+- **Vercel** *(Faz 10 — Üretim yayını, ortam değişkenleri ve canlı duman testi; kılavuz: [docs/DEPLOYMENT_AND_MAINTENANCE.md](./docs/DEPLOYMENT_AND_MAINTENANCE.md))*
 
 `package.json` ve `package-lock.json` üzerinden doğrulanan tüm paket sürümleri için [TECH_STACK.md](./TECH_STACK.md) dosyasına bakın.
 
@@ -172,7 +173,7 @@ Sağlık verileri özel nitelikli hassas veriler olduğundan veri güvenliği ve
 | **Faz 7** | Acil Durum Belirti Kontrol ve Yönlendirme Sistemi | Tamamlandı | [FAZ-7.md](./ROADMAP/FAZ-7.md) |
 | **Faz 8** | Konum Tabanlı Sağlık Kuruluşu Bulma | Tamamlandı | [FAZ-8.md](./ROADMAP/FAZ-8.md) |
 | **Faz 9** | Sağlık Raporlama, Geçmiş ve Kullanıcı Paneli | Kod & SQL Hazır | [FAZ-9.md](./ROADMAP/FAZ-9.md) |
-| **Faz 10** | Test, Performans, Yayına Alma ve Bakım | Sıradaki Faz | [FAZ-10.md](./ROADMAP/FAZ-10.md) |
+| **Faz 10** | Test, Performans, Yayına Alma ve Bakım | Test, Güvenlik & CI Hazır (Vercel Yayını Bekliyor) | [FAZ-10.md](./ROADMAP/FAZ-10.md) |
 
 ---
 
@@ -218,6 +219,8 @@ Sağlık verileri özel nitelikli hassas veriler olduğundan veri güvenliği ve
 | `npm run start` | Derlenmiş uygulamayı üretim modunda çalıştırır |
 | `npm run lint` | ESLint ile kod kalitesi denetimi yapar |
 | `npm run typecheck` | TypeScript tip kontrolünü çalıştırır (`tsc --noEmit`) |
+| `npm test` | Vitest birim ve bileşen testlerini çalıştırır |
+| `npm run test:e2e` | Playwright masaüstü ve mobil (`375px`) E2E testlerini çalıştırır |
 
 ---
 

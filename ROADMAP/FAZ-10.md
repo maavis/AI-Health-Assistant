@@ -1,6 +1,6 @@
 # FAZ 10 — Test, Performans, Yayına Alma ve Bakım
 
-**Durum:** Planlandı
+**Durum:** Test, Güvenlik & CI Hazır (Vercel Canlı Yayını ve Duman Testi Bekliyor)
 **Ön Koşullar / Bağımlılıklar:** [FAZ-1.md](./FAZ-1.md)–[FAZ-9.md](./FAZ-9.md) tamamlanmış olmalı
 **Gezinme:** [ROADMAP](./ROADMAP.md) · Önceki: [FAZ-9.md](./FAZ-9.md) · [TECH_STACK](../TECH_STACK.md)
 
@@ -18,13 +18,13 @@ Tüm uygulamanın fonksiyonel, güvenlik, performans ve erişilebilirlik testler
 
 ## Açıklamalı TODO Listesi
 
-- [ ] **10.1. Test altyapısı kurulumu:** Vitest, Testing Library ve Playwright paketlerinin kurulması, `package.json` test komutlarının eklenmesi ve [TECH_STACK.md](../TECH_STACK.md) dosyasının güncellenmesi.
-- [ ] **10.2. Fonksiyonel birim ve entegrasyon testleri:** Doğrulama şemaları, Türkçe NLP temizleme ([FAZ-6.md](./FAZ-6.md)), 8 acil belirti kategorisi motoru ([FAZ-7.md](./FAZ-7.md)), koordinat doğrulama ([FAZ-8.md](./FAZ-8.md)) ve rapor servisleri ([FAZ-9.md](./FAZ-9.md)) için otomatik testlerin yazılması.
-- [ ] **10.3. Uçtan uca (E2E) test paketi:** Kayıt/giriş, yazılı sohbet, acil durum `112` uyarısı, sağlık kuruluşu arama ve rapor oluşturma akışları için masaüstü ve mobil E2E testlerinin yazılması.
-- [ ] **10.4. Güvenlik sıkılaştırma denetimi:** `next.config.ts` içine sıkı `CSP` ve üretimde `HSTS` eklenmesi, tüm RLS politikalarının ve API rate-limit kontrollerinin doğrulanması, `npm audit --omit=dev` ve istemci paketi gizli anahtar taramasının yapılması.
-- [ ] **10.5. Performans ve erişilebilirlik iyileştirmesi:** Lighthouse / Core Web Vitals ölçümleri, paket boyutu analizi, klavye/ekran okuyucu ve renk kontrastı (WCAG 2.1 AA) denetiminin tamamlanması.
-- [ ] **10.6. CI/CD ve sağlık kontrolü:** GitHub Actions CI iş akışının ve hassas detay sızdırmayan `/api/health` uç noktasının eklenmesi.
-- [ ] **10.7. Vercel yayına alma, izleme ve bakım planı:** Kullanıcı onayıyla Vercel ortam değişkenleri ve domain yapılandırmasının yapılması, PHI maskeli hata izleme, veritabanı yedekleme, geri alma (rollback) ve periyodik bağımlılık bakım prosedürünün belgelenip canlı duman testlerinin tamamlanması.
+- [x] **10.1. Test altyapısı kurulumu:** `vitest@5.1.2`, `@vitejs/plugin-react@6.4.0`, `jsdom@31.3.0`, `@testing-library/react@16.3.3`, `@testing-library/jest-dom@8.0.0` ve `@playwright/test@1.66.1` kuruldu; `vitest.config.mts`, `playwright.config.ts`, `tests/setup.ts` ile `package.json` (`test`, `test:watch`, `test:e2e`) komutları eklendi ve [TECH_STACK.md](../TECH_STACK.md) güncellendi.
+- [x] **10.2. Fonksiyonel birim ve entegrasyon testleri:** `tests/unit/` altında 6 test dosyasında **41 otomatik test** (doğrulama şemaları, open redirect & rate limit, Türkçe NLP temizleme, 8 acil belirti kategorisi motoru + `STROKE_SIGNS` Türkçe ifade iyileştirmesi, Haversine mesafe & katı `emergency=yes` doğrulaması, rapor taslak üreteci & guardrail korumaları, `EmergencyAlertCard` & `MedicalDisclaimerBanner` bileşen testleri) yazılıp %100 geçirildi.
+- [x] **10.3. Uçtan uca (E2E) test paketi:** `tests/e2e/core-flows.spec.ts` altında masaüstü ve mobil (`375x812`) Chromium profillerinde **12 E2E testi** (ana sayfa güvenlik başlıkları/tek `<h1>`/sıfır yatay taşma, `/api/health`, yetkisiz rota/API `401`/yönlendirme koruması, `/register` erişilebilirlik/doğrulama, `/facilities` manuel ilçe araması + doğrulanmış acil servis etiketi, özel Türkçe `not-found.tsx` + `112` yönlendirmesi) üretim sunucusuna karşı %100 geçirildi.
+- [x] **10.4. Güvenlik sıkılaştırma denetimi:** `next.config.ts` içine sıkı `Content-Security-Policy` (CSP), `Cross-Origin-Opener-Policy` ve üretimde `Strict-Transport-Security` (HSTS) eklendi; 3 SQL migration dosyasının tamamında RLS + `REVOKE ALL FROM anon` + CRUD politikaları doğrulandı; istemci JS paketinde (`25` chunk, `1024 KB` toplam) `0` gizli anahtar sızıntısı ve `npm audit --omit=dev` / `npm audit` üzerinde `0` güvenlik açığı teyit edildi.
+- [x] **10.5. Performans ve erişilebilirlik iyileştirmesi:** `src/app/error.tsx`, `src/app/global-error.tsx` ve `src/app/not-found.tsx` sakin Türkçe ve sürekli görünür `112` yönlendirmesiyle eklendi; `src/app/layout.tsx` içine `metadataBase`, Open Graph/Twitter metadata ve klavye için "Ana içeriğe atla" bağlantısı eklendi; `src/app/globals.css` içine küresel `prefers-reduced-motion` kuralı eklendi; masaüstü ve `375px` mobilde yatay taşma olmadığı Playwright ile doğrulandı.
+- [x] **10.6. CI/CD ve sağlık kontrolü:** Hassas bilgi sızdırmayan `GET`/`HEAD /api/health` uç noktası (`src/app/api/health/route.ts`, `src/proxy.ts` dışında bırakılarak düşük gecikmeli) ve `.github/workflows/ci.yml` (`lint`, `typecheck`, `test`, `npm audit --omit=dev`, `build`) eklendi.
+- [ ] **10.7. Vercel yayına alma, izleme ve bakım planı:** [docs/DEPLOYMENT_AND_MAINTENANCE.md](../docs/DEPLOYMENT_AND_MAINTENANCE.md) yayına alma, PHI maskeli izleme, yedekleme, rollback ve bakım kılavuzu hazırlandı; kullanıcı onayıyla gerçek Vercel dağıtımı, canlı HTTPS duman testi, üretim Lighthouse ölçümü ve preview rollback provası bekleniyor.
 
 ## Kullanılacak Teknolojiler
 
@@ -78,3 +78,15 @@ Tüm uygulamanın fonksiyonel, güvenlik, performans ve erişilebilirlik testler
 - Faz 10 TODO maddelerinin tamamının `- [x]` olarak işaretlenmesi.
 - Test, Lighthouse, güvenlik ve canlı duman testi sonuçlarının kaydedilmesi.
 - [TECH_STACK.md](../TECH_STACK.md) son sürüm güncellemesi, `v1.0.0` sürüm notu ve `npm run lint`, `npm run typecheck`, `npm run build` onayı.
+
+## Doğrulama Kaydı (2026-12-28)
+
+- `npm run lint` → **PASS** (`0` hata, `0` uyarı)
+- `npm run typecheck` → **PASS** (`0` hata)
+- `npm test` (Vitest) → **PASS** (`6/6` dosya, `41/41` test; ek olarak `STROKE_SIGNS` Türkçe ifade eksikliği tespit edilip giderildi)
+- `npm run build` → **PASS** (`19` rota, `13/13` statik sayfa)
+- `npm run test:e2e` (Playwright) → **PASS** (`12/12` test — masaüstü + `375px` mobil Chromium)
+- `npm audit --omit=dev` ve `npm audit` → **PASS** (`0` güvenlik açığı)
+- İstemci JS paketi gizli anahtar taraması (`.next/static/chunks`, `25` dosya / `1024 KB`) → **PASS** (`0` sızıntı)
+- SQL migration RLS statik denetimi (3 migration) → **PASS** (tüm tablolarda `ENABLE RLS`, `REVOKE anon`, ayrı CRUD politikaları)
+- **Bekleyen canlı adımlar (`10.7`):** Kullanıcı onayıyla Vercel ortam değişkenleri + canlı dağıtım, canlı HTTPS duman testi, üretim Lighthouse ölçümü ve rollback provası.

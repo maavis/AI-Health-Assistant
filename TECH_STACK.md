@@ -2,7 +2,7 @@
 
 Bu doküman, **AI Health Assistant** projesinde kullanılan tüm teknolojilerin kesin sürümlerini, kullanım amaçlarını ve mimari rollerini belgeler. Kurulu paket sürümleri doğrudan [package.json](./package.json) ve [package-lock.json](./package-lock.json) dosyalarından doğrulanmıştır.
 
-**Son Doğrulama Tarihi:** 2026-12-21 (Faz 1–2 Tamamlandı · Faz 3–8 Kod ve Entegrasyonlar Hazır)
+**Son Doğrulama Tarihi:** 2026-12-28 (Faz 1–2, 6–8 Tamamlandı · Faz 3–5, 9–10 Kod, Test, Güvenlik & CI Hazır)
 
 ---
 
@@ -45,20 +45,24 @@ Bu doküman, **AI Health Assistant** projesinde kullanılan tüm teknolojilerin 
 | **@types/react** | `^19.3.3` | `19.3.3` | React TypeScript tip tanımları | React 19 bileşen ve hook'ları için tip doğrulaması |
 | **@types/react-dom** | `^19.3.0` | `19.3.0` | React DOM TypeScript tip tanımları | React DOM API'leri için tip doğrulaması |
 | **@types/leaflet** | `^1.9.23` | `1.9.23` | Leaflet TypeScript tip tanımları | `FacilitiesMapCanvas.tsx` içinde strict TypeScript harita tip güvenliği |
+| **Vitest** (`vitest`) | `^5.1.2` | `5.1.2` | Hızlı birim ve bileşen test çalıştırıcısı | `tests/unit/` altındaki doğrulama, NLP, 8 acil belirti, mesafe, rapor ve bileşen testleri (Faz 10) |
+| **@vitejs/plugin-react** | `^6.4.0` | `6.4.0` | Vitest için React/JSX dönüştürücü eklentisi | `vitest.config.mts` içinde React 19 bileşen test desteği |
+| **jsdom** (`jsdom`) | `^31.3.0` | `31.3.0` | Tarayıcı DOM simülasyonu | Bileşen testleri için hafif DOM ortamı |
+| **@testing-library/react** | `^16.3.3` | `16.3.3` | Erişilebilirlik odaklı React bileşen testi | `EmergencyAlertCard` ve `MedicalDisclaimerBanner` davranış/erişilebilirlik testleri |
+| **@testing-library/jest-dom** | `^8.0.0` | `8.0.0` | DOM doğrulama matcher'ları | `toBeInTheDocument`, `toHaveAttribute` gibi okunabilir DOM doğrulamaları |
+| **Playwright** (`@playwright/test`) | `^1.66.1` | `1.66.1` | Uçtan uca (E2E) tarayıcı test çatısı | `tests/e2e/` altında masaüstü ve mobil (`375px`) regresyon, güvenlik başlığı ve yönlendirme testleri |
 
 > **Uyumluluk Doğrulaması:** `eslint-config-next@16.5.0` paketi `typescript >= 4.8.4 < 6.1.0` ve `eslint >= 9.0.0` (dahili `eslint-plugin-react` ve `eslint-plugin-jsx-a11y` nedeniyle ESLint `9.x`) eş bağımlılıklarını gerektirmektedir. Seçilen `typescript@6.0.3` ve `eslint@9.39.5` sürümleri sıfır eş bağımlılık çatışması ve sıfır güvenlik açığı (`npm audit`: 0) ile doğrulanmıştır.
 
 ---
 
-## 4. Planlanan Teknolojiler (Henüz Kurulmadı)
+## 4. Planlanan / Canlı Kurulum Bekleyen Platformlar
 
-Aşağıdaki teknolojiler mevcut kod tabanında **henüz kurulu değildir**; ilgili fazlarda kurulduklarında bu bölümden yukarıdaki kurulu tablolara kesin kilit sürümleriyle taşınacaktır.
+Aşağıdaki barındırma platformu henüz canlı ortama bağlanmamıştır; kurulum ve bakım adımları [docs/DEPLOYMENT_AND_MAINTENANCE.md](./docs/DEPLOYMENT_AND_MAINTENANCE.md) dosyasında belgelenmiştir. *(GitHub Actions CI iş akışı `.github/workflows/ci.yml` olarak Faz 10'da eklendi.)*
 
 | Teknoloji Adı | Durum | Hedef Faz | Planlanan Kullanım Amacı | Planlanan Projedeki Rolü |
 | --- | --- | --- | --- | --- |
-| **Vitest & Testing Library** | Planlanan (Henüz Kurulmadı) | Faz 10 | Birim ve bileşen testleri | Doğrulama şemaları, Türkçe NLP, 8 acil belirti motoru ve UI bileşenlerinin otomatik testi |
-| **Playwright** | Planlanan (Henüz Kurulmadı) | Faz 10 | Uçtan uca (E2E) tarayıcı testleri | Kritik kullanıcı yolculuklarının masaüstü ve mobilde regresyon doğrulaması |
-| **GitHub Actions & Vercel** | Planlanan (Henüz Kurulmadı) | Faz 10 | Sürekli Entegrasyon (CI) ve üretim yayını | Otomatik `lint`, `typecheck`, test, `build` kalite kapıları ve Vercel üzerinde canlı barındırma |
+| **Vercel** | Canlı Yayın Bekliyor (Kılavuz Hazır) | Faz 10 (`10.7`) | Üretim ve Preview barındırma | Kullanıcı onayıyla şifreli ortam değişkenleri, HTTPS alan adı, canlı duman testi ve anında rollback |
 
 ---
 
