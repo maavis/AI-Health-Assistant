@@ -318,4 +318,4 @@ Doktor randevularınıza düzenli bir özetle gitmek için **Sağlık Raporları
 
 ---
 
-*İlgili belgeler: [README.md](../README.md) · [ROADMAP.md](../ROADMAP/ROADMAP.md) · [GEREKSINIM_ANALIZI.md](./GEREKSINIM_ANALIZI.md)*
+*İlgili belgeler: [README.md](./README.md) · [ROADMAP.md](./ROADMAP/ROADMAP.md) · [GEREKSINIM_ANALIZI.md](./docs/GEREKSINIM_ANALIZI.md)*

@@ -157,7 +157,7 @@ Sağlık verileri özel nitelikli hassas veriler olduğundan veri güvenliği ve
 
 ### 5.1. Temel Proje Belgeleri
 
-- [docs/KULLANIM_KILAVUZU.md](./docs/KULLANIM_KILAVUZU.md) — Son kullanıcılar için adım adım Türkçe Kullanım Kılavuzu (kayıt/giriş, AI asistan, sesli giriş, 112 acil uyarı, ilaç takibi, ölçümler, görüşme hazırlığı, bildirimler, raporlar ve SSS)
+- [KULLANIM_KILAVUZU.md](./KULLANIM_KILAVUZU.md) — Son kullanıcılar için adım adım Türkçe Kullanım Kılavuzu (kayıt/giriş, AI asistan, sesli giriş, 112 acil uyarı, ilaç takibi, ölçümler, görüşme hazırlığı, bildirimler, raporlar ve SSS)
 - [ROADMAP/ROADMAP.md](./ROADMAP/ROADMAP.md) — **10 fazlı** kısa yol haritası, bağımlılık tablosu ve token dostu çalışma kuralları
 - [docs/GEREKSINIM_ANALIZI.md](./docs/GEREKSINIM_ANALIZI.md) — Kullanıcı senaryoları (`UC-01`–`UC-08`), fonksiyonel/teknik gereksinimler, 8 acil belirti kategorisi ve Mermaid mimari/ER diyagramları
 - [TECH_STACK.md](./TECH_STACK.md) — Kurulu ve planlanan tüm teknolojilerin kesin sürüm envanteri
