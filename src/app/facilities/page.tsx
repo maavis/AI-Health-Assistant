@@ -40,10 +40,10 @@ export default async function FacilitiesPage({
             <Badge variant="active">OpenStreetMap Canlı Veri</Badge>
             <Badge variant="neutral">Açık İzinli Konum / Manuel İl-İlçe</Badge>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
+          <h1 className="font-heading text-2xl font-bold tracking-tight text-[#2e2b25] sm:text-3xl">
             Yakındaki Sağlık Kuruluşları
           </h1>
-          <p className="max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+          <p className="max-w-3xl text-base leading-relaxed text-[#5c5549]">
             Çevrenizdeki hastaneleri, doğrulanmış acil servisleri, aile sağlığı
             merkezlerini ve eczaneleri harita ve erişilebilir liste üzerinde
             görüntüleyin.

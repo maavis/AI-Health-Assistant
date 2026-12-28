@@ -33,7 +33,7 @@ export function UpdatePasswordForm() {
           <div className="mt-3">
             <Link
               href="/profile"
-              className="font-semibold text-teal-800 underline underline-offset-4 dark:text-teal-200"
+              className="font-semibold text-[#3a4d34] underline underline-offset-4"
             >
               Sağlık profiline git
             </Link>

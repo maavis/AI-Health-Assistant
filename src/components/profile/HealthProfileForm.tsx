@@ -74,11 +74,11 @@ export function HealthProfileForm({ initialValues }: HealthProfileFormProps) {
         <div className="space-y-1">
           <h2
             id="section-basic-info"
-            className="text-base font-semibold text-slate-900 dark:text-slate-50"
+            className="font-heading text-lg font-semibold text-[#2e2b25]"
           >
             Temel Bilgiler
           </h2>
-          <p className="text-xs text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-[#5c5549]">
             İlerleyen fazlarda asistan yanıtları ve doktor raporları bu özet
             bilgilerle daha anlamlı hâle getirilecektir.
           </p>
@@ -174,11 +174,11 @@ export function HealthProfileForm({ initialValues }: HealthProfileFormProps) {
         <div className="space-y-1">
           <h2
             id="section-medical-lists"
-            className="text-base font-semibold text-slate-900 dark:text-slate-50"
+            className="font-heading text-lg font-semibold text-[#2e2b25]"
           >
             Alerjiler, Kronik Durumlar ve Düzenli İlaçlar
           </h2>
-          <p className="text-xs text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-[#5c5549]">
             Birden fazla öğeyi virgülle ayırarak yazabilirsiniz (her alan için en
             fazla 30 madde).
           </p>
@@ -269,10 +269,10 @@ export function HealthProfileForm({ initialValues }: HealthProfileFormProps) {
         </FormField>
       </section>
 
-      <div className="space-y-1.5 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/60">
+      <div className="space-y-1.5 rounded-2xl border border-[#dcd2c0] bg-[#f7f3ea] p-4">
         <label
           htmlFor="profile-kvkk"
-          className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-slate-700 dark:text-slate-300"
+          className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-[#403d35]"
         >
           <input
             id="profile-kvkk"
@@ -284,7 +284,7 @@ export function HealthProfileForm({ initialValues }: HealthProfileFormProps) {
             aria-describedby={
               state.fieldErrors?.kvkkConsent ? "profile-kvkk-error" : undefined
             }
-            className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-400 text-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
+            className="mt-1 h-4 w-4 shrink-0 rounded border-[#b8ae9e] accent-[#687c60] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#687c60]"
           />
           <span>
             Sağlık profili verilerimin KVKK ve gizlilik ilkeleri doğrultusunda
@@ -296,7 +296,7 @@ export function HealthProfileForm({ initialValues }: HealthProfileFormProps) {
           <p
             id="profile-kvkk-error"
             role="alert"
-            className="text-xs font-medium text-rose-700 dark:text-rose-400"
+            className="text-sm font-semibold text-[#9c2b23]"
           >
             {state.fieldErrors.kvkkConsent}
           </p>

@@ -84,7 +84,6 @@ export function ChatComposerWithVoice({
     onFinalTranscript: onVoiceTranscriptReady,
   });
 
-  // Stop active browser speech recognition if assistant streaming begins
   useEffect(() => {
     if (isStreaming && isListening) {
       stopListening();
@@ -117,7 +116,6 @@ export function ChatComposerWithVoice({
     onChange(nextDraft);
     clearTranscript();
 
-    // Focus textarea so the user can review/edit before explicitly clicking Gönder
     inputRef.current?.focus();
   };
 
@@ -143,12 +141,12 @@ export function ChatComposerWithVoice({
       aria-pressed={isListening}
       title={micLabel}
       className={cn(
-        "inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 disabled:cursor-not-allowed disabled:opacity-50",
+        "inline-flex min-h-[48px] min-w-[48px] items-center justify-center gap-1.5 rounded-2xl border px-3.5 text-sm font-semibold transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#687c60] disabled:cursor-not-allowed disabled:opacity-50",
         isListening
-          ? "border-rose-600 bg-rose-600 text-white hover:bg-rose-700 focus-visible:outline-rose-600 dark:border-rose-500 dark:bg-rose-600 dark:hover:bg-rose-500"
+          ? "border-[#a62b23] bg-[#a62b23] text-white hover:bg-[#8c231c] focus-visible:outline-[#a62b23]"
           : !isSupported || permissionState === "denied"
-            ? "border-slate-300 bg-slate-100 text-slate-600 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
-            : "border-slate-300 bg-white text-slate-700 hover:border-teal-500 hover:bg-teal-50/70 hover:text-teal-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-teal-600 dark:hover:bg-teal-950/50 dark:hover:text-teal-200",
+            ? "border-[#dcd2c0] bg-[#ede5d8] text-[#5c5549] hover:bg-[#e3d9c8]"
+            : "border-[#d5cab7] bg-[#fffdf9] text-[#403d35] hover:border-[#687c60] hover:bg-[#edf2ea] hover:text-[#2e2b25]",
       )}
     >
       <MicrophoneIcon isListening={isListening} />
@@ -165,13 +163,13 @@ export function ChatComposerWithVoice({
       <div
         role="status"
         aria-live="polite"
-        className="flex flex-col gap-2 rounded-xl border border-teal-300 bg-teal-50/90 px-3.5 py-2.5 text-xs text-teal-950 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-100"
+        className="flex flex-col gap-2 rounded-2xl border border-[#b5c4ae] bg-[#edf2ea] px-4 py-3 text-sm text-[#2e2b25]"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 font-semibold">
             <span
               aria-hidden="true"
-              className="inline-block h-2.5 w-2.5 animate-pulse rounded-full bg-rose-600 motion-reduce:animate-none"
+              className="inline-block h-2.5 w-2.5 animate-pulse rounded-full bg-[#a62b23] motion-reduce:animate-none"
             />
             <span>
               {status === "requesting"
@@ -183,21 +181,19 @@ export function ChatComposerWithVoice({
             type="button"
             variant="secondary"
             onClick={stopListening}
-            className="min-h-[32px] px-2.5 py-1 text-xs"
+            className="min-h-[36px] px-3 py-1 text-xs"
           >
             Dinlemeyi Bitir
           </Button>
         </div>
 
         {interimTranscript ? (
-          <p className="rounded-lg bg-white/80 px-2.5 py-1.5 text-slate-800 dark:bg-slate-900/70 dark:text-slate-200">
-            <span className="font-medium text-slate-500 dark:text-slate-400">
-              Algılanan:{" "}
-            </span>
+          <p className="rounded-xl bg-[#fffdf9] px-3 py-2 text-[#2e2b25]">
+            <span className="font-semibold text-[#5c5549]">Algılanan: </span>
             {interimTranscript}
           </p>
         ) : (
-          <p className="text-teal-800/90 dark:text-teal-200/90">
+          <p className="text-[#403d35]">
             Şikâyetinizi sakin ve anlaşılır bir sesle söyleyebilirsiniz. Ham ses
             kaydınız sunucuya gönderilmez.
           </p>
@@ -209,18 +205,16 @@ export function ChatComposerWithVoice({
       <div
         role="region"
         aria-label="Sesli metin önizleme ve onay"
-        className="space-y-2.5 rounded-xl border border-teal-300 bg-teal-50/80 p-3.5 text-xs text-slate-800 dark:border-teal-800 dark:bg-teal-950/50 dark:text-slate-100"
+        className="space-y-2.5 rounded-2xl border border-[#b5c4ae] bg-[#edf2ea] p-4 text-sm text-[#403d35]"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="font-semibold text-teal-900 dark:text-teal-200">
+          <p className="font-semibold text-[#2e2b25]">
             Sesli giriş temizlendi — göndermeden önce kontrol edin
           </p>
-          <span className="text-[11px] text-slate-600 dark:text-slate-400">
-            Otomatik gönderilmez
-          </span>
+          <span className="text-xs text-[#5c5549]">Otomatik gönderilmez</span>
         </div>
 
-        <p className="rounded-lg border border-teal-200/80 bg-white px-3 py-2 text-sm leading-relaxed text-slate-900 dark:border-teal-900 dark:bg-slate-900 dark:text-slate-100">
+        <p className="rounded-xl border border-[#c8d6c1] bg-[#fffdf9] px-3.5 py-2.5 text-base leading-relaxed text-[#2e2b25]">
           {cleanedTranscript}
         </p>
 
@@ -228,7 +222,7 @@ export function ChatComposerWithVoice({
           <Button
             type="button"
             onClick={handleApplyTranscript}
-            className="min-h-[38px] px-3.5 py-1.5 text-xs"
+            className="min-h-[40px] px-4 py-1.5 text-sm"
           >
             Metin Kutusuna Aktar ve Düzenle
           </Button>
@@ -236,7 +230,7 @@ export function ChatComposerWithVoice({
             type="button"
             variant="secondary"
             onClick={startListening}
-            className="min-h-[38px] px-3 py-1.5 text-xs"
+            className="min-h-[40px] px-4 py-1.5 text-sm"
           >
             Tekrar Söyle
           </Button>
@@ -244,7 +238,7 @@ export function ChatComposerWithVoice({
             type="button"
             variant="ghost"
             onClick={clearTranscript}
-            className="min-h-[38px] px-3 py-1.5 text-xs"
+            className="min-h-[40px] px-4 py-1.5 text-sm"
           >
             İptal Et
           </Button>
@@ -255,14 +249,14 @@ export function ChatComposerWithVoice({
     statusBanner = (
       <div
         role="alert"
-        className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-950 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-100"
+        className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#e5c8a6] bg-[#fdf5ea] px-4 py-3 text-sm text-[#5c3e17]"
       >
         <p className="flex-1 leading-relaxed">{errorMessage}</p>
         <Button
           type="button"
           variant="ghost"
           onClick={dismissError}
-          className="min-h-[32px] px-2.5 py-1 text-xs"
+          className="min-h-[36px] px-3 py-1 text-xs"
         >
           Kapat
         </Button>
@@ -273,7 +267,7 @@ export function ChatComposerWithVoice({
       <div
         role="status"
         aria-live="polite"
-        className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-300 bg-slate-100 px-3.5 py-2.5 text-xs text-slate-800 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200"
+        className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#dcd2c0] bg-[#ede5d8] px-4 py-3 text-sm text-[#403d35]"
       >
         <p className="flex-1 leading-relaxed">
           Bu tarayıcı Web Speech API Türkçe sesli girişini desteklemiyor.
@@ -284,7 +278,7 @@ export function ChatComposerWithVoice({
           type="button"
           variant="ghost"
           onClick={() => setShowUnsupportedNotice(false)}
-          className="min-h-[32px] px-2.5 py-1 text-xs"
+          className="min-h-[36px] px-3 py-1 text-xs"
         >
           Kapat
         </Button>

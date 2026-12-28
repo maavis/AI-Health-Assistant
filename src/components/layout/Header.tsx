@@ -1,69 +1,181 @@
 import Link from "next/link";
-import { Badge } from "@/components/ui/Badge";
+import { Suspense } from "react";
 import { Container } from "@/components/layout/Container";
-import { appConfig } from "@/lib/config";
+import { HeaderAuthButton } from "@/components/layout/HeaderAuthButton";
+import { TextSizeControls } from "@/components/layout/TextSizeControls";
+import { HeaderNotificationBell } from "@/components/notifications/HeaderNotificationBell";
+import { BrandLockup } from "@/components/ui/BrandLogo";
+
+const NAV_ITEMS: readonly {
+  readonly href: string;
+  readonly label: string;
+  readonly icon:
+    | "home"
+    | "health"
+    | "meds"
+    | "delivery"
+    | "services"
+    | "consultations"
+    | "ai"
+    | "profile";
+}[] = [
+  { href: "/", label: "Ana Sayfa", icon: "home" },
+  { href: "/health-status", label: "Sağlık Durumum", icon: "health" },
+  { href: "/medications", label: "İlaçlarım", icon: "meds" },
+  { href: "/delivery", label: "Teslimat Takibi", icon: "delivery" },
+  { href: "/services", label: "Sağlık Hizmetleri", icon: "services" },
+  { href: "/consultations", label: "Doktor Görüşmesi", icon: "consultations" },
+  { href: "/chat", label: "AI Asistanım", icon: "ai" },
+  { href: "/profile", label: "Profilim", icon: "profile" },
+];
+
+function NavIcon({
+  icon,
+}: {
+  readonly icon:
+    | "home"
+    | "health"
+    | "meds"
+    | "delivery"
+    | "services"
+    | "consultations"
+    | "ai"
+    | "profile";
+}) {
+  switch (icon) {
+    case "home":
+      return (
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className="h-4 w-4 shrink-0">
+          <path d="M3 10.5 12 3l9 7.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M5 9.5V20h14V9.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "health":
+      return (
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className="h-4 w-4 shrink-0">
+          <path d="M3 12h4l2.5-6 4 12 2.5-6H21" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "meds":
+      return (
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className="h-4 w-4 shrink-0">
+          <rect x="4" y="6" width="16" height="12" rx="6" />
+          <path d="M12 6v12" />
+        </svg>
+      );
+    case "delivery":
+      return (
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className="h-4 w-4 shrink-0">
+          <path d="M3 7h11v9H3V7Zm11 3h4l3 3v3h-7v-6Z" strokeLinejoin="round" />
+          <circle cx="7.5" cy="17.5" r="2" />
+          <circle cx="17.5" cy="17.5" r="2" />
+        </svg>
+      );
+    case "services":
+      return (
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className="h-4 w-4 shrink-0">
+          <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M12 7v6M9 10h6" strokeLinecap="round" />
+        </svg>
+      );
+    case "consultations":
+      return (
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className="h-4 w-4 shrink-0">
+          <rect x="3" y="6" width="13" height="12" rx="2.5" />
+          <path d="m16 10 5-2.5v9L16 14" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "ai":
+      return (
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className="h-4 w-4 shrink-0">
+          <path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 1 1 18 0Z" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "profile":
+      return (
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className="h-4 w-4 shrink-0">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 20a8 8 0 0 1 16 0" strokeLinecap="round" />
+        </svg>
+      );
+  }
+}
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-10 border-b border-slate-200/80 bg-white/85 backdrop-blur-md print:hidden dark:border-slate-800/80 dark:bg-slate-950/85">
-      <Container className="flex h-16 items-center justify-between gap-2 sm:gap-3">
-        <Link
-          href="/"
-          className="flex min-w-0 items-center gap-2 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
-        >
-          <span
-            aria-hidden="true"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-700 text-sm font-bold text-teal-50 shadow-xs"
+    <header className="sticky top-0 z-20 border-b border-[#dcd2c0] bg-[#f7f3ea]/95 backdrop-blur-md print:hidden">
+      <Container className="py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Link
+            href="/"
+            className="min-w-0 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#687c60]"
           >
-            +
-          </span>
-          <div className="flex min-w-0 flex-col">
-            <span className="truncate text-sm font-semibold tracking-tight text-slate-900 sm:text-base dark:text-slate-50">
-              {appConfig.name}
-            </span>
-            <span className="hidden text-xs text-slate-500 sm:block dark:text-slate-400">
-              Güvenli Sağlık Asistanı
-            </span>
+            <BrandLockup size="md" showSlogan />
+          </Link>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <TextSizeControls />
+            <Suspense
+              fallback={
+                <Link
+                  href="/notifications"
+                  aria-label="Bildirimler"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#d6cbb7] bg-[#fffdf9] text-[#403d35]"
+                >
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.9"
+                    className="h-5 w-5"
+                  >
+                    <path
+                      d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2c0 .5-.2 1-.6 1.4L4 17h5m6 0a3 3 0 1 1-6 0"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </Link>
+              }
+            >
+              <HeaderNotificationBell />
+            </Suspense>
+            <a
+              href="tel:112"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[#dfb4ae] bg-[#fdf1ef] px-3.5 py-2 text-sm font-bold text-[#9c2b23] transition-colors hover:bg-[#fae2de] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9c2b23]"
+            >
+              Acil: 112
+            </a>
+            <Suspense
+              fallback={
+                <Link
+                  href="/login"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#687c60] px-4 py-2 text-sm font-semibold text-white"
+                >
+                  Giriş Yap
+                </Link>
+              }
+            >
+              <HeaderAuthButton />
+            </Suspense>
           </div>
-        </Link>
+        </div>
 
         <nav
           aria-label="Ana gezinme"
-          className="flex shrink-0 items-center gap-0.5 sm:gap-1.5"
+          className="mt-3 flex flex-wrap items-center gap-1 border-t border-[#e5dccb] pt-2.5"
         >
-          <Badge variant="active" className="hidden lg:inline-flex">
-            Faz 9 · Rapor & Panel
-          </Badge>
-          <Link
-            href="/dashboard"
-            className="inline-flex min-h-[44px] items-center rounded-xl px-2 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 sm:px-3 sm:text-sm dark:text-slate-200 dark:hover:bg-slate-800"
-          >
-            Panel
-          </Link>
-          <Link
-            href="/chat"
-            className="inline-flex min-h-[44px] items-center rounded-xl px-2 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 sm:px-3 sm:text-sm dark:text-slate-200 dark:hover:bg-slate-800"
-          >
-            Sohbet
-          </Link>
-          <Link
-            href="/facilities"
-            className="hidden min-h-[44px] items-center rounded-xl px-2 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 sm:inline-flex sm:px-3 sm:text-sm dark:text-slate-200 dark:hover:bg-slate-800"
-          >
-            Kuruluşlar
-          </Link>
-          <Link
-            href="/profile"
-            className="inline-flex min-h-[44px] items-center rounded-xl px-2 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 sm:px-3 sm:text-sm dark:text-slate-200 dark:hover:bg-slate-800"
-          >
-            Profil
-          </Link>
-          <Link
-            href="/login"
-            className="inline-flex min-h-[44px] items-center rounded-xl bg-teal-700 px-2.5 text-xs font-semibold text-white transition-colors hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 sm:px-3.5 sm:text-sm dark:bg-teal-600 dark:hover:bg-teal-500"
-          >
-            Giriş
-          </Link>
+          {NAV_ITEMS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-[#403d35] transition-colors hover:bg-[#ede5d8] hover:text-[#2e2b25] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#687c60]"
+            >
+              <NavIcon icon={item.icon} />
+              <span>{item.label}</span>
+            </Link>
+          ))}
         </nav>
       </Container>
     </header>

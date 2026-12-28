@@ -19,6 +19,7 @@ import {
 import { DEFAULT_SEARCH_RADIUS_M } from "@/lib/validations/facilities";
 import type {
   FacilityCategory,
+  FacilityItem,
   GeoCoordinates,
   NearbyFacilitiesResponse,
 } from "@/types/facilities";
@@ -33,7 +34,7 @@ const FacilitiesMapCanvas = dynamic(
     loading: () => (
       <div
         aria-busy="true"
-        className="flex h-full min-h-[360px] w-full animate-pulse items-center justify-center rounded-2xl border border-slate-200 bg-slate-100 text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400"
+        className="flex h-full min-h-[360px] w-full animate-pulse items-center justify-center rounded-2xl border border-[#dcd2c0] bg-[#ede5d8] text-sm text-[#5c5549]"
       >
         Etkileşimli harita yükleniyor...
       </div>
@@ -43,6 +44,9 @@ const FacilitiesMapCanvas = dynamic(
 
 interface FacilitiesFinderProps {
   readonly initialCategory: FacilityCategory;
+  readonly preferredFacilityId?: string | null;
+  readonly onSavePreferredFacility?: (facility: FacilityItem) => void;
+  readonly preferredActionLabel?: string;
 }
 
 const CATEGORY_TABS: readonly {
@@ -78,7 +82,12 @@ function formatFetchedTime(iso: string): string {
   }
 }
 
-export function FacilitiesFinder({ initialCategory }: FacilitiesFinderProps) {
+export function FacilitiesFinder({
+  initialCategory,
+  preferredFacilityId,
+  onSavePreferredFacility,
+  preferredActionLabel,
+}: FacilitiesFinderProps) {
   const defaultProvince = TURKEY_PROVINCES[0]!;
   const defaultDistrict = defaultProvince.districts[0]!;
 
@@ -253,7 +262,7 @@ export function FacilitiesFinder({ initialCategory }: FacilitiesFinderProps) {
       {initialCategory === "emergency" ? (
         <div
           role="alert"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-rose-400 bg-rose-50 px-4 py-3 text-sm text-rose-950 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-100"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-[#d99b96] bg-[#fdf0ee] px-4 py-3 text-sm text-[#611a15]"
         >
           <p className="leading-relaxed">
             <strong className="font-bold">Acil Durum Önceliği:</strong> Hayati
@@ -263,7 +272,7 @@ export function FacilitiesFinder({ initialCategory }: FacilitiesFinderProps) {
           </p>
           <a
             href="tel:112"
-            className="inline-flex min-h-[44px] shrink-0 items-center rounded-xl bg-rose-700 px-4 py-2 text-xs font-bold text-white hover:bg-rose-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600"
+            className="inline-flex min-h-[44px] shrink-0 items-center rounded-xl bg-[#a62b23] px-4 py-2 text-xs font-bold text-white hover:bg-[#8c231c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a62b23]"
           >
             112&apos;yi Ara
           </a>
@@ -273,12 +282,12 @@ export function FacilitiesFinder({ initialCategory }: FacilitiesFinderProps) {
       <Card className="space-y-5">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">
+            <h2 className="font-heading text-lg font-semibold text-[#2e2b25]">
               Konum Seçimi ve Gizlilik
             </h2>
             <Badge variant="active">Konum Kaydedilmez</Badge>
           </div>
-          <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+          <p className="text-sm leading-relaxed text-[#5c5549]">
             Konumunuz yalnızca yakındaki sağlık kuruluşlarını listelemek için
             kullanılır; veritabanında veya tarayıcıda saklanmaz ve sunucu
             loglarına yazılmaz. Konum izni vermek istemezseniz aşağıdan il ve
@@ -362,7 +371,7 @@ export function FacilitiesFinder({ initialCategory }: FacilitiesFinderProps) {
           </Alert>
         ) : null}
 
-        <div className="flex flex-col gap-3 border-t border-slate-200/80 pt-4 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800">
+        <div className="flex flex-col gap-3 border-t border-[#e5dccb] pt-4 sm:flex-row sm:items-center sm:justify-between">
           <div
             role="tablist"
             aria-label="Sağlık kuruluşu kategorisi"
@@ -378,12 +387,12 @@ export function FacilitiesFinder({ initialCategory }: FacilitiesFinderProps) {
                   aria-selected={isSelected}
                   onClick={() => handleCategoryChange(tab.id)}
                   className={cn(
-                    "inline-flex min-h-[44px] items-center rounded-xl border px-3 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600",
+                    "inline-flex min-h-[44px] items-center rounded-2xl border px-3.5 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#687c60]",
                     isSelected
                       ? tab.id === "emergency"
-                        ? "border-rose-600 bg-rose-700 text-white dark:border-rose-500 dark:bg-rose-600"
-                        : "border-teal-700 bg-teal-700 text-white dark:border-teal-600 dark:bg-teal-600"
-                      : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:bg-slate-800",
+                        ? "border-[#a62b23] bg-[#a62b23] text-white"
+                        : "border-[#687c60] bg-[#687c60] text-white"
+                      : "border-[#d5cab7] bg-[#fffdf9] text-[#403d35] hover:bg-[#ede5d8]",
                   )}
                 >
                   {tab.label}
@@ -440,14 +449,18 @@ export function FacilitiesFinder({ initialCategory }: FacilitiesFinderProps) {
       {!activeSearchCenter ? (
         <Card className="py-10 text-center">
           <div className="mx-auto max-w-lg space-y-3">
-            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">
+            <h2 className="font-heading text-lg font-semibold text-[#2e2b25]">
               Yakındaki Sağlık Kuruluşlarını Arayın
             </h2>
-            <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            <p className="text-base leading-relaxed text-[#5c5549]">
               Başlamak için yukarıdan{" "}
-              <strong className="font-semibold">Konumumu Paylaş ve Ara</strong>{" "}
+              <strong className="font-semibold text-[#2e2b25]">
+                Konumumu Paylaş ve Ara
+              </strong>{" "}
               butonuna tıklayabilir veya manuel olarak il ve ilçe seçip{" "}
-              <strong className="font-semibold">İlçe Çevresinde Ara</strong>{" "}
+              <strong className="font-semibold text-[#2e2b25]">
+                İlçe Çevresinde Ara
+              </strong>{" "}
               seçeneğini kullanabilirsiniz.
             </p>
           </div>
@@ -456,12 +469,12 @@ export function FacilitiesFinder({ initialCategory }: FacilitiesFinderProps) {
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="space-y-0.5">
-              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">
+              <h2 className="font-heading text-lg font-semibold text-[#2e2b25]">
                 {activeLocationLabel} çevresindeki kuruluşlar
                 {searchResult ? ` (${searchResult.totalCount})` : ""}
               </h2>
               {searchResult ? (
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-[#645e53]">
                   Kaynak: {searchResult.source} ({searchResult.attribution}) ·
                   Güncellik: {formatFetchedTime(searchResult.fetchedAt)}
                 </p>
@@ -489,7 +502,7 @@ export function FacilitiesFinder({ initialCategory }: FacilitiesFinderProps) {
           </div>
 
           {searchResult ? (
-            <p className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs leading-relaxed text-slate-600 dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-400">
+            <p className="rounded-2xl border border-[#dcd2c0] bg-[#ede5d8] px-4 py-2.5 text-sm leading-relaxed text-[#403d35]">
               {searchResult.verificationNote}
             </p>
           ) : null}
@@ -503,16 +516,16 @@ export function FacilitiesFinder({ initialCategory }: FacilitiesFinderProps) {
             >
               {isLoading ? (
                 <div aria-busy="true" className="space-y-3">
-                  <div className="h-32 animate-pulse rounded-2xl bg-slate-200 dark:bg-slate-800" />
-                  <div className="h-32 animate-pulse rounded-2xl bg-slate-200 dark:bg-slate-800" />
-                  <div className="h-32 animate-pulse rounded-2xl bg-slate-200 dark:bg-slate-800" />
+                  <div className="h-32 animate-pulse rounded-2xl bg-[#e5dccb]" />
+                  <div className="h-32 animate-pulse rounded-2xl bg-[#e5dccb]" />
+                  <div className="h-32 animate-pulse rounded-2xl bg-[#e5dccb]" />
                 </div>
               ) : facilities.length === 0 ? (
                 <Card className="space-y-3 text-center">
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-50">
+                  <h3 className="font-heading text-base font-semibold text-[#2e2b25]">
                     Bu filtre ve yarıçapta kayıt bulunamadı
                   </h3>
-                  <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                  <p className="text-sm leading-relaxed text-[#5c5549]">
                     {category === "emergency"
                       ? "OpenStreetMap verisinde bu yarıçapta açıkça emergency=yes olarak etiketlenmiş acil servis kaydı bulunamadı. Doğrulanmamış hastaneler acil servis olarak işaretlenmez; tüm hastaneleri inceleyebilir veya yarıçapı büyütebilirsiniz."
                       : "Seçili yarıçapta bu kategoride sağlık kuruluşu kaydı bulunamadı. Arama yarıçapını genişletebilir veya tüm kategorileri seçebilirsiniz."}
@@ -552,6 +565,9 @@ export function FacilitiesFinder({ initialCategory }: FacilitiesFinderProps) {
                         facility={facility}
                         isSelected={facility.id === selectedFacilityId}
                         onSelect={handleSelectFacility}
+                        isPreferred={facility.id === preferredFacilityId}
+                        onSavePreferred={onSavePreferredFacility}
+                        preferredActionLabel={preferredActionLabel}
                       />
                     </li>
                   ))}
@@ -561,7 +577,7 @@ export function FacilitiesFinder({ initialCategory }: FacilitiesFinderProps) {
 
             <div
               className={cn(
-                "h-[380px] overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs lg:col-span-7 lg:h-[520px] dark:border-slate-800 dark:bg-slate-900",
+                "h-[380px] overflow-hidden rounded-2xl border border-[#dcd2c0] bg-[#fffdf9] shadow-xs lg:col-span-7 lg:h-[520px]",
                 mobileView === "list" ? "hidden lg:block" : "block",
               )}
             >

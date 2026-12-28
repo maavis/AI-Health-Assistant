@@ -200,7 +200,7 @@ export function FacilitiesMapCanvas({
         <div
           role="status"
           aria-live="polite"
-          className="absolute inset-x-3 top-3 z-[450] rounded-xl border border-amber-300 bg-amber-50/95 px-3 py-2 text-xs font-medium text-amber-950 shadow-sm dark:border-amber-800 dark:bg-amber-950/95 dark:text-amber-100"
+          className="absolute inset-x-3 top-3 z-[450] rounded-xl border border-[#e5c8a6] bg-[#fdf5ea]/95 px-3 py-2 text-xs font-medium text-[#5c3e17] shadow-sm"
         >
           Harita katmanı geçici olarak yüklenemedi; sağlık kuruluşları listesi
           eksiksiz çalışmaya devam etmektedir.

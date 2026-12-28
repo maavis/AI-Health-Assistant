@@ -476,23 +476,23 @@ export function ChatWorkspace({
 
       <section
         aria-label="Akıllı sağlık sohbeti"
-        className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-50/70 shadow-xs dark:border-slate-800 dark:bg-slate-950/60"
+        className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-3xl border border-[#dcd2c0] bg-[#f7f3ea] shadow-xs"
       >
-        <div className="flex items-center justify-between gap-3 border-b border-slate-200/80 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900/90">
+        <div className="flex items-center justify-between gap-3 border-b border-[#e5dccb] bg-[#fffdf9] px-4 py-3.5">
           <div className="flex min-w-0 items-center gap-2">
             <button
               type="button"
               onClick={() => setIsMobileDrawerOpen(true)}
               aria-label="Sohbet geçmişini aç"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 lg:hidden dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#d5cab7] bg-[#fffdf9] text-sm font-medium text-[#403d35] hover:bg-[#ede5d8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#687c60] lg:hidden"
             >
               ☰
             </button>
             <div className="min-w-0">
-              <h1 className="truncate text-base font-semibold tracking-tight text-slate-900 sm:text-lg dark:text-slate-50">
+              <h1 className="font-heading truncate text-lg font-semibold tracking-tight text-[#2e2b25] sm:text-xl">
                 {activeSession ? activeSession.title : "Yeni Sağlık Görüşmesi"}
               </h1>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-sm text-[#645e53]">
                 {isStreaming
                   ? "Asistan yanıt oluşturuyor..."
                   : "Yazılı veya Türkçe sesli şikâyet ön bilgilendirme sohbeti"}
@@ -506,7 +506,7 @@ export function ChatWorkspace({
                 type="button"
                 variant="secondary"
                 onClick={() => setIsReportModalOpen(true)}
-                className="px-3 text-xs sm:text-sm"
+                className="px-3.5 text-sm"
               >
                 Rapor Oluştur
               </Button>
@@ -523,7 +523,7 @@ export function ChatWorkspace({
           </div>
         </div>
 
-        <div className="space-y-2 border-b border-slate-200/70 bg-slate-50/90 px-3 py-2.5 sm:px-4 dark:border-slate-800/80 dark:bg-slate-950/80">
+        <div className="space-y-2 border-b border-[#e5dccb] bg-[#f7f3ea] px-3 py-2.5 sm:px-4">
           <MedicalDisclaimerBanner />
 
           {emergencyBannerSlot}
@@ -542,7 +542,7 @@ export function ChatWorkspace({
                 <div className="mt-2">
                   <a
                     href="tel:112"
-                    className="inline-flex min-h-[44px] items-center rounded-xl bg-rose-700 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600"
+                    className="inline-flex min-h-[44px] items-center rounded-xl bg-[#a62b23] px-4 py-2 text-sm font-semibold text-white hover:bg-[#8c231c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a62b23]"
                   >
                     112 Acil Çağrı Merkezi&apos;ni Ara
                   </a>
@@ -575,10 +575,10 @@ export function ChatWorkspace({
           {messages.length === 0 ? (
             <div className="mx-auto flex max-w-2xl flex-col items-center justify-center space-y-6 py-6 text-center">
               <div className="space-y-2">
-                <h2 className="text-lg font-semibold text-slate-900 sm:text-xl dark:text-slate-50">
+                <h2 className="font-heading text-xl font-semibold text-[#2e2b25] sm:text-2xl">
                   Şikâyetinizi nasıl anlatmak istersiniz?
                 </h2>
-                <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                <p className="text-base leading-relaxed text-[#5c5549]">
                   Yaşadığınız belirtileri, ne zaman başladığını ve eşlik eden
                   durumları sade bir dille yazabilirsiniz. Aşağıdaki örneklerden
                   biriyle de başlayabilirsiniz:
@@ -592,12 +592,12 @@ export function ChatWorkspace({
                     type="button"
                     disabled={isStreaming}
                     onClick={() => void sendMessage(starter.prompt)}
-                    className="flex min-h-[44px] flex-col gap-1 rounded-2xl border border-slate-200 bg-white p-4 text-left transition-colors hover:border-teal-400 hover:bg-teal-50/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 disabled:opacity-60 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-700 dark:hover:bg-teal-950/30"
+                    className="flex min-h-[48px] flex-col gap-1.5 rounded-2xl border border-[#dcd2c0] bg-[#fffdf9] p-4 text-left transition-colors hover:border-[#687c60] hover:bg-[#edf2ea] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#687c60] disabled:opacity-60"
                   >
-                    <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                    <span className="text-base font-semibold text-[#2e2b25]">
                       {starter.title}
                     </span>
-                    <span className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                    <span className="text-sm leading-relaxed text-[#5c5549]">
                       {starter.prompt}
                     </span>
                   </button>
@@ -633,7 +633,7 @@ export function ChatWorkspace({
                   setIsNearBottom(true);
                   scrollToBottom("smooth");
                 }}
-                className="min-h-[36px] rounded-full px-4 py-1.5 text-xs shadow-md"
+                className="min-h-[38px] rounded-full px-4 py-1.5 text-xs shadow-md"
               >
                 En alta git ↓
               </Button>
@@ -642,12 +642,9 @@ export function ChatWorkspace({
         </div>
 
         {errorState ? (
-          <div className="border-t border-rose-200/80 bg-rose-50/80 px-4 py-3 dark:border-rose-900/70 dark:bg-rose-950/40">
+          <div className="border-t border-[#e3b5b0] bg-[#fdf0ee] px-4 py-3">
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-              <p
-                role="alert"
-                className="text-xs font-medium text-rose-900 dark:text-rose-200"
-              >
+              <p role="alert" className="text-sm font-semibold text-[#8a261f]">
                 {errorState.message}
               </p>
               <Button
@@ -655,7 +652,7 @@ export function ChatWorkspace({
                 variant="secondary"
                 disabled={isStreaming}
                 onClick={handleRetry}
-                className="min-h-[36px] shrink-0 px-3 py-1.5 text-xs"
+                className="min-h-[38px] shrink-0 px-3.5 py-1.5 text-xs"
               >
                 Tekrar Dene
               </Button>

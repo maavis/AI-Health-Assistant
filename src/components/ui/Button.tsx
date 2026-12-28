@@ -12,13 +12,12 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-teal-700 text-white hover:bg-teal-800 active:bg-teal-900 dark:bg-teal-600 dark:hover:bg-teal-500",
+    "bg-[#687c60] text-white shadow-xs hover:bg-[#52644b] active:bg-[#42523c]",
   secondary:
-    "border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 active:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800",
+    "border border-[#d5cab7] bg-[#fffdf9] text-[#403d35] hover:bg-[#ede5d8] active:bg-[#e3d9c8]",
   danger:
-    "bg-rose-700 text-white hover:bg-rose-800 active:bg-rose-900 dark:bg-rose-600 dark:hover:bg-rose-500",
-  ghost:
-    "bg-transparent text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800",
+    "bg-[#a62b23] text-white shadow-xs hover:bg-[#8c231c] active:bg-[#731c16]",
+  ghost: "bg-transparent text-[#403d35] hover:bg-[#ede5d8]",
 };
 
 export function Button({
@@ -37,7 +36,7 @@ export function Button({
       disabled={disabled || isLoading}
       aria-busy={isLoading || undefined}
       className={cn(
-        "inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 disabled:cursor-not-allowed disabled:opacity-60",
+        "inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl px-5 py-3 text-base font-semibold transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3d6b58] disabled:cursor-not-allowed disabled:opacity-60",
         VARIANT_CLASSES[variant],
         className,
       )}

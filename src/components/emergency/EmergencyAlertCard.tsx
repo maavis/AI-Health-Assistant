@@ -27,7 +27,7 @@ function WarningIcon() {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="h-5 w-5 shrink-0 text-rose-700 dark:text-rose-300"
+      className="h-5 w-5 shrink-0 text-[#9c2b23]"
     >
       <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
       <path d="M12 9v4" />
@@ -55,24 +55,24 @@ export function EmergencyAlertCard({
     <div
       role="alert"
       aria-live="assertive"
-      className="space-y-3 rounded-2xl border-2 border-rose-500/90 bg-rose-50 p-4 text-rose-950 shadow-xs dark:border-rose-700 dark:bg-rose-950/70 dark:text-rose-50"
+      className="space-y-3 rounded-3xl border-2 border-[#d47b74] bg-[#fdf0ee] p-5 text-[#611a15] shadow-xs"
     >
       <div className="flex items-start gap-3">
-        <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-100 dark:bg-rose-900/80">
+        <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#fae0dc]">
           <WarningIcon />
         </div>
 
         <div className="min-w-0 flex-1 space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-sm font-bold tracking-tight text-rose-900 sm:text-base dark:text-rose-100">
+            <h2 className="font-heading text-base font-bold tracking-tight text-[#7c221b] sm:text-lg">
               Acil Tıbbi Değerlendirme Uyarısı — Türkiye 112
             </h2>
-            <Badge className="border-rose-300 bg-rose-100 text-rose-900 dark:border-rose-700 dark:bg-rose-900 dark:text-rose-100">
+            <Badge className="border-[#dfb4ae] bg-[#fae0dc] text-[#7c221b]">
               Yapay Zekâdan Bağımsız Kontrol
             </Badge>
           </div>
 
-          <p className="text-xs leading-relaxed text-rose-900 sm:text-sm dark:text-rose-100/95">
+          <p className="text-sm leading-relaxed text-[#611a15] sm:text-base">
             Acil tıbbi değerlendirme gerektirebilecek belirtiler bildirdiniz.
             Lütfen vakit kaybetmeden{" "}
             <strong className="font-bold">112 Acil Çağrı Merkezi</strong>
@@ -83,13 +83,13 @@ export function EmergencyAlertCard({
             {definitions.map((def) => (
               <Badge
                 key={def.code}
-                className="border-rose-400/80 bg-white/90 text-rose-900 dark:border-rose-700 dark:bg-rose-950 dark:text-rose-100"
+                className="border-[#d99b96] bg-white text-[#7c221b]"
               >
                 {def.label}
               </Badge>
             ))}
             {sourceLabel ? (
-              <span className="text-[11px] font-medium text-rose-800/90 dark:text-rose-200/90">
+              <span className="text-xs font-medium text-[#7c221b]">
                 ({sourceLabel})
               </span>
             ) : null}
@@ -97,7 +97,7 @@ export function EmergencyAlertCard({
         </div>
       </div>
 
-      <ul className="list-disc space-y-1 pl-6 text-xs leading-relaxed text-rose-900 dark:text-rose-100/90">
+      <ul className="list-disc space-y-1 pl-6 text-sm leading-relaxed text-[#611a15]">
         {primary.guidanceSteps.map((step) => (
           <li key={step}>{step}</li>
         ))}
@@ -106,7 +106,7 @@ export function EmergencyAlertCard({
       <div className="flex flex-wrap items-center gap-2 pt-1">
         <a
           href="tel:112"
-          className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-rose-700 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-rose-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600 sm:text-sm dark:bg-rose-600 dark:hover:bg-rose-500"
+          className="inline-flex min-h-[48px] items-center justify-center rounded-2xl bg-[#a62b23] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#8c231c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a62b23] sm:text-base"
         >
           112 Acil Çağrı Merkezi&apos;ni Ara
         </a>
@@ -114,14 +114,13 @@ export function EmergencyAlertCard({
         {nearbyFacilitiesHref ? (
           <Link
             href={nearbyFacilitiesHref}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-rose-400 bg-white px-4 py-2 text-xs font-semibold text-rose-900 transition-colors hover:bg-rose-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600 sm:text-sm dark:border-rose-700 dark:bg-rose-950 dark:text-rose-100 dark:hover:bg-rose-900"
+            className="inline-flex min-h-[48px] items-center justify-center rounded-2xl border border-[#d99b96] bg-white px-4 py-2.5 text-sm font-semibold text-[#7c221b] transition-colors hover:bg-[#fae2de] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a62b23]"
           >
             En Yakın Acil Servisleri Gör
           </Link>
         ) : (
-          <span className="inline-flex min-h-[44px] items-center rounded-xl border border-rose-300/80 bg-white/75 px-3.5 py-2 text-xs font-medium text-rose-900 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-200">
-            En yakın acil servise başvurun (Harita araması Faz 8&apos;de
-            eklenecek)
+          <span className="inline-flex min-h-[44px] items-center rounded-2xl border border-[#dfb4ae] bg-white/80 px-3.5 py-2 text-xs font-medium text-[#7c221b]">
+            En yakın acil servise başvurun
           </span>
         )}
 
@@ -130,14 +129,14 @@ export function EmergencyAlertCard({
             type="button"
             variant="ghost"
             onClick={onDismiss}
-            className="min-h-[44px] text-xs text-rose-900 hover:bg-rose-100 dark:text-rose-100 dark:hover:bg-rose-900/60"
+            className="min-h-[44px] text-sm text-[#7c221b] hover:bg-[#fae2de]"
           >
             Acil durum yok, belirtimi detaylandıracağım
           </Button>
         ) : null}
       </div>
 
-      <p className="border-t border-rose-200/90 pt-2 text-[11px] leading-relaxed text-rose-900/90 dark:border-rose-900 dark:text-rose-200/90">
+      <p className="border-t border-[#ebd0cc] pt-2 text-xs leading-relaxed text-[#7c221b]">
         Bu uyarı tıbbi teşhis veya tedavi önerisi değildir; yalnızca önceden
         tanımlı 8 acil belirti kategorisine göre anlık güvenlik yönlendirmesi
         sunar.

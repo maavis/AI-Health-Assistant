@@ -41,11 +41,11 @@ export default async function ProfilePage() {
                 <Badge variant="planned">Profil Henüz Doldurulmadı</Badge>
               ) : null}
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
+            <h1 className="font-heading text-2xl font-bold tracking-tight text-[#2e2b25] sm:text-3xl">
               Sağlık Profili ve Gizlilik
             </h1>
-            <p className="text-sm text-slate-600 dark:text-slate-400">
-              Oturum açan hesap: <span className="font-medium">{email}</span>
+            <p className="text-base text-[#5c5549]">
+              Oturum açan hesap: <span className="font-semibold text-[#2e2b25]">{email}</span>
             </p>
           </div>
 

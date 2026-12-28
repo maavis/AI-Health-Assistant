@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/Card";
 
 export const metadata: Metadata = {
   title: "Parola Sıfırlama",
-  description: "AI Health Assistant hesabınız için parola sıfırlama talebi.",
+  description: "Şifayı Kaptım hesabınız için parola sıfırlama talebi.",
 };
 
 export default function ResetPasswordPage() {
@@ -14,10 +14,10 @@ export default function ResetPasswordPage() {
     <div className="py-12 sm:py-16">
       <Container className="max-w-md space-y-6">
         <div className="space-y-2 text-center">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
+          <h1 className="font-heading text-2xl font-bold tracking-tight text-[#2e2b25] sm:text-3xl">
             Parola Sıfırlama
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-base text-[#5c5549]">
             E-posta adresinize güvenli bir sıfırlama bağlantısı gönderelim.
           </p>
         </div>
@@ -26,11 +26,11 @@ export default function ResetPasswordPage() {
           <ResetPasswordForm />
         </Card>
 
-        <p className="text-center text-sm text-slate-600 dark:text-slate-400">
+        <p className="text-center text-base text-[#5c5549]">
           Parolanızı hatırladınız mı?{" "}
           <Link
             href="/login"
-            className="font-semibold text-teal-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 dark:text-teal-300"
+            className="font-semibold text-[#4f6148] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#687c60]"
           >
             Giriş ekranına dönün
           </Link>

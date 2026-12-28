@@ -6,7 +6,7 @@ import { ChatWorkspaceServer } from "@/components/chat/ChatWorkspaceServer";
 export const metadata: Metadata = {
   title: "Sağlık Sohbeti",
   description:
-    "AI Health Assistant ile şikâyetlerinizi yazılı olarak paylaşın ve güvenli ön bilgilendirme alın.",
+    "Şifayı Kaptım ile şikâyetlerinizi yazılı veya sesli olarak paylaşın ve güvenli ön bilgilendirme alın.",
 };
 
 export default function ChatPage() {

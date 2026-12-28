@@ -122,11 +122,11 @@ export function ReportHistorySection({
         <div className="space-y-0.5">
           <h2
             id="report-history-heading"
-            className="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-50"
+            className="font-heading text-xl font-semibold tracking-tight text-[#2e2b25]"
           >
             Rapor Geçmişi ({filteredReportsCount})
           </h2>
-          <p className="text-xs text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-[#5c5549]">
             En yeni raporlar üstte listelenir. Başlığa ve tarih aralığına göre
             filtreleyebilirsiniz.
           </p>
@@ -134,7 +134,7 @@ export function ReportHistorySection({
 
         <Link
           href="/reports/new"
-          className="inline-flex min-h-[44px] items-center rounded-xl bg-teal-700 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 sm:text-sm dark:bg-teal-600 dark:hover:bg-teal-500"
+          className="inline-flex min-h-[48px] items-center rounded-2xl bg-[#687c60] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#52644b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#687c60]"
         >
           + Yeni Rapor Oluştur
         </Link>
@@ -207,12 +207,12 @@ export function ReportHistorySection({
       {reports.length === 0 ? (
         <Card className="py-10 text-center">
           <div className="mx-auto max-w-md space-y-3">
-            <h3 className="text-base font-semibold text-slate-900 dark:text-slate-50">
+            <h3 className="font-heading text-lg font-semibold text-[#2e2b25]">
               {totalReportsCount === 0
                 ? "Henüz kayıtlı bir sağlık raporunuz yok"
                 : "Arama kriterlerine uygun rapor bulunamadı"}
             </h3>
-            <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            <p className="text-base leading-relaxed text-[#5c5549]">
               {totalReportsCount === 0
                 ? "İlk görüşmenizden doktor görüşmesine hazırlık raporu oluşturabilir veya yeni rapor formuyla şikâyetlerinizi düzenleyebilirsiniz."
                 : "Farklı bir başlık arayabilir veya aktif tarih filtrelerini temizleyebilirsiniz."}
@@ -230,13 +230,13 @@ export function ReportHistorySection({
                 <>
                   <Link
                     href="/chat"
-                    className="inline-flex min-h-[44px] items-center rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500"
+                    className="inline-flex min-h-[48px] items-center rounded-2xl bg-[#687c60] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#52644b]"
                   >
                     Sohbete Git
                   </Link>
                   <Link
                     href="/reports/new"
-                    className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+                    className="inline-flex min-h-[48px] items-center rounded-2xl border border-[#d5cab7] bg-[#fffdf9] px-5 py-2.5 text-sm font-semibold text-[#403d35] hover:bg-[#ede5d8]"
                   >
                     Manuel Rapor Oluştur
                   </Link>
@@ -259,7 +259,7 @@ export function ReportHistorySection({
                       <div className="flex flex-wrap items-center gap-2">
                         <Link
                           href={`/reports/${report.id}`}
-                          className="text-base font-semibold text-slate-900 underline-offset-4 hover:text-teal-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 dark:text-slate-50 dark:hover:text-teal-300"
+                          className="font-heading text-lg font-semibold text-[#2e2b25] underline-offset-4 hover:text-[#4f6148] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#687c60]"
                         >
                           {report.title}
                         </Link>
@@ -273,11 +273,11 @@ export function ReportHistorySection({
                         ) : null}
                       </div>
 
-                      <p className="line-clamp-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                      <p className="line-clamp-2 text-base leading-relaxed text-[#403d35]">
                         {report.summary}
                       </p>
 
-                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                      <p className="text-xs text-[#645e53]">
                         Tarih: {formatShortDate(report.createdAt)}
                       </p>
                     </div>
@@ -285,7 +285,7 @@ export function ReportHistorySection({
                     <div className="flex shrink-0 flex-wrap items-center gap-2">
                       <Link
                         href={`/reports/${report.id}`}
-                        className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+                        className="inline-flex min-h-[44px] items-center rounded-2xl border border-[#d5cab7] bg-[#fffdf9] px-4 py-2 text-sm font-semibold text-[#403d35] transition-colors hover:bg-[#ede5d8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#687c60]"
                       >
                         İncele / Yazdır
                       </Link>
@@ -295,7 +295,7 @@ export function ReportHistorySection({
                           variant="ghost"
                           disabled={isDeleting}
                           onClick={() => setConfirmDeleteId(report.id)}
-                          className="min-h-[44px] px-3 text-xs text-rose-700 hover:bg-rose-50 dark:text-rose-300 dark:hover:bg-rose-950/50"
+                          className="min-h-[44px] px-3 text-sm text-[#9c2b23] hover:bg-[#fdf0ee]"
                         >
                           Sil
                         </Button>
@@ -307,9 +307,9 @@ export function ReportHistorySection({
                     <div
                       role="group"
                       aria-label="Rapor silme onayı"
-                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50/80 px-3.5 py-2.5 text-xs dark:border-rose-900 dark:bg-rose-950/40"
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#e3b5b0] bg-[#fdf0ee] px-4 py-3 text-sm"
                     >
-                      <span className="font-medium text-rose-900 dark:text-rose-200">
+                      <span className="font-semibold text-[#8a261f]">
                         Bu rapor kalıcı olarak silinsin mi?
                       </span>
                       <div className="flex items-center gap-2">
@@ -319,7 +319,7 @@ export function ReportHistorySection({
                           isLoading={isDeleting}
                           loadingText="Siliniyor..."
                           onClick={() => void handleConfirmDelete(report.id)}
-                          className="min-h-[36px] px-3 py-1 text-xs"
+                          className="min-h-[38px] px-3.5 py-1 text-xs"
                         >
                           Evet, Sil
                         </Button>
@@ -328,7 +328,7 @@ export function ReportHistorySection({
                           variant="secondary"
                           disabled={isDeleting}
                           onClick={() => setConfirmDeleteId(null)}
-                          className="min-h-[36px] px-3 py-1 text-xs"
+                          className="min-h-[38px] px-3.5 py-1 text-xs"
                         >
                           Vazgeç
                         </Button>
@@ -347,14 +347,14 @@ export function ReportHistorySection({
           aria-label="Rapor sayfalama"
           className="flex items-center justify-between gap-3 pt-2"
         >
-          <span className="text-xs text-slate-600 dark:text-slate-400">
+          <span className="text-sm text-[#5c5549]">
             Sayfa {currentPage} / {totalPages}
           </span>
           <div className="flex items-center gap-2">
             {currentPage > 1 ? (
               <Link
                 href={buildDashboardUrl(searchQuery, dateRange, currentPage - 1)}
-                className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+                className="inline-flex min-h-[44px] items-center rounded-2xl border border-[#d5cab7] bg-[#fffdf9] px-4 py-2 text-sm font-semibold text-[#403d35] hover:bg-[#ede5d8]"
               >
                 ← Önceki
               </Link>
@@ -362,7 +362,7 @@ export function ReportHistorySection({
             {currentPage < totalPages ? (
               <Link
                 href={buildDashboardUrl(searchQuery, dateRange, currentPage + 1)}
-                className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+                className="inline-flex min-h-[44px] items-center rounded-2xl border border-[#d5cab7] bg-[#fffdf9] px-4 py-2 text-sm font-semibold text-[#403d35] hover:bg-[#ede5d8]"
               >
                 Sonraki →
               </Link>

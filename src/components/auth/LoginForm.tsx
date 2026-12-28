@@ -74,7 +74,7 @@ export function LoginForm({ nextPath }: LoginFormProps) {
       <div className="flex items-center justify-end">
         <Link
           href="/reset-password"
-          className="text-sm font-medium text-teal-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 dark:text-teal-300"
+          className="text-sm font-semibold text-[#4f6148] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#687c60]"
         >
           Parolamı unuttum
         </Link>

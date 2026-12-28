@@ -117,10 +117,10 @@ export function RegisterForm() {
         />
       </FormField>
 
-      <div className="space-y-1.5 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/60">
+      <div className="space-y-1.5 rounded-2xl border border-[#dcd2c0] bg-[#f7f3ea] p-4">
         <label
           htmlFor="register-kvkk"
-          className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-slate-700 dark:text-slate-300"
+          className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-[#403d35]"
         >
           <input
             id="register-kvkk"
@@ -131,7 +131,7 @@ export function RegisterForm() {
             aria-describedby={
               state.fieldErrors?.kvkkConsent ? "register-kvkk-error" : undefined
             }
-            className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-400 text-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
+            className="mt-1 h-4 w-4 shrink-0 rounded border-[#b8ae9e] accent-[#687c60] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#687c60]"
           />
           <span>
             Sağlık profili verilerimin yalnızca kendi hesabıma özel (RLS korumalı)
@@ -143,7 +143,7 @@ export function RegisterForm() {
           <p
             id="register-kvkk-error"
             role="alert"
-            className="text-xs font-medium text-rose-700 dark:text-rose-400"
+            className="text-sm font-semibold text-[#9c2b23]"
           >
             {state.fieldErrors.kvkkConsent}
           </p>

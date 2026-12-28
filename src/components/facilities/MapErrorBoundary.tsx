@@ -32,7 +32,7 @@ export class MapErrorBoundary extends Component<
   public override render(): ReactNode {
     if (this.state.hasError) {
       return (
-        <div className="flex h-full min-h-[260px] items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex h-full min-h-[260px] items-center justify-center rounded-2xl border border-[#dcd2c0] bg-[#f7f3ea] p-6">
           <Alert variant="warning" title="Harita görünümü yüklenemedi">
             Etkileşimli harita şu anda görüntülenemiyor; ancak yakındaki sağlık
             kuruluşları listesi eksiksiz çalışmaya devam etmektedir.

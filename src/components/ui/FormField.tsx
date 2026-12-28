@@ -31,16 +31,12 @@ export function FormField({
       </Label>
       {children}
       {hint && !error ? (
-        <p id={hintId} className="text-xs text-slate-600 dark:text-slate-400">
+        <p id={hintId} className="text-sm text-[#5c5549]">
           {hint}
         </p>
       ) : null}
       {error ? (
-        <p
-          id={errorId}
-          role="alert"
-          className="text-xs font-medium text-rose-700 dark:text-rose-400"
-        >
+        <p id={errorId} role="alert" className="text-sm font-semibold text-[#9c2b23]">
           {error}
         </p>
       ) : null}

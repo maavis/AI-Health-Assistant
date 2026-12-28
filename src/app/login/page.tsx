@@ -3,13 +3,14 @@ import Link from "next/link";
 import { LoginForm } from "@/components/auth/LoginForm";
 import { Container } from "@/components/layout/Container";
 import { Alert } from "@/components/ui/Alert";
+import { BrandLockup } from "@/components/ui/BrandLogo";
 import { Card } from "@/components/ui/Card";
 import { sanitizeNextPath } from "@/lib/security/redirect";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 
 export const metadata: Metadata = {
   title: "Giriş Yap",
-  description: "AI Health Assistant hesabınıza güvenli giriş yapın.",
+  description: "Şifayı Kaptım hesabınıza güvenli giriş yapın.",
 };
 
 interface LoginPageProps {
@@ -37,11 +38,12 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
   return (
     <div className="py-12 sm:py-16">
       <Container className="max-w-md space-y-6">
-        <div className="space-y-2 text-center">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
+        <div className="space-y-3 text-center">
+          <BrandLockup size="md" showSlogan className="justify-center" />
+          <h1 className="font-heading text-2xl font-bold tracking-tight text-[#2e2b25] sm:text-3xl">
             Hesabınıza Giriş Yapın
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-base text-[#5c5549]">
             Sağlık profilinize ve size özel kayıtlara güvenle erişin.
           </p>
         </div>
@@ -64,11 +66,11 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
           <LoginForm nextPath={nextPath} />
         </Card>
 
-        <p className="text-center text-sm text-slate-600 dark:text-slate-400">
+        <p className="text-center text-base text-[#5c5549]">
           Henüz hesabınız yok mu?{" "}
           <Link
             href="/register"
-            className="font-semibold text-teal-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 dark:text-teal-300"
+            className="font-semibold text-[#4f6148] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#687c60]"
           >
             Hesap oluşturun
           </Link>

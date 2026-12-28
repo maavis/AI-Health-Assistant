@@ -31,17 +31,17 @@ export default async function ReportDetailPage({
       <div className="py-12 sm:py-16">
         <Container className="max-w-xl">
           <Card className="space-y-4 text-center">
-            <h1 className="text-xl font-bold text-slate-900 dark:text-slate-50">
+            <h1 className="font-heading text-2xl font-bold text-[#2e2b25]">
               Rapor bulunamadı
             </h1>
-            <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            <p className="text-base leading-relaxed text-[#5c5549]">
               Aradığınız sağlık raporu silinmiş olabilir veya mevcut kullanıcı
               hesabınıza ait değildir.
             </p>
             <div className="flex justify-center pt-1">
               <Link
                 href="/dashboard"
-                className="inline-flex min-h-[44px] items-center rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500"
+                className="inline-flex min-h-[48px] items-center rounded-2xl bg-[#687c60] px-5 py-2.5 text-base font-semibold text-white hover:bg-[#52644b]"
               >
                 Kullanıcı Paneline Dön
               </Link>

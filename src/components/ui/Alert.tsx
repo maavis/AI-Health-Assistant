@@ -12,19 +12,19 @@ interface AlertProps {
 
 const ALERT_STYLES: Record<AlertVariant, { box: string; badge: string }> = {
   info: {
-    box: "border-slate-300 bg-slate-50 text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200",
+    box: "border-[#dcd2c3] bg-[#f5efe5] text-[#3a332c]",
     badge: "Bilgi",
   },
   success: {
-    box: "border-teal-300 bg-teal-50 text-teal-900 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-100",
+    box: "border-[#b7d3c4] bg-[#e8f1ec] text-[#214536]",
     badge: "Başarılı",
   },
   warning: {
-    box: "border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-100",
+    box: "border-[#e5c8a6] bg-[#fdf5ea] text-[#6d4517]",
     badge: "Uyarı",
   },
   error: {
-    box: "border-rose-300 bg-rose-50 text-rose-900 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-100",
+    box: "border-[#e3b5b0] bg-[#fdf0ee] text-[#8a261f]",
     badge: "Hata",
   },
 };
@@ -43,14 +43,12 @@ export function Alert({
       role={isAssertive ? "alert" : "status"}
       aria-live={isAssertive ? "assertive" : "polite"}
       className={cn(
-        "rounded-xl border px-4 py-3 text-sm leading-relaxed",
+        "rounded-2xl border px-5 py-4 text-base leading-relaxed",
         style.box,
         className,
       )}
     >
-      <div className="font-semibold">
-        {title ?? style.badge}
-      </div>
+      <div className="font-semibold">{title ?? style.badge}</div>
       <div className="mt-1">{children}</div>
     </div>
   );

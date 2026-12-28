@@ -5,7 +5,7 @@ import { Card } from "@/components/ui/Card";
 
 export const metadata: Metadata = {
   title: "Yeni Parola Belirle",
-  description: "AI Health Assistant hesabınız için yeni parola belirleyin.",
+  description: "Şifayı Kaptım hesabınız için yeni parola belirleyin.",
 };
 
 export default function UpdatePasswordPage() {
@@ -13,10 +13,10 @@ export default function UpdatePasswordPage() {
     <div className="py-12 sm:py-16">
       <Container className="max-w-md space-y-6">
         <div className="space-y-2 text-center">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
+          <h1 className="font-heading text-2xl font-bold tracking-tight text-[#2e2b25] sm:text-3xl">
             Yeni Parola Belirleyin
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-base text-[#5c5549]">
             Hesabınızın güvenliği için güçlü bir parola oluşturun.
           </p>
         </div>

@@ -1,11 +1,21 @@
 export interface AppConfig {
   readonly name: string;
+  readonly slogan: string;
   readonly url: string;
   readonly description: string;
 }
 
-const DEFAULT_APP_NAME = "AI Health Assistant";
+const DEFAULT_APP_NAME = "Şifayı Kaptım";
+const DEFAULT_APP_SLOGAN = "Sağlığın hep yanında.";
 const DEFAULT_APP_URL = "http://localhost:3000";
+
+function normalizeBrandName(rawName: string | undefined): string {
+  const trimmed = rawName?.trim();
+  if (!trimmed || trimmed.toLowerCase() === "ai health assistant") {
+    return DEFAULT_APP_NAME;
+  }
+  return trimmed;
+}
 
 function normalizeUrl(rawUrl: string | undefined): string {
   if (!rawUrl) {
@@ -25,9 +35,9 @@ function normalizeUrl(rawUrl: string | undefined): string {
 }
 
 export const appConfig: AppConfig = {
-  name: process.env.NEXT_PUBLIC_APP_NAME?.trim() || DEFAULT_APP_NAME,
+  name: normalizeBrandName(process.env.NEXT_PUBLIC_APP_NAME),
+  slogan: DEFAULT_APP_SLOGAN,
   url: normalizeUrl(process.env.NEXT_PUBLIC_APP_URL?.trim()),
   description:
-    "Modern, güvenli ve sürdürülebilir yapay zeka destekli sağlık asistanı web uygulaması.",
+    "Şifayı Kaptım — Sağlığın hep yanında. İlaç takibi, sağlık grafikleri, yakındaki eczane ve aile sağlığı merkezleri, doktor görüşmesi ve güvenli yapay zekâ sağlık rehberliği.",
 };
-

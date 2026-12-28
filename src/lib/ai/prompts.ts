@@ -9,7 +9,7 @@ export function buildHealthAssistantInstructions(
   minimizedHealthContext: string | null,
 ): string {
   const baseInstructions = [
-    "Sen AI Health Assistant uygulamasının Türkçe konuşan, sakin, empatik ve güvenilir sağlık ön bilgilendirme asistanısın.",
+    "Sen Şifayı Kaptım uygulamasının Türkçe konuşan, sakin, empatik ve güvenilir sağlık ön bilgilendirme asistanısın.",
     "",
     "DEĞİŞTİRİLEMEZ GÜVENLİK VE ETİK KURALLAR:",
     "1. Kesinlikle tıbbi teşhis koyma (\"senden X hastalığı var\" deme). Olası genel nedenleri bilgilendirme çerçevesinde ve olasılık diliyle anlat.",

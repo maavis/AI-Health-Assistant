@@ -1,6 +1,6 @@
 # Teknoloji ve Sürüm Dokümantasyonu (TECH_STACK)
 
-Bu doküman, **AI Health Assistant** projesinde kullanılan tüm teknolojilerin kesin sürümlerini, kullanım amaçlarını ve mimari rollerini belgeler. Kurulu paket sürümleri doğrudan [package.json](./package.json) ve [package-lock.json](./package-lock.json) dosyalarından doğrulanmıştır.
+Bu doküman, **Şifayı Kaptım** (*"Sağlığın hep yanında."*) projesinde kullanılan tüm teknolojilerin kesin sürümlerini, kullanım amaçlarını ve mimari rollerini belgeler. Kurulu paket sürümleri doğrudan [package.json](./package.json) ve [package-lock.json](./package-lock.json) dosyalarından doğrulanmıştır.
 
 **Son Doğrulama Tarihi:** 2026-12-28 (Faz 1–2, 6–8 Tamamlandı · Faz 3–5, 9–10 Kod, Test, Güvenlik & CI Hazır)
 
@@ -14,6 +14,7 @@ Bu doküman, **AI Health Assistant** projesinde kullanılan tüm teknolojilerin 
 | **npm** | `11.19.0` | Bağımlılık ve betik yönetimi | Paket kurulumu, kilit dosyası (`package-lock.json`) ve proje komutlarının yürütülmesi |
 | **Web Speech API** | Tarayıcı Yerleşik (`tr-TR`) | Türkçe sesli şikâyet girişi (Faz 6 — ek npm paketi yok) | `src/hooks/useSpeechRecognition.ts` ve `src/lib/nlp/cleanTurkishTranscript.ts` üzerinden onaylı ses-metin akışı |
 | **Geolocation API & OpenStreetMap Overpass** | Tarayıcı Yerleşik + Canlı OSM API | Açık izinli konum ve gerçek sağlık kuruluşu verisi (Faz 8 — API anahtarsız) | `src/hooks/useGeolocation.ts` ve `/api/facilities/nearby` üzerinden gerçek zamanlı kuruluş sorgusu |
+| **WebRTC & MediaDevices API** | Tarayıcı Yerleşik (ek npm paketi yok) | Açık izinli kamera/mikrofon kontrolü ve canlı görüşme istemci altyapısı | `src/hooks/useMediaDevices.ts`, `src/lib/consultations/webrtcClient.ts` ve `/api/consultations/[id]/join-token` |
 
 ---
 
@@ -63,6 +64,7 @@ Aşağıdaki barındırma platformu henüz canlı ortama bağlanmamıştır; kur
 | Teknoloji Adı | Durum | Hedef Faz | Planlanan Kullanım Amacı | Planlanan Projedeki Rolü |
 | --- | --- | --- | --- | --- |
 | **Vercel** | Canlı Yayın Bekliyor (Kılavuz Hazır) | Faz 10 (`10.7`) | Üretim ve Preview barındırma | Kullanıcı onayıyla şifreli ortam değişkenleri, HTTPS alan adı, canlı duman testi ve anında rollback |
+| **WebRTC SFU / TURN & Hekim Tele-Tıp Servisi** | Harici Servis Entegrasyonu Bekliyor | Canlı Doktor Görüşmesi | İki taraflı gerçek zamanlı ses/görüntü aktarımı ve hekim oturum yönetimi | LiveKit / Daily / Twilio Video gibi yönetilen SFU+TURN altyapısı ve arka plan Web Push (VAPID) servisi |
 
 ---
 

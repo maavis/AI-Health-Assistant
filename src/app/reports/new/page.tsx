@@ -120,7 +120,7 @@ export default async function NewReportPage({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Link
             href="/dashboard"
-            className="inline-flex min-h-[44px] items-center rounded-xl px-3 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+            className="inline-flex min-h-[44px] items-center rounded-xl px-3 text-sm font-semibold text-[#403d35] hover:bg-[#ede5d8]"
           >
             ← Kullanıcı Paneline Dön
           </Link>
@@ -128,10 +128,10 @@ export default async function NewReportPage({
         </div>
 
         <div className="space-y-1.5">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
+          <h1 className="font-heading text-2xl font-bold tracking-tight text-[#2e2b25] sm:text-3xl">
             Yeni Sağlık Şikâyeti Raporu
           </h1>
-          <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+          <p className="text-base leading-relaxed text-[#5c5549]">
             Doktor görüşmesi öncesinde şikâyetlerinizi düzenli bir belge hâline
             getirin. Kaydetmeden önce tüm alanları gözden geçirebilirsiniz.
           </p>

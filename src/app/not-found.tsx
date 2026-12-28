@@ -14,13 +14,13 @@ export default function NotFoundPage() {
       <Container className="max-w-xl space-y-6">
         <Card className="space-y-5 p-6 sm:p-8">
           <div className="space-y-2">
-            <p className="text-xs font-semibold tracking-wider text-teal-700 uppercase dark:text-teal-300">
+            <p className="text-xs font-bold tracking-wider text-[#4f6148] uppercase">
               404 — Sayfa Bulunamadı
             </p>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
+            <h1 className="font-heading text-2xl font-bold tracking-tight text-[#2e2b25] sm:text-3xl">
               Aradığınız sayfa bulunamadı
             </h1>
-            <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="text-base leading-relaxed text-[#403d35]">
               Bağlantı değişmiş veya kaldırılmış olabilir. Aşağıdaki güvenli
               bağlantılardan devam edebilirsiniz.
             </p>
@@ -29,27 +29,27 @@ export default function NotFoundPage() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 dark:bg-teal-600 dark:hover:bg-teal-500"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-2xl bg-[#687c60] px-5 py-2.5 text-base font-semibold text-white transition-colors hover:bg-[#52644b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#687c60]"
             >
               Ana Sayfaya Dön
             </Link>
             <Link
-              href="/facilities"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+              href="/services"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-2xl border border-[#d5cab7] bg-[#fffdf9] px-5 py-2.5 text-base font-semibold text-[#403d35] transition-colors hover:bg-[#ede5d8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#687c60]"
             >
-              Sağlık Kuruluşları
+              Sağlık Hizmetleri
             </Link>
           </div>
 
           <div
             role="note"
             aria-label="Acil durum yönlendirmesi"
-            className="rounded-xl border border-rose-300 bg-rose-50 p-4 text-xs leading-relaxed text-rose-950 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-100"
+            className="rounded-2xl border border-[#dfb4ae] bg-[#fdf0ee] p-4 text-sm leading-relaxed text-[#7c221b]"
           >
             Acil tıbbi yardım gerekiyorsa lütfen vakit kaybetmeden{" "}
             <a
               href="tel:112"
-              className="font-bold underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600"
+              className="font-bold text-[#9c2b23] underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9c2b23]"
             >
               112 Acil Çağrı Merkezi&apos;ni arayın
             </a>{" "}

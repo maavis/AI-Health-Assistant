@@ -1,6 +1,6 @@
-# AI Health Assistant — Proje Yol Haritası (ROADMAP)
+# Şifayı Kaptım — Proje Yol Haritası (ROADMAP)
 
-Bu dosya, **AI Health Assistant** projesinin **10 fazlı** yüksek seviyeli özetidir. Token dostu geliştirme prensibi gereği ayrıntılı TODO listeleri, teknik kriterler ve test senaryoları her fazın kendi dosyasında tutulur.
+Bu dosya, **Şifayı Kaptım** (*"Sağlığın hep yanında."*) projesinin **10 fazlı** yüksek seviyeli özetidir. Token dostu geliştirme prensibi gereği ayrıntılı TODO listeleri, teknik kriterler ve test senaryoları her fazın kendi dosyasında tutulur.
 
 ## Token Dostu Çalışma Kuralı
 
@@ -27,6 +27,9 @@ Bu dosya, **AI Health Assistant** projesinin **10 fazlı** yüksek seviyeli öze
 
 - [docs/GEREKSINIM_ANALIZI.md](../docs/GEREKSINIM_ANALIZI.md) — Kullanıcı senaryoları, fonksiyonel/teknik gereksinimler ve sistem/veri mimarisi diyagramları
 - [docs/DEPLOYMENT_AND_MAINTENANCE.md](../docs/DEPLOYMENT_AND_MAINTENANCE.md) — Vercel yayına alma, PHI maskeli izleme, yedekleme, rollback ve bakım kılavuzu
+- [supabase/migrations/202612280001_medications_and_consultations.sql](../supabase/migrations/202612280001_medications_and_consultations.sql) — İlaç takibi (`medications`, `medication_logs`) ve online görüşme talep (`consultation_requests`) RLS şeması
+- [supabase/migrations/202612280002_health_measurements_and_reminders.sql](../supabase/migrations/202612280002_health_measurements_and_reminders.sql) — Sağlık ölçümleri (`health_measurements`) ve ilaç hatırlatma ayarları (`medication_reminders`) RLS şeması
+- [supabase/migrations/202612280003_notifications_and_live_consultations.sql](../supabase/migrations/202612280003_notifications_and_live_consultations.sql) — Bildirim merkezi (`notifications`, `notification_preferences`) ve şifreli görüşme odası (`consultation_rooms`) RLS şeması
 - [AGENTS.md](../AGENTS.md) — Antigravity ve AI geliştirme ilkeleri (Security, Performance, UX, Front-End Design)
 - [TECH_STACK.md](../TECH_STACK.md) — Kurulu ve planlanan teknolojilerin kesin sürüm envanteri
 - [PROJE_MAKALESI.md](../PROJE_MAKALESI.md) — Problem tanımı, çözüm mimarisi, hedef kitle ve kazanımlar

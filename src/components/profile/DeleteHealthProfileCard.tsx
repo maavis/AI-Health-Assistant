@@ -18,13 +18,13 @@ export function DeleteHealthProfileCard() {
   );
 
   return (
-    <Card className="border-rose-200/90 dark:border-rose-900/70">
+    <Card className="border-[#e3b5b0] bg-[#fdf5f4]">
       <div className="space-y-4">
         <div className="space-y-1">
-          <h2 className="text-base font-semibold text-rose-800 dark:text-rose-300">
+          <h2 className="font-heading text-lg font-semibold text-[#8a261f]">
             Sağlık Profili Verilerini Sil
           </h2>
-          <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+          <p className="text-base leading-relaxed text-[#403d35]">
             Bu işlem alerji, kronik rahatsızlık, düzenli ilaç ve acil not
             kayıtlarınızı veritabanından kalıcı olarak kaldırır. Kullanıcı
             hesabınız açık kalmaya devam eder.
@@ -46,14 +46,14 @@ export function DeleteHealthProfileCard() {
         <form action={formAction} className="space-y-4">
           <label
             htmlFor="confirm-delete-health-profile"
-            className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-slate-700 dark:text-slate-300"
+            className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-[#403d35]"
           >
             <input
               id="confirm-delete-health-profile"
               name="confirmDelete"
               type="checkbox"
               required
-              className="mt-0.5 h-4 w-4 shrink-0 rounded border-rose-400 text-rose-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600"
+              className="mt-1 h-4 w-4 shrink-0 rounded border-[#c98882] accent-[#a62b23] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a62b23]"
             />
             <span>
               Sağlık profili verilerimin geri alınamayacak şekilde kalıcı olarak

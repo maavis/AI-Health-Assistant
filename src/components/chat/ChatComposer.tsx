@@ -74,7 +74,7 @@ export function ChatComposer({
   return (
     <form
       onSubmit={handleFormSubmit}
-      className="border-t border-slate-200/80 bg-white p-3 sm:p-4 dark:border-slate-800 dark:bg-slate-900/90"
+      className="border-t border-[#e4dbcd] bg-[#fffdf9] p-3.5 sm:p-4"
     >
       {statusBanner ? <div className="mb-3">{statusBanner}</div> : null}
 
@@ -98,10 +98,10 @@ export function ChatComposer({
             aria-invalid={isOverLimit || undefined}
             aria-describedby="chat-composer-meta"
             className={cn(
-              "block max-h-42 min-h-[44px] w-full resize-none rounded-xl border bg-slate-50 px-3.5 py-2.5 text-sm leading-relaxed text-slate-900 placeholder:text-slate-500 transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-slate-950 dark:text-slate-50 dark:placeholder:text-slate-400",
+              "block max-h-42 min-h-[48px] w-full resize-none rounded-2xl border bg-[#faf7f2] px-4 py-3 text-base leading-relaxed text-[#2c2621] placeholder:text-[#7c7166] transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3d6b58] disabled:cursor-not-allowed disabled:opacity-60",
               isOverLimit
-                ? "border-rose-500 focus-visible:outline-rose-600"
-                : "border-slate-300 dark:border-slate-700",
+                ? "border-[#c4453c] focus-visible:outline-[#a62b23]"
+                : "border-[#d8cdbc]",
             )}
           />
         </div>
@@ -128,16 +128,16 @@ export function ChatComposer({
 
       <div
         id="chat-composer-meta"
-        className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400"
+        className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#645e53]"
       >
         <span>Enter: Gönder · Shift+Enter: Yeni satır</span>
         <span
           className={cn(
             "tabular-nums",
             isOverLimit
-              ? "font-semibold text-rose-700 dark:text-rose-400"
+              ? "font-semibold text-[#9c2b23]"
               : isNearLimit
-                ? "font-medium text-amber-700 dark:text-amber-300"
+                ? "font-medium text-[#7a4b15]"
                 : undefined,
           )}
         >

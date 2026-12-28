@@ -1,10 +1,12 @@
-# AI Health Assistant
+# Şifayı Kaptım
 
-AI Health Assistant, kullanıcıların sağlık şikâyetlerini daha anlaşılır hâle getirmelerine, olası nedenler hakkında genel bilgi edinmelerine ve sağlık profesyonellerine başvurmadan önce şikâyetlerini düzenli bir şekilde ifade edebilmelerine yardımcı olmak amacıyla geliştirilen yapay zekâ destekli, modern ve güvenli bir web uygulamasıdır.
+**Slogan:** *Sağlığın hep yanında.*
 
-> **Tıbbi Sorumluluk Reddi:** AI Health Assistant bir **teşhis veya tedavi sistemi değildir**; hiçbir durumda bir hekimin veya sağlık kuruluşunun yerini almaz. Uygulama yalnızca destekleyici genel ön bilgilendirme sağlamayı, doktor görüşmesine hazırlığı kolaylaştırmayı ve acil durumlarda profesyonel sağlık hizmetlerine (`112`) yönlendirmeyi amaçlar.
+**Şifayı Kaptım**, kullanıcıların sağlık şikâyetlerini daha anlaşılır hâle getirmelerine, ilaçlarını ve kişisel sağlık değerlerini düzenli takip etmelerine, yakın sağlık kuruluşlarına ulaşmalarına ve doktor görüşmelerine hazırlıklı katılmalarına yardımcı olmak amacıyla geliştirilen yapay zekâ destekli, modern ve güvenli bir dijital sağlık platformudur.
 
-> **Proje Durumu:** **Faz 1–2** tamamlanmıştır. **Faz 3** (Supabase Auth/RLS ve `/profile`), **Faz 4** (`openai@7.80.0` asistan motoru), **Faz 5** (`/chat`), **Faz 6** (Türkçe sesli giriş ve NLP), **Faz 7** (8 kategorili AI-bağımsız `112` acil kontrol), **Faz 8** (konum tabanlı `/facilities` harita/liste) ve **Faz 9** (`health_reports` SQL/RLS göçü, sohbetten rapor taslağı, `/dashboard` paneli ve yazdırılabilir `/reports/[id]` detay ekranı) kod olarak geliştirilmiştir (canlı Supabase SQL göçleri ve canlı RLS testleri kullanıcı ortamında doğrulama beklemektedir). **Faz 10** (otomatik test paketi, güvenlik/performans denetimi, CI/CD ve Vercel yayını) sıradaki fazdır.
+> **Tıbbi Sorumluluk Reddi:** Şifayı Kaptım bir **teşhis veya tedavi sistemi değildir**; hiçbir durumda bir hekimin veya sağlık kuruluşunun yerini almaz. Uygulama yalnızca destekleyici genel ön bilgilendirme sağlamayı, doktor görüşmesine hazırlığı kolaylaştırmayı ve acil durumlarda profesyonel sağlık hizmetlerine (`112`) yönlendirmeyi amaçlar.
+
+> **Proje Durumu:** **Faz 1–2, 6–8** tamamlanmıştır; **Faz 3–5, 9–10** kod, SQL/RLS şemaları, otomatik birim/E2E testleri (Vitest + masaüstü/tablet/`375px` mobil Playwright), CSP/HSTS sıkılaştırması ve GitHub Actions CI geçidi hazırlanmıştır. Buna ek olarak sıcak krem/adaçayı/zeytin/pudra paletli (`#F7F3EA`, `#EDE5D8`, `#A3B49A`, `#687C60`, `#E8CFC7`, `#403D35`) **Şifayı Kaptım** marka kimliği (özgün kalp + sağlık logosu), 12 bölümlü dijital sağlık merkezi ana sayfası, **Bildirim Merkezi** (`/notifications` + üst menü bildirim zili), **Sesli/Görüntülü Doktor Görüşmesi Hazırlık, Açık Kamera/Mikrofon İzni, Bekleme Odası ve Kısa Süreli Şifreli WebRTC Oda Altyapısı** (`/consultations`, `/consultations/[id]/room`, `/consultations/preview`), `/health-status`, `/medications`, `/duty-pharmacies`, `/delivery` (açıkça etiketli DEMO simülasyon) ve `/services` sayfaları geliştirilmiştir. Canlı Vercel yayını (`10.7`) ve gerçek hekim/tele-tıp TURN/SFU sunucu entegrasyonu kullanıcı onayı ve harici servis yapılandırması beklemektedir.
 
 ---
 
@@ -12,7 +14,7 @@ AI Health Assistant, kullanıcıların sağlık şikâyetlerini daha anlaşılı
 
 ### 1.1. Proje Hakkında
 
-Web tabanlı olarak geliştirilen AI Health Assistant; tamamlandığında kullanıcıların metin veya Türkçe sesli giriş aracılığıyla sağlık şikâyetlerini paylaşabilmelerini, olası nedenler hakkında anlaşılır genel bilgilendirme alabilmelerini ve doktor görüşmesinde kullanılabilecek düzenli bir ön değerlendirme raporu oluşturabilmelerini hedefler.
+Web tabanlı olarak geliştirilen **Şifayı Kaptım**; kullanıcıların metin veya Türkçe sesli giriş aracılığıyla sağlık şikâyetlerini paylaşabilmelerini, olası nedenler hakkında anlaşılır genel bilgilendirme alabilmelerini ve doktor görüşmesinde kullanılabilecek düzenli bir ön değerlendirme raporu oluşturabilmelerini hedefler.
 
 ### 1.2. Problem Tanımı
 
@@ -41,7 +43,7 @@ Faz bazlı plan doğrultusunda geliştirilecek sistemin hedeflediği temel çöz
 
 ### 1.4. Hedef Kitle
 
-AI Health Assistant, sağlık sorunları hakkında ön bilgi edinmek ve sağlık hizmetlerine daha hazırlıklı şekilde başvurmak isteyen geniş bir kullanıcı kitlesine hitap etmektedir:
+**Şifayı Kaptım**, sağlık sorunları hakkında ön bilgi edinmek ve sağlık hizmetlerine daha hazırlıklı şekilde başvurmak isteyen geniş bir kullanıcı kitlesine hitap etmektedir:
 
 - Sağlık şikâyetlerini anlamlandırmak isteyen bireyler.
 - Doktor görüşmesi öncesinde belirtilerini ve geçmişini düzenlemek isteyen kullanıcılar.
@@ -64,6 +66,8 @@ Aşağıdaki tablo projenin çekirdek altyapısı ile planlanan sistem modüller
 | **Güvenlik ve Acil Durum Kontrolleri** | Önceden tanımlanmış **8 acil belirti kategorisini** yapay zekâdan bağımsız değerlendiren deterministik kontrol motoru (`src/lib/emergency/`) ve Türkiye `112` Acil Çağrı Merkezi yönlendirmesi. | Tamamlandı | [Faz 7](./ROADMAP/FAZ-7.md) |
 | **Sağlık Kuruluşu Bulma** | Açık izinli Geolocation API (ve manuel Türkiye il/ilçe yedeği), canlı OpenStreetMap Overpass `/api/facilities/nearby`, katı `emergency=yes` doğrulaması ve kod bölünmüş Leaflet harita/liste (`/facilities`). | Tamamlandı | [Faz 8](./ROADMAP/FAZ-8.md) |
 | **Doktor Görüşmesi Raporları ve Geçmiş** | `health_reports` SQL/RLS şeması, sohbetten onaylı taslak oluşturma, `/dashboard` paneli, arama/filtreleme ve `@media print` yazdırılabilir `/reports/[id]` detay görünümü. | Kod & SQL Hazır | [Faz 9](./ROADMAP/FAZ-9.md) |
+| **Dijital Sağlık Merkezi, İlaç Takibi, Grafikler & Hizmetler** | Sıcak krem/zeytin/pudra 12 bölümlü ana panel (`A / A+ / A++`), `/health-status` (8 ölçüm, çizgi/trend/halka grafikler + `202612280002_health_measurements_and_reminders.sql` RLS), `/medications` (günlük/haftalık/aylık çizelge, hatırlatma ayarları), `/duty-pharmacies` (sıfır tahmini nöbetçi verisi), `/delivery` (açıkça etiketli DEMO simülasyon) ve `/services`. | Kod & SQL Hazır | [Faz 10+](./ROADMAP/FAZ-10.md) |
+| **Bildirim Merkezi & Canlı Doktor Görüşmesi Altyapısı** | Üst menü bildirim zili, `/notifications` (gerçek olay odaklı PHI'siz bildirim geçmişi ve tercihler), sesli/görüntülü/yazılı görüşme talepleri, açık izinli kamera/mikrofon önizlemesi, bekleme odası, kısa süreli şifreli oda token API'si (`/api/consultations/[id]/join-token`), WebRTC istemci katmanı ve `202612280003_notifications_and_live_consultations.sql` RLS şeması. | Altyapı & SQL Hazır (Harici TURN/SFU + Hekim Portalı Bekliyor) | [Faz 10+](./ROADMAP/FAZ-10.md) |
 
 ---
 
@@ -71,7 +75,7 @@ Aşağıdaki tablo projenin çekirdek altyapısı ile planlanan sistem modüller
 
 ### 3.1. Katmanlı Mimari Özeti
 
-AI Health Assistant, modern web teknolojileri kullanılarak modüler bir mimariyle geliştirilmektedir:
+**Şifayı Kaptım**, modern web teknolojileri kullanılarak modüler bir mimariyle geliştirilmektedir:
 
 - **Frontend ve Uygulama Altyapısı** *(Aktif)*: Next.js (App Router, Server & Client Components), React, TypeScript (`strict` mode) ve Tailwind CSS ile bileşen tabanlı, mobil öncelikli ve erişilebilir arayüz.
 - **Backend ve Veritabanı** *(SDK Kurulu · Şema/Auth Planlandı — Faz 3)*: Supabase (Authentication, PostgreSQL ve kullanıcı bazlı RLS) ile Next.js Route Handlers / Server Actions üzerinden sunucu tarafı servisler.
@@ -284,4 +288,4 @@ Tüm commit başlıkları **Conventional Commits** (`<tür>(<kapsam>): <kısa a�
 
 ### 8.3. Sonuç
 
-AI Health Assistant; yapay zekâ ve modern web teknolojilerini güvenlik öncelikli bir mimaride bir araya getirerek bireylerin sağlık şikâyetlerini ifade etme, genel sağlık bilgilerine erişme ve sağlık hizmetlerine hazırlanma süreçlerini kolaylaştırmayı hedeflemektedir. Temel amaç, yapay zekâyı sağlık profesyonellerinin yerine koymak değil; kullanıcıların sağlık süreçlerinde daha bilinçli, hazırlıklı ve erişilebilir bir dijital deneyim yaşamalarına katkıda bulunmaktır.
+**Şifayı Kaptım**; yapay zekâ ve modern web teknolojilerini güvenlik öncelikli bir mimaride bir araya getirerek bireylerin sağlık şikâyetlerini ifade etme, genel sağlık bilgilerine erişme ve sağlık hizmetlerine hazırlanma süreçlerini kolaylaştırmayı hedeflemektedir. Temel amaç, yapay zekâyı sağlık profesyonellerinin yerine koymak değil; kullanıcıların sağlık süreçlerinde daha bilinçli, hazırlıklı ve erişilebilir bir dijital deneyim yaşamalarına katkıda bulunmaktır.

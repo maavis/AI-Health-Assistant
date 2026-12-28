@@ -13,23 +13,23 @@ export function MedicalDisclaimerBanner({
       role="note"
       aria-label="Tıbbi sorumluluk reddi"
       className={cn(
-        "flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-300/90 bg-amber-50/90 px-4 py-2.5 text-xs leading-relaxed text-amber-950 dark:border-amber-800/80 dark:bg-amber-950/50 dark:text-amber-100",
+        "flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e5cda8] bg-[#fdf6ea] px-4 py-3 text-sm leading-relaxed text-[#5c3e17]",
         className,
       )}
     >
       <div className="space-y-0.5">
         <p>
-          <span className="font-semibold">Bilgilendirme:</span> Bu asistan
-          tıbbi teşhis veya tedavi yerine geçmez. Kesin değerlendirme için
-          lütfen bir hekime başvurun.
+          <span className="font-bold">Bilgilendirme:</span> Bu asistan tıbbi
+          teşhis veya tedavi yerine geçmez. Kesin değerlendirme için lütfen bir
+          hekime başvurun.
         </p>
-        <p className="text-[11px] text-amber-900/90 dark:text-amber-200/90">
+        <p className="text-xs text-[#6e4c21]">
           {EMERGENCY_NON_GUARANTEE_NOTICE_TR}
         </p>
       </div>
       <a
         href="tel:112"
-        className="inline-flex min-h-[36px] shrink-0 items-center rounded-lg border border-rose-300 bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-800 transition-colors hover:bg-rose-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600 dark:border-rose-800 dark:bg-rose-950/70 dark:text-rose-200 dark:hover:bg-rose-900/70"
+        className="inline-flex min-h-[44px] shrink-0 items-center rounded-xl border border-[#e3b5b0] bg-[#fdf0ee] px-4 py-2 text-sm font-bold text-[#9c2b23] transition-colors hover:bg-[#fae2de] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9c2b23]"
       >
         Acil Durum: 112
       </a>

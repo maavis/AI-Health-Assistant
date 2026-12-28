@@ -102,16 +102,16 @@ export function ChatReportModal({
       <div
         aria-hidden="true"
         onClick={onClose}
-        className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"
+        className="fixed inset-0 bg-[#2e2b25]/55 backdrop-blur-xs"
       />
 
-      <div className="relative z-10 flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
+      <div className="relative z-10 flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-[#dcd2c0] bg-[#fffdf9] shadow-xl">
+        <div className="flex items-center justify-between gap-3 border-b border-[#e5dccb] px-5 py-4">
           <div className="space-y-0.5">
             <div className="flex flex-wrap items-center gap-2">
               <h2
                 id="chat-report-modal-title"
-                className="text-base font-semibold text-slate-900 dark:text-slate-50"
+                className="font-heading text-lg font-semibold text-[#2e2b25]"
               >
                 Doktor Görüşmesi Raporu Oluştur
               </h2>
@@ -123,7 +123,7 @@ export function ChatReportModal({
                 </Badge>
               ) : null}
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-sm text-[#5c5549]">
               Taslağı kaydetmeden önce tüm alanları serbestçe düzenleyebilir
               veya iptal edebilirsiniz.
             </p>
@@ -133,7 +133,7 @@ export function ChatReportModal({
             type="button"
             onClick={onClose}
             aria-label="Rapor penceresini kapat"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 dark:text-slate-300 dark:hover:bg-slate-800"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-sm font-medium text-[#403d35] hover:bg-[#ede5d8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#687c60]"
           >
             ✕
           </button>
@@ -143,10 +143,10 @@ export function ChatReportModal({
           {isLoading ? (
             <div
               aria-busy="true"
-              className="space-y-4 py-8 text-center text-sm text-slate-600 dark:text-slate-400"
+              className="space-y-4 py-8 text-center text-base text-[#5c5549]"
             >
-              <div className="mx-auto h-6 w-48 animate-pulse rounded-lg bg-slate-200 dark:bg-slate-800" />
-              <div className="h-24 animate-pulse rounded-xl bg-slate-200 dark:bg-slate-800" />
+              <div className="mx-auto h-6 w-48 animate-pulse rounded-lg bg-[#e5dccb]" />
+              <div className="h-24 animate-pulse rounded-xl bg-[#e5dccb]" />
               <p>Görüşmenizden şikâyet raporu taslağı hazırlanıyor...</p>
             </div>
           ) : errorMessage ? (

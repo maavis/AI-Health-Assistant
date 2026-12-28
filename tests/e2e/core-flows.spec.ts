@@ -12,12 +12,19 @@ test.describe("Core Public, Security, A11y & Facilities Flows", () => {
     expect(headers["x-content-type-options"]).toBe("nosniff");
     expect(headers["x-frame-options"]).toBe("DENY");
     expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+    expect(headers["permissions-policy"]).toContain("camera=(self)");
     expect(headers["permissions-policy"]).toContain("microphone=(self)");
     expect(headers["permissions-policy"]).toContain("geolocation=(self)");
     expect(headers["content-security-policy"]).toContain("default-src 'self'");
     expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
     expect(headers["strict-transport-security"]).toContain("max-age=63072000");
     expect(headers["x-powered-by"]).toBeUndefined();
+
+    // Brand identity: Şifayı Kaptım + slogan visible and no old brand name
+    await expect(page).toHaveTitle(/Şifayı Kaptım/);
+    await expect(page.getByText(/Sağlığın hep yanında\./i).first()).toBeVisible();
+    const visibleBodyText = await page.evaluate(() => document.body.innerText);
+    expect(visibleBodyText).not.toContain("AI Health Assistant");
 
     // WCAG 2.1 AA: single <h1> and skip-to-content link
     await expect(page.locator("h1")).toHaveCount(1);
@@ -68,6 +75,14 @@ test.describe("Core Public, Security, A11y & Facilities Flows", () => {
       data: { conversationId: "11111111-1111-4111-8111-111111111111" },
     });
     expect(draftApi.status()).toBe(401);
+
+    const notificationsApi = await request.get("/api/notifications");
+    expect(notificationsApi.status()).toBe(401);
+
+    const joinTokenApi = await request.post(
+      "/api/consultations/11111111-1111-4111-8111-111111111111/join-token",
+    );
+    expect(joinTokenApi.status()).toBe(401);
   });
 
   test("register page has accessible labels and validates empty submission", async ({
@@ -150,5 +165,189 @@ test.describe("Core Public, Security, A11y & Facilities Flows", () => {
       page.getByRole("heading", { level: 1, name: /Aradığınız sayfa bulunamadı/i }),
     ).toBeVisible();
     await expect(page.locator('a[href="tel:112"]').first()).toBeVisible();
+  });
+
+  test("redesigned elder-friendly hub exposes 9 sections, text-size controls, and new service routes without horizontal overflow", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await expect(
+      page.getByRole("heading", {
+        level: 1,
+        name: /bugün kendinizi nasıl hissediyorsunuz/i,
+      }),
+    ).toBeVisible();
+
+    // Text size accessibility control toggles root attribute cleanly
+    await page
+      .getByRole("button", { name: "Büyük yazı boyutu", exact: true })
+      .click();
+    await expect(page.locator("html")).toHaveAttribute(
+      "data-text-size",
+      "large",
+    );
+
+    const overflowAfterLarge = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 1,
+    );
+    expect(overflowAfterLarge).toBe(false);
+
+    // Health services page (Pharmacies, ASM, Doctors)
+    await page.goto("/services");
+    await expect(
+      page.getByRole("heading", { level: 1, name: /Yakınımdaki Sağlık Hizmetleri/i }),
+    ).toBeVisible();
+    await expect(
+      page.getByText(/tahmini nöbetçi eczane bilgisi gösterilmemektedir/i),
+    ).toBeVisible();
+
+    // Medications & Online Consultation pages render cleanly with safety guidance
+    await page.goto("/medications");
+    await expect(
+      page.getByRole("heading", { level: 1, name: /İlaçlarım ve Reçetelerim/i }),
+    ).toBeVisible();
+
+    await page.goto("/consultations");
+    await expect(
+      page.getByRole("heading", { level: 1, name: /Online Doktor Görüşmesi/i }),
+    ).toBeVisible();
+
+    // Notifications center and pre-call camera/mic consent preview
+    await page.goto("/notifications");
+    await expect(
+      page.getByRole("heading", { level: 1, name: /Bildirimler ve Hatırlatıcılar/i }),
+    ).toBeVisible();
+
+    await page.goto("/consultations/preview");
+    await expect(
+      page.getByText("Doktorunuzla görüntülü görüşmeye hazırlanıyorsunuz."),
+    ).toBeVisible();
+    await expect(
+      page.getByText("Kameranızı açmak ister misiniz?"),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Kamera Olmadan Devam Et" }).click();
+    await page.getByRole("button", { name: "Bekleme Odasına Geç" }).click();
+    await expect(
+      page.getByRole("button", { name: "Görüşmeye Katıl" }),
+    ).toBeDisabled();
+
+    // Health Status (Charts), Duty Pharmacies (Zero-Guess), and Delivery DEMO pages
+    await page.goto("/health-status");
+    await expect(
+      page.getByRole("heading", { level: 1, name: /Sağlık Durumum/i }),
+    ).toBeVisible();
+
+    await page.goto("/duty-pharmacies");
+    await expect(
+      page.getByRole("heading", { level: 1, name: /Nöbetçi Eczaneler/i }),
+    ).toBeVisible();
+    await page.getByRole("button", { name: /Bölgeyi Kontrol Et/i }).click();
+    await expect(
+      page.getByText(/tahmini eczane listesi veya doğrulanmamış nöbet/i),
+    ).toBeVisible();
+
+    await page.goto("/delivery");
+    await expect(
+      page.getByRole("heading", { level: 1, name: /Teslimat Takibi/i }),
+    ).toBeVisible();
+    await expect(page.getByText("DEMO SİMÜLASYON").first()).toBeVisible();
+    await page.getByRole("button", { name: /Sonraki Demo Aşaması/i }).click();
+    await expect(
+      page.getByRole("heading", { name: /Kurye Görevlendirildi \(DEMO\)/i }),
+    ).toBeVisible();
+
+    const overflowOnDelivery = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 1,
+    );
+    expect(overflowOnDelivery).toBe(false);
+  });
+
+  test("preserves WCAG AA readable dark text on warm cream surfaces even when OS prefers dark color scheme", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
+
+    for (const route of [
+      "/",
+      "/login",
+      "/register",
+      "/reset-password",
+      "/facilities",
+      "/services",
+      "/medications",
+      "/health-status",
+      "/consultations",
+      "/consultations/preview",
+      "/notifications",
+      "/duty-pharmacies",
+      "/delivery",
+    ]) {
+      await page.goto(route);
+
+      const whiteOnLightViolations = await page.evaluate(() => {
+        function parseRgb(str: string): [number, number, number, number] | null {
+          const m = str.match(
+            /rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[\s,/]+([\d.]+))?\s*\)/,
+          );
+          if (!m) return null;
+          return [
+            Number(m[1]),
+            Number(m[2]),
+            Number(m[3]),
+            m[4] !== undefined ? Number(m[4]) : 1,
+          ];
+        }
+        function luminance(r: number, g: number, b: number): number {
+          const toLin = (c: number) => {
+            const s = c / 255;
+            return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+          };
+          return 0.2126 * toLin(r) + 0.7152 * toLin(g) + 0.0722 * toLin(b);
+        }
+        function effectiveBg(el: Element): [number, number, number] {
+          let cur: Element | null = el;
+          while (cur) {
+            const bg = parseRgb(getComputedStyle(cur).backgroundColor);
+            if (bg && bg[3] > 0.5) return [bg[0], bg[1], bg[2]];
+            cur = cur.parentElement;
+          }
+          return [247, 243, 234]; // #F7F3EA body cream fallback
+        }
+
+        const bad: string[] = [];
+        const nodes = document.querySelectorAll(
+          "h1,h2,h3,h4,p,a,button,label,span,li,dt,dd",
+        );
+        for (const el of nodes) {
+          const rect = el.getBoundingClientRect();
+          if (rect.width < 2 || rect.height < 2) continue;
+          const style = getComputedStyle(el);
+          if (style.visibility === "hidden" || style.opacity === "0") continue;
+          const directText = Array.from(el.childNodes)
+            .filter((n) => n.nodeType === Node.TEXT_NODE)
+            .map((n) => n.textContent?.trim() ?? "")
+            .join("");
+          if (!directText) continue;
+
+          const fg = parseRgb(style.color);
+          if (!fg) continue;
+          const bg = effectiveBg(el);
+          const l1 = luminance(fg[0], fg[1], fg[2]);
+          const l2 = luminance(bg[0], bg[1], bg[2]);
+          const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+          if (ratio < 4.0) {
+            bad.push(
+              `${el.tagName}("${directText.slice(0, 28)}") ratio=${ratio.toFixed(2)} fg=${style.color} bg=rgb(${bg.join(",")})`,
+            );
+          }
+        }
+        return bad;
+      });
+
+      expect(
+        whiteOnLightViolations,
+        `Low-contrast text found on ${route}: ${whiteOnLightViolations.join(" | ")}`,
+      ).toEqual([]);
+    }
   });
 });

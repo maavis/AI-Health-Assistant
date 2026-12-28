@@ -1,4 +1,6 @@
-# AI Health Assistant — Proje Tanıtım Makalesi
+# Şifayı Kaptım — Proje Tanıtım Makalesi
+
+**Slogan:** *Sağlığın hep yanında.*
 
 ## 1. Problem Tanımı
 
@@ -13,7 +15,7 @@ Bireyler günlük yaşamlarında karşılaştıkları sağlık şikâyetlerini, 
 
 ## 2. Projenin Amacı
 
-**AI Health Assistant**, bireylerin sağlık şikâyetlerini yazılı veya Türkçe sesli olarak güvenle aktarabilmelerini; yapay zekâ destekli ön bilgilendirme almalarını, **yapay zekâdan bağımsız acil belirti kontrolüyle** kritik durumlarda derhal **Türkiye 112** ve yakındaki sağlık kuruluşlarına yönlendirilmelerini ve doktor görüşmesine yardımcı düzenli şikâyet raporları oluşturabilmelerini sağlayan modern bir web uygulaması geliştirmeyi amaçlar.
+**Şifayı Kaptım**, bireylerin sağlık şikâyetlerini yazılı veya Türkçe sesli olarak güvenle aktarabilmelerini; yapay zekâ destekli ön bilgilendirme almalarını, **yapay zekâdan bağımsız acil belirti kontrolüyle** kritik durumlarda derhal **Türkiye 112** ve yakındaki sağlık kuruluşlarına yönlendirilmelerini ve doktor görüşmesine yardımcı düzenli şikâyet raporları oluşturabilmelerini sağlayan modern bir dijital sağlık platformu geliştirmeyi amaçlar.
 
 > **Temel Etik İlke:** Uygulama hiçbir zaman bir hekimin veya sağlık kuruluşunun yerini almaz; tıbbi teşhis koymaz, ilaç veya doz reçete etmez. Acil belirti tespitinde yapay zekâ modelinden bağımsız olarak kullanıcıyı derhal **112 Acil Çağrı Merkezi**'ne ve en yakın acil servise yönlendirir.
 

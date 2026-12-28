@@ -55,29 +55,27 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
     >
       <div
         className={cn(
-          "max-w-[90%] space-y-2 rounded-2xl border px-4 py-3 text-sm leading-relaxed sm:max-w-prose",
+          "max-w-[92%] space-y-2 rounded-3xl border px-5 py-4 text-base leading-relaxed shadow-2xs sm:max-w-prose",
           isUser
-            ? "border-teal-700 bg-teal-700 text-white dark:border-teal-600 dark:bg-teal-700"
-            : "border-slate-200 bg-white text-slate-800 shadow-2xs dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100",
+            ? "rounded-br-md border-[#335a4a] bg-[#3d6b58] text-white"
+            : "rounded-bl-md border-[#e3d9c8] bg-[#fffdf9] text-[#2c2621]",
         )}
       >
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <span
             className={cn(
               "font-semibold",
-              isUser
-                ? "text-teal-50"
-                : "text-teal-800 dark:text-teal-300",
+              isUser ? "text-[#e4f0ea]" : "text-[#355e4d]",
             )}
           >
-            {isUser ? "Siz" : "AI Health Assistant"}
+            {isUser ? "Siz" : "AI Sağlık Asistanı"}
           </span>
 
           <div className="flex items-center gap-2">
             {message.emergencyCategory ? (
               <Badge
                 variant="planned"
-                className="border-rose-300 bg-rose-100 text-rose-900 dark:border-rose-800 dark:bg-rose-950 dark:text-rose-200"
+                className="border-[#e3b5b0] bg-[#fdf0ee] text-[#8a261f]"
               >
                 Acil Uyarı
               </Badge>
@@ -87,9 +85,7 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
                 dateTime={message.createdAt}
                 className={cn(
                   "tabular-nums",
-                  isUser
-                    ? "text-teal-100/90"
-                    : "text-slate-500 dark:text-slate-400",
+                  isUser ? "text-[#dbeae2]" : "text-[#6b6056]",
                 )}
               >
                 {timeLabel}
@@ -108,7 +104,7 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
               ) : (
                 <ul
                   key={`ul-${blockIndex}`}
-                  className="list-disc space-y-1 pl-5"
+                  className="list-disc space-y-1.5 pl-5"
                 >
                   {block.items.map((item, itemIndex) => (
                     <li key={`li-${blockIndex}-${itemIndex}`}>
@@ -119,16 +115,16 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
               ),
             )
           ) : isStreaming ? (
-            <p className="text-slate-500 dark:text-slate-400">
+            <p
+              aria-live="polite"
+              className="flex items-center gap-2 text-sm text-[#5c5249]"
+            >
+              <span
+                aria-hidden="true"
+                className="inline-block h-2.5 w-2.5 animate-pulse rounded-full bg-[#3d6b58]"
+              />
               Yanıt hazırlanıyor...
             </p>
-          ) : null}
-
-          {isStreaming && blocks.length > 0 ? (
-            <span
-              aria-hidden="true"
-              className="inline-block h-4 w-1.5 animate-pulse rounded-xs bg-teal-600 align-middle motion-reduce:animate-none dark:bg-teal-400"
-            />
           ) : null}
         </div>
       </div>

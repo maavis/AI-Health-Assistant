@@ -1,36 +1,55 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #020617;
-    --foreground: #f8fafc;
-  }
+  --background: #f7f3ea;
+  --foreground: #403d35;
+  --surface-card: #fffdf9;
+  --surface-beige: #ede5d8;
+  --accent-sage: #a3b49a;
+  --accent-olive: #687c60;
+  --accent-olive-dark: #4f6148;
+  --accent-blush: #e8cfc7;
+  --surface-blush: #f6ebe7;
+  --surface-sage: #edf2ea;
+  --border-warm: #dcd2c0;
+  --text-heading: #2e2b25;
+  --text-muted: #645e53;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans:
-    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+    var(--font-source-sans), system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-lora), Georgia, Cambria, "Times New Roman", serif;
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
     "Courier New", monospace;
 }
 
 html {
-  color-scheme: light dark;
+  color-scheme: light;
+  font-size: 16px;
+}
+
+html[data-text-size="large"] {
+  font-size: 18px;
+}
+
+html[data-text-size="xlarge"] {
+  font-size: 20px;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  line-height: 1.62;
+}
+
+.font-heading {
+  font-family: var(--font-serif);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -51,11 +70,12 @@ body {
 @media print {
   html {
     color-scheme: light;
+    font-size: 12pt !important;
   }
 
   body {
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #2e2b25 !important;
     font-size: 11pt;
     line-height: 1.45;
   }
@@ -64,7 +84,7 @@ body {
     border: none !important;
     box-shadow: none !important;
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #2e2b25 !important;
     padding: 0 !important;
     margin: 0 !important;
   }
