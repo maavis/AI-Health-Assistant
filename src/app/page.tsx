@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
@@ -39,19 +40,19 @@ const INFRASTRUCTURE_ITEMS: readonly InfrastructureItem[] = [
   },
   {
     id: "supabase",
-    name: "Supabase",
+    name: "Supabase Auth & RLS",
     description:
-      "SSR ve istemci SDK temel altyapısı kuruldu; veritabanı, kimlik doğrulama ve RLS Faz 3'te entegre edilecek.",
+      "PostgreSQL profilleri, kullanıcı bazlı Row Level Security, oturum yenileme ve sağlık profili katmanı hazırlandı.",
     status: "active",
-    statusLabel: "Altyapı Hazır",
+    statusLabel: "Aktif · Faz 3",
   },
   {
     id: "openai",
-    name: "OpenAI API",
+    name: "OpenAI & Akıllı Sohbet",
     description:
-      "Yapay zekâ destekli sağlık asistanı motoru Faz 4'te sunucu tarafında entegre edilecek.",
-    status: "planned",
-    statusLabel: "Planlanan · Faz 4",
+      "Sunucu tarafı akışlı SSE API (/api/assistant/chat), PII minimizasyonu ve mobil uyumlu sohbet arayüzü (/chat) hazırlandı.",
+    status: "active",
+    statusLabel: "Aktif · Faz 4–5",
   },
 ];
 
@@ -74,17 +75,37 @@ export default function HomePage() {
   return (
     <div className="py-12 sm:py-16">
       <Container className="space-y-12">
-        <section className="space-y-4">
-          <Badge variant="active">Proje Altyapısı Kuruldu</Badge>
+        <section className="space-y-5">
+          <Badge variant="active">Faz 9 · Sağlık Raporlama ve Panel</Badge>
           <h1 className="max-w-2xl text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-50">
             {appConfig.name}
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
-            İlk aşama olan temel proje altyapısı, modüler klasör yapısı, sıkı
-            tip güvenliği ve güvenlik başlıklarıyla hazırlandı. Bir sonraki
-            fazlarda kimlik doğrulama, veritabanı ve yapay zeka entegrasyonları
-            eklenecektir.
+            Güvenli kimlik doğrulama, RLS korumalı sağlık profili, OpenAI
+            sağlık asistanı, Türkçe sesli giriş, 8 kategorili 112 acil durum
+            kontrolü, yakındaki sağlık kuruluşları haritası ve doktor
+            görüşmesine yönelik yazdırılabilir şikâyet raporları hazırlandı.
           </p>
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <Link
+              href="/dashboard"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 dark:bg-teal-600 dark:hover:bg-teal-500"
+            >
+              Kullanıcı Paneli
+            </Link>
+            <Link
+              href="/chat"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+            >
+              Sohbete Başla
+            </Link>
+            <Link
+              href="/facilities"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-xl px-4 py-2.5 text-sm font-semibold text-teal-700 transition-colors hover:bg-teal-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 dark:text-teal-300 dark:hover:bg-teal-950/60"
+            >
+              Yakındaki Kuruluşlar
+            </Link>
+          </div>
         </section>
 
         <section aria-labelledby="stack-heading" className="space-y-5">
