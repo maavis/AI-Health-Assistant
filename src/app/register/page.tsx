@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RegisterForm } from "@/components/auth/RegisterForm";
-import { Container } from "@/components/layout/Container";
+import { SifayiHeartLogo } from "@/components/home/HomeBotanicalArt";
 import { Alert } from "@/components/ui/Alert";
-import { BrandLockup } from "@/components/ui/BrandLogo";
+import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
+import { logSupabaseConfigDiagnostic } from "@/lib/supabase/diagnostics";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 
 export const metadata: Metadata = {
@@ -15,42 +16,44 @@ export const metadata: Metadata = {
 
 export default function RegisterPage() {
   const supabaseReady = isSupabaseConfigured();
+  if (!supabaseReady) {
+    logSupabaseConfigDiagnostic("register_page");
+  }
 
   return (
-    <div className="py-12 sm:py-16">
-      <Container className="max-w-md space-y-6">
-        <div className="space-y-3 text-center">
-          <BrandLockup size="md" showSlogan className="justify-center" />
-          <h1 className="font-heading text-2xl font-bold tracking-tight text-[#2e2b25] sm:text-3xl">
-            Hesap Oluşturun
-          </h1>
-          <p className="text-base text-[#5c5549]">
-            Sağlık profiliniz yalnızca sizin oturumunuza özel (RLS) olarak
-            saklanır.
-          </p>
-        </div>
-
-        {!supabaseReady ? (
-          <Alert variant="warning" title="Yapılandırma gerekli">
-            Kayıt işlemini test etmek için <code>.env.local</code> dosyasına
-            Supabase proje bilgilerinizi ekleyin.
-          </Alert>
-        ) : null}
-
-        <Card>
-          <RegisterForm />
-        </Card>
-
-        <p className="text-center text-base text-[#5c5549]">
-          Zaten hesabınız var mı?{" "}
-          <Link
-            href="/login"
-            className="font-semibold text-[#4f6148] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#687c60]"
-          >
-            Giriş yapın
-          </Link>
+    <div className="space-y-5">
+      <div className="flex flex-col items-center space-y-2.5 text-center">
+        <SifayiHeartLogo className="h-14 w-14" />
+        <Badge variant="active">KVKK Uyumlu & Kişiye Özel</Badge>
+        <h1 className="font-heading text-3xl font-semibold tracking-tight text-[#2d2a24]">
+          Yeni Hesap <em className="italic text-[#364f2f]">Oluşturun</em>
+        </h1>
+        <p className="max-w-sm text-[15px] leading-relaxed text-[#5c564b]">
+          Sağlık profiliniz yalnızca sizin oturumunuza özel (RLS korumalı)
+          olarak saklanır.
         </p>
-      </Container>
+      </div>
+
+      {!supabaseReady ? (
+        <Alert variant="warning" title="Yapılandırma gerekli">
+          Kayıt işlemini test etmek için <code>.env.local</code> dosyasına
+          Supabase proje bilgilerinizi ekleyin.
+        </Alert>
+      ) : null}
+
+      <Card className="rounded-[24px] p-6 shadow-[0_6px_24px_rgba(62,56,44,0.06)] sm:p-7">
+        <RegisterForm />
+      </Card>
+
+      <p className="text-center text-[15px] text-[#5c564b]">
+        Zaten hesabınız var mı?{" "}
+        <Link
+          href="/login"
+          className="font-semibold text-[#364f2f] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4c6844]"
+        >
+          Giriş yapın
+        </Link>
+      </p>
     </div>
   );
 }

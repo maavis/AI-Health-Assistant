@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { logSupabaseConfigDiagnostic } from "@/lib/supabase/diagnostics";
 import { getSupabaseEnv, isSupabaseConfigured } from "@/lib/supabase/env";
 import { sanitizeNextPath } from "@/lib/security/redirect";
 import type { Database } from "@/types/database";
@@ -29,6 +30,7 @@ export async function updateSupabaseSession(
   const { pathname, search } = request.nextUrl;
 
   if (!isSupabaseConfigured()) {
+    logSupabaseConfigDiagnostic("proxy");
     if (isProtectedRoute(pathname)) {
       const loginUrl = request.nextUrl.clone();
       loginUrl.pathname = "/login";

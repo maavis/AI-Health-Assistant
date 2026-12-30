@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { FacilitiesFinder } from "@/components/facilities/FacilitiesFinder";
-import { Container } from "@/components/layout/Container";
 import { Badge } from "@/components/ui/Badge";
+import { PageHeader } from "@/components/ui/PageHeader";
 import {
   FACILITY_CATEGORIES,
   type FacilityCategory,
@@ -33,25 +33,25 @@ export default async function FacilitiesPage({
   const initialCategory = parseInitialCategory(params.category);
 
   return (
-    <div className="py-8 sm:py-12">
-      <Container className="max-w-6xl space-y-6">
-        <section className="space-y-2">
-          <div className="flex flex-wrap items-center gap-2">
+    <div className="space-y-5">
+      <PageHeader
+        tone="sage"
+        badges={
+          <>
             <Badge variant="active">OpenStreetMap Canlı Veri</Badge>
             <Badge variant="neutral">Açık İzinli Konum / Manuel İl-İlçe</Badge>
-          </div>
-          <h1 className="font-heading text-2xl font-bold tracking-tight text-[#2e2b25] sm:text-3xl">
-            Yakındaki Sağlık Kuruluşları
-          </h1>
-          <p className="max-w-3xl text-base leading-relaxed text-[#5c5549]">
-            Çevrenizdeki hastaneleri, doğrulanmış acil servisleri, aile sağlığı
-            merkezlerini ve eczaneleri harita ve erişilebilir liste üzerinde
-            görüntüleyin.
-          </p>
-        </section>
+          </>
+        }
+        title={
+          <>
+            Yakındaki{" "}
+            <em className="italic text-[#364f2f]">Sağlık Kuruluşları</em>
+          </>
+        }
+        description="Çevrenizdeki hastaneleri, doğrulanmış acil servisleri, aile sağlığı merkezlerini ve eczaneleri harita ve erişilebilir liste üzerinde görüntüleyin."
+      />
 
-        <FacilitiesFinder initialCategory={initialCategory} />
-      </Container>
+      <FacilitiesFinder initialCategory={initialCategory} />
     </div>
   );
 }

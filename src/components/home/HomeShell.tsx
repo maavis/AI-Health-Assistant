@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { HomeDisclaimerBar } from "@/components/home/HomeDisclaimerBar";
 import { HomeSidebar } from "@/components/home/HomeSidebar";
 import { HomeTopHeader } from "@/components/home/HomeTopHeader";
 import type { NotificationRow } from "@/types/database";
@@ -12,6 +13,7 @@ interface HomeShellProps {
   readonly greetingPrefix: string;
   readonly unreadNotificationCount: number;
   readonly recentNotifications: readonly NotificationRow[];
+  readonly showBottomDisclaimer?: boolean;
   readonly children: ReactNode;
 }
 
@@ -22,6 +24,7 @@ export function HomeShell({
   greetingPrefix,
   unreadNotificationCount,
   recentNotifications,
+  showBottomDisclaimer = false,
   children,
 }: HomeShellProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -48,9 +51,16 @@ export function HomeShell({
         <main
           id="main-content"
           tabIndex={-1}
-          className="flex-1 px-4 py-5 outline-none sm:px-6 lg:px-7 lg:py-6"
+          className="flex-1 px-4 py-5 outline-none sm:px-6 lg:px-7 lg:py-6 print:p-0"
         >
-          <div className="mx-auto max-w-[1220px] space-y-5">{children}</div>
+          <div className="mx-auto max-w-[1220px] space-y-5 print:max-w-none">
+            {children}
+            {showBottomDisclaimer ? (
+              <div className="pt-2">
+                <HomeDisclaimerBar />
+              </div>
+            ) : null}
+          </div>
         </main>
       </div>
     </div>

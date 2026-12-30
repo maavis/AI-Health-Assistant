@@ -391,7 +391,7 @@ export function FacilitiesFinder({
                     isSelected
                       ? tab.id === "emergency"
                         ? "border-[#a62b23] bg-[#a62b23] text-white"
-                        : "border-[#687c60] bg-[#687c60] text-white"
+                        : "border-[#46613e] bg-[#46613e] text-white"
                       : "border-[#d5cab7] bg-[#fffdf9] text-[#403d35] hover:bg-[#ede5d8]",
                   )}
                 >

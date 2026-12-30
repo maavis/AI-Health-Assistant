@@ -8,7 +8,7 @@ export async function HeaderAuthButton() {
     return (
       <Link
         href="/login"
-        className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#3d6b58] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#2f5747] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3d6b58]"
+        className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#46613e] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#385031] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4c6844]"
       >
         Giriş Yap
       </Link>
@@ -42,7 +42,7 @@ export async function HeaderAuthButton() {
   return (
     <Link
       href="/login"
-      className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#3d6b58] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#2f5747] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3d6b58]"
+      className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#46613e] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#385031] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4c6844]"
     >
       Giriş Yap
     </Link>

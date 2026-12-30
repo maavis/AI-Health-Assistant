@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { Lora, Source_Sans_3 } from "next/font/google";
 import type { ReactNode } from "react";
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
 import { RootChrome } from "@/components/layout/RootChrome";
 import { appConfig } from "@/lib/config";
+import { loadAppShellContext } from "@/lib/home/shellContext";
 import "./globals.css";
 
 const lora = Lora({
@@ -53,19 +52,19 @@ interface RootLayoutProps {
   readonly children: ReactNode;
 }
 
-export default function RootLayout({ children }: RootLayoutProps) {
+export default async function RootLayout({ children }: RootLayoutProps) {
+  const shellContext = await loadAppShellContext();
+
   return (
     <html lang="tr" className={`${lora.variable} ${sourceSans.variable}`}>
-      <body className="flex min-h-screen flex-col bg-[#f7f3ea] text-[#403d35] antialiased selection:bg-[#d6e0d0] selection:text-[#2e2b25]">
+      <body className="flex min-h-screen flex-col bg-[#f6f2e8] text-[#2d2a24] antialiased selection:bg-[#dce5d3] selection:text-[#293924]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-[#3d6b58] focus:px-4 py-2.5 text-base font-semibold text-white focus:outline-2 focus:outline-offset-2 focus:outline-[#2f5747]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-[#46613e] focus:px-4 focus:py-2.5 text-base font-semibold text-white focus:outline-2 focus:outline-offset-2 focus:outline-[#385031]"
         >
           Ana içeriğe atla
         </a>
-        <RootChrome header={<Header />} footer={<Footer />}>
-          {children}
-        </RootChrome>
+        <RootChrome shellContext={shellContext}>{children}</RootChrome>
       </body>
     </html>
   );

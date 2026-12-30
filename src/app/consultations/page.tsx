@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ConsultationsHub } from "@/components/consultations/ConsultationsHub";
-import { Container } from "@/components/layout/Container";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { loadConsultationsOverview } from "@/lib/consultations/service";
 
 export const metadata: Metadata = {
@@ -16,73 +16,71 @@ export default async function ConsultationsPage() {
   const overview = await loadConsultationsOverview();
 
   return (
-    <div className="py-8 sm:py-12">
-      <Container className="max-w-5xl space-y-6">
-        <section className="space-y-3 rounded-3xl border border-[#d6cbb7] bg-[#f5e4de] p-6 sm:p-8">
-          <div className="flex flex-wrap items-center gap-2">
+    <div className="space-y-5">
+      <PageHeader
+        tone="cream"
+        badges={
+          <>
             <Badge variant="planned">Sesli, Görüntülü & Yazılı Görüşme</Badge>
             <Badge variant="neutral">Rutin Kontroller İçin</Badge>
-          </div>
-          <h1 className="font-heading text-3xl font-semibold tracking-tight text-[#2e2b25] sm:text-4xl">
-            Online Doktor <em className="italic text-[#4f6148]">Görüşmesi</em>
-          </h1>
-          <p className="max-w-3xl text-base leading-relaxed text-[#403d35] sm:text-lg">
-            Acil olmayan rutin kontrolleriniz, ilaç sorularınız veya tahlil
-            değerlendirmeleriniz için görüntülü, sesli ya da yazılı görüşme
-            talebi oluşturabilir; görüşme öncesinde kameranızı ve
-            mikrofonunuzu güvenle hazırlayabilirsiniz.
-          </p>
-        </section>
+          </>
+        }
+        title={
+          <>
+            Online Doktor <em className="italic text-[#364f2f]">Görüşmesi</em>
+          </>
+        }
+        description="Acil olmayan rutin kontrolleriniz, ilaç sorularınız veya tahlil değerlendirmeleriniz için görüntülü, sesli ya da yazılı görüşme talebi oluşturabilir; görüşme öncesinde kameranızı ve mikrofonunuzu güvenle hazırlayabilirsiniz."
+      />
 
-        {overview.isAuthenticated ? (
-          <ConsultationsHub
-            schemaReady={overview.schemaReady}
-            requests={overview.requests}
-            attachableReports={overview.attachableReports}
-          />
-        ) : (
-          <Card className="space-y-5 bg-[#fffdf9] p-6 sm:p-8">
-            <div className="space-y-2">
-              <h2 className="font-heading text-2xl font-semibold text-[#2e2b25]">
-                Görüşme talebi oluşturmak için giriş yapın
-              </h2>
-              <p className="max-w-2xl text-base leading-relaxed text-[#403d35]">
-                Görüşme notlarınız ve eklediğiniz sağlık raporları yalnızca
-                sizin hesabınızda güvenle saklanır. Dilerseniz giriş yapmadan
-                önce kamera ve mikrofon hazırlık ekranını da deneyebilirsiniz.
-                Acil durumlarda lütfen doğrudan{" "}
-                <a
-                  href="tel:112"
-                  className="font-bold text-[#9c2b23] underline underline-offset-2"
-                >
-                  112 Acil Çağrı Merkezi&apos;ni arayın
-                </a>
-                .
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/login?next=/consultations"
-                className="inline-flex min-h-[48px] items-center justify-center rounded-2xl bg-[#687c60] px-6 py-3 text-base font-semibold text-white hover:bg-[#53664c]"
+      {overview.isAuthenticated ? (
+        <ConsultationsHub
+          schemaReady={overview.schemaReady}
+          requests={overview.requests}
+          attachableReports={overview.attachableReports}
+        />
+      ) : (
+        <Card className="space-y-5 p-6 sm:p-7">
+          <div className="space-y-2">
+            <h2 className="font-heading text-2xl font-semibold text-[#2d2a24]">
+              Görüşme talebi oluşturmak için giriş yapın
+            </h2>
+            <p className="max-w-2xl text-[15px] leading-relaxed text-[#464137]">
+              Görüşme notlarınız ve eklediğiniz sağlık raporları yalnızca sizin
+              hesabınızda güvenle saklanır. Dilerseniz giriş yapmadan önce
+              kamera ve mikrofon hazırlık ekranını da deneyebilirsiniz. Acil
+              durumlarda lütfen doğrudan{" "}
+              <a
+                href="tel:112"
+                className="font-bold text-[#a82f25] underline underline-offset-2"
               >
-                Giriş Yap
-              </Link>
-              <Link
-                href="/consultations/preview"
-                className="inline-flex min-h-[48px] items-center justify-center rounded-2xl border border-[#b7c7ae] bg-[#edf2ea] px-6 py-3 text-base font-semibold text-[#2e2b25] hover:bg-[#e0eadb]"
-              >
-                Kamera ve Mikrofon Hazırlığını Dene
-              </Link>
-              <Link
-                href="/register"
-                className="inline-flex min-h-[48px] items-center justify-center rounded-2xl border border-[#d6cbb7] bg-[#fffdf9] px-6 py-3 text-base font-semibold text-[#2e2b25] hover:bg-[#ede5d8]"
-              >
-                Yeni Hesap Oluştur
-              </Link>
-            </div>
-          </Card>
-        )}
-      </Container>
+                112 Acil Çağrı Merkezi&apos;ni arayın
+              </a>
+              .
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/login?next=/consultations"
+              className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#46613e] px-6 py-2.5 text-[15px] font-semibold text-white shadow-[0_2px_8px_rgba(54,79,47,0.18)] transition-colors hover:bg-[#385031]"
+            >
+              Giriş Yap
+            </Link>
+            <Link
+              href="/consultations/preview"
+              className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-[#cfe0c6] bg-[#eef3e8] px-6 py-2.5 text-[15px] font-semibold text-[#293924] transition-colors hover:bg-[#e1ebd8]"
+            >
+              Kamera ve Mikrofon Hazırlığını Dene
+            </Link>
+            <Link
+              href="/register"
+              className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-[#dfd6c5] bg-[#f8f5ee] px-6 py-2.5 text-[15px] font-semibold text-[#2d2a24] transition-colors hover:bg-[#eee7d8]"
+            >
+              Yeni Hesap Oluştur
+            </Link>
+          </div>
+        </Card>
+      )}
     </div>
   );
 }

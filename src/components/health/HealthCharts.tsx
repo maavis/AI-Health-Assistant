@@ -17,7 +17,7 @@ export function CircularProgressGauge({
   valueLabel,
   subtitle,
   ariaLabel,
-  accentColor = "#687C60",
+  accentColor = "#4C7D46",
   trackColor = "#E6DEC9",
 }: {
   readonly percent: number;
@@ -160,7 +160,7 @@ export function BloodPressureLineChart({
           <>
             <polyline
               fill="none"
-              stroke="#687C60"
+              stroke="#4C7D46"
               strokeWidth="3"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -183,7 +183,7 @@ export function BloodPressureLineChart({
           const yDia = getY(d.value_secondary ?? d.value_primary);
           return (
             <g key={d.id}>
-              <circle cx={x} cy={ySys} r="4.5" fill="#687C60" stroke="#FFFDF9" strokeWidth="2" />
+              <circle cx={x} cy={ySys} r="4.5" fill="#4C7D46" stroke="#FFFDF9" strokeWidth="2" />
               <circle cx={x} cy={yDia} r="4.5" fill="#B57264" stroke="#FFFDF9" strokeWidth="2" />
               {i === 0 || i === data.length - 1 || i === Math.floor(data.length / 2) ? (
                 <text
@@ -203,7 +203,7 @@ export function BloodPressureLineChart({
 
       <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-[#5c5549]">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#687c60]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#4c7d46]" />
           Büyük Tansiyon (mmHg)
         </span>
         <span className="inline-flex items-center gap-1.5">
@@ -219,8 +219,8 @@ export function SingleMetricTrendChart({
   data,
   label,
   unit,
-  strokeColor = "#687C60",
-  fillColor = "#A3B49A",
+  strokeColor = "#4C7D46",
+  fillColor = "#77A36E",
 }: {
   readonly data: readonly HealthMeasurementRow[];
   readonly label: string;
@@ -402,7 +402,7 @@ export function MonthlyAdherenceGrid({
             point.scheduled === 0
               ? "bg-[#ede5d8] text-[#645e53]"
               : point.percent >= 80
-                ? "bg-[#687c60] text-white"
+                ? "bg-[#4c7d46] text-white"
                 : point.percent >= 40
                   ? "bg-[#a3b49a] text-[#2e2b25]"
                   : point.taken > 0
@@ -421,7 +421,7 @@ export function MonthlyAdherenceGrid({
       </div>
       <div className="flex flex-wrap items-center gap-3 text-xs text-[#645e53]">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-3 w-3 rounded bg-[#687c60]" /> %80+ Tamamlandı
+          <span className="h-3 w-3 rounded bg-[#4c7d46]" /> %80+ Tamamlandı
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="h-3 w-3 rounded bg-[#a3b49a]" /> %40–79 Kısmi

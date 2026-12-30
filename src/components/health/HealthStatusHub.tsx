@@ -196,7 +196,7 @@ export function HealthStatusHub({
               className={cn(
                 "min-h-[44px] rounded-xl px-4 py-2 text-sm font-semibold transition-colors",
                 rangeDays === 7
-                  ? "bg-[#687c60] text-white"
+                  ? "bg-[#46613e] text-white"
                   : "text-[#403d35] hover:bg-[#e3d9c8]",
               )}
             >
@@ -209,7 +209,7 @@ export function HealthStatusHub({
               className={cn(
                 "min-h-[44px] rounded-xl px-4 py-2 text-sm font-semibold transition-colors",
                 rangeDays === 30
-                  ? "bg-[#687c60] text-white"
+                  ? "bg-[#46613e] text-white"
                   : "text-[#403d35] hover:bg-[#e3d9c8]",
               )}
             >

@@ -5,6 +5,7 @@ import { appConfig } from "@/lib/config";
 import { checkRateLimit } from "@/lib/security/rateLimit";
 import { sanitizeNextPath } from "@/lib/security/redirect";
 import { logSafeSecurityEvent } from "@/lib/security/safeLog";
+import { logSupabaseConfigDiagnostic } from "@/lib/supabase/diagnostics";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import {
@@ -114,6 +115,7 @@ export async function signUpAction(
   const kvkkConsent = formData.get("kvkkConsent") === "on";
 
   if (!isSupabaseConfigured()) {
+    logSupabaseConfigDiagnostic("sign_up_action");
     return {
       status: "error",
       message:

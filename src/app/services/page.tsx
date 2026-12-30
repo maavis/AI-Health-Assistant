@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/layout/Container";
 import { HealthServicesHub } from "@/components/services/HealthServicesHub";
 import { Badge } from "@/components/ui/Badge";
+import { PageHeader } from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = {
   title: "Sağlık Hizmetleri",
@@ -29,25 +29,25 @@ export default async function ServicesPage({ searchParams }: ServicesPageProps) 
   const initialSection = parseTab(params.tab);
 
   return (
-    <div className="py-8 sm:py-12">
-      <Container className="max-w-6xl space-y-6">
-        <section className="space-y-3 rounded-3xl border border-[#e4dbcd] bg-[#eff6f2] p-6 sm:p-8">
-          <div className="flex flex-wrap items-center gap-2">
+    <div className="space-y-5">
+      <PageHeader
+        tone="sage"
+        badges={
+          <>
             <Badge variant="active">OpenStreetMap Canlı Konum Verisi</Badge>
             <Badge variant="neutral">Konumunuz Saklanmaz</Badge>
-          </div>
-          <h1 className="font-heading text-3xl font-semibold tracking-tight text-[#2c2621] sm:text-4xl">
-            Yakınımdaki <em className="italic">Sağlık Hizmetleri</em>
-          </h1>
-          <p className="max-w-3xl text-base leading-relaxed text-[#4a423b] sm:text-lg">
-            Çevrenizdeki eczaneleri, aile sağlığı merkezlerini harita ve büyük
-            yazılı liste üzerinden görüntüleyin; yol tarifi alın veya kendi
-            aile sağlığı merkezinizi seçin.
-          </p>
-        </section>
+          </>
+        }
+        title={
+          <>
+            Yakınımdaki{" "}
+            <em className="italic text-[#364f2f]">Sağlık Hizmetleri</em>
+          </>
+        }
+        description="Çevrenizdeki eczaneleri, aile sağlığı merkezlerini harita ve büyük yazılı liste üzerinden görüntüleyin; yol tarifi alın veya kendi aile sağlığı merkezinizi seçin."
+      />
 
-        <HealthServicesHub initialSection={initialSection} />
-      </Container>
+      <HealthServicesHub initialSection={initialSection} />
     </div>
   );
 }

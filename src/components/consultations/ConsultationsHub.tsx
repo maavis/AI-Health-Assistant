@@ -185,7 +185,7 @@ export function ConsultationsHub({
           <div className="flex flex-wrap gap-3">
             <Link
               href="/consultations/preview"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#687c60] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#53664c]"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#46613e] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#385031]"
             >
               Kamera ve Mikrofon Hazırlığını Test Et
             </Link>
@@ -222,7 +222,7 @@ export function ConsultationsHub({
             {state.createdId && selectedMode !== "written" ? (
               <Link
                 href={`/consultations/${state.createdId}/room`}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#687c60] px-4 py-2 text-sm font-semibold text-white hover:bg-[#53664c]"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#46613e] px-4 py-2 text-sm font-semibold text-white hover:bg-[#385031]"
               >
                 Bekleme Odasına ve Cihaz Kontrolüne Git
               </Link>
@@ -252,7 +252,7 @@ export function ConsultationsHub({
           className={cn(
             "flex flex-col items-start gap-2 rounded-3xl border-2 p-5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#687c60]",
             selectedMode === "video"
-              ? "border-[#687c60] bg-[#edf2ea] shadow-sm"
+              ? "border-[#46613e] bg-[#edf2ea] shadow-sm"
               : "border-[#dfd5c5] bg-[#fffdf9] hover:bg-[#f7f3ea]",
           )}
         >
@@ -275,7 +275,7 @@ export function ConsultationsHub({
           className={cn(
             "flex flex-col items-start gap-2 rounded-3xl border-2 p-5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#687c60]",
             selectedMode === "audio"
-              ? "border-[#687c60] bg-[#ede5d8] shadow-sm"
+              ? "border-[#46613e] bg-[#ede5d8] shadow-sm"
               : "border-[#dfd5c5] bg-[#fffdf9] hover:bg-[#f7f3ea]",
           )}
         >
@@ -298,7 +298,7 @@ export function ConsultationsHub({
           className={cn(
             "flex flex-col items-start gap-2 rounded-3xl border-2 p-5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#687c60]",
             selectedMode === "written"
-              ? "border-[#687c60] bg-[#f5e4de] shadow-sm"
+              ? "border-[#46613e] bg-[#f5e4de] shadow-sm"
               : "border-[#dfd5c5] bg-[#fffdf9] hover:bg-[#f7f3ea]",
           )}
         >
@@ -520,7 +520,7 @@ export function ConsultationsHub({
                           className={cn(
                             "inline-flex min-h-[44px] items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold transition-colors",
                             req.status === "live"
-                              ? "bg-[#687c60] text-white hover:bg-[#53664c]"
+                              ? "bg-[#46613e] text-white hover:bg-[#385031]"
                               : "border border-[#b7c7ae] bg-[#edf2ea] text-[#2e2b25] hover:bg-[#e0eadb]",
                           )}
                         >

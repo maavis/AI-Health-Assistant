@@ -63,7 +63,7 @@ const SLOT_META: readonly {
     id: "noon",
     label: "Öğle",
     timeHint: "11:00 – 16:00",
-    surfaceClass: "border-[#cde0d5] bg-[#eff6f2]",
+    surfaceClass: "border-[#cfe0c6] bg-[#eef3e8]",
   },
   {
     id: "evening",
@@ -301,7 +301,7 @@ export function MedicationsHub({
 
       {/* Summary & Primary Action Bar */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <Card className="border-[#cde0d5] bg-[#eff6f2]">
+        <Card className="border-[#cfe0c6] bg-[#eef3e8]">
           <p className="text-sm font-semibold text-[#315847]">
             Bugünkü İlaç Takibi
           </p>
@@ -321,7 +321,7 @@ export function MedicationsHub({
           <p className="text-sm font-semibold text-[#5b4d3e]">
             Aktif İlaç Sayısı
           </p>
-          <p className="font-heading mt-1 text-3xl font-bold text-[#2c2621]">
+          <p className="font-heading mt-1 text-3xl font-bold text-[#2d2a24]">
             {activeMedications.length}
           </p>
           <p className="mt-1 text-sm text-[#5c5249]">
@@ -352,7 +352,7 @@ export function MedicationsHub({
       {isAddFormOpen ? (
         <Card className="border-2 border-[#bfd7ca] bg-[#fffdf9]">
           <div className="mb-5 space-y-1">
-            <h2 className="font-heading text-2xl font-semibold text-[#2c2621]">
+            <h2 className="font-heading text-2xl font-semibold text-[#2d2a24]">
               Doktor Reçeteli İlaç Ekle
             </h2>
             <p className="text-base text-[#5c5249]">
@@ -426,20 +426,20 @@ export function MedicationsHub({
             </div>
 
             <fieldset className="space-y-3 rounded-2xl border border-[#e4dbcd] bg-[#faf7f2] p-4">
-              <legend className="px-1 text-base font-semibold text-[#2c2621]">
+              <legend className="px-1 text-base font-semibold text-[#2d2a24]">
                 İlaç Saatlerim (En az bir dönem seçin) *
               </legend>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {SLOT_META.map((slot) => (
                   <label
                     key={slot.id}
-                    className="flex min-h-[54px] cursor-pointer items-center gap-3 rounded-xl border border-[#dfd5c5] bg-white px-3.5 py-2.5 text-base font-medium text-[#2c2621] hover:bg-[#eff6f2]"
+                    className="flex min-h-[54px] cursor-pointer items-center gap-3 rounded-xl border border-[#dfd5c5] bg-white px-3.5 py-2.5 text-base font-medium text-[#2d2a24] hover:bg-[#eef3e8]"
                   >
                     <input
                       type="checkbox"
                       name="scheduleSlots"
                       value={slot.id}
-                      className="h-5 w-5 rounded border-[#9b8f80] accent-[#3d6b58]"
+                      className="h-5 w-5 rounded border-[#9b8f80] accent-[#46613e]"
                     />
                     <div>
                       <span className="block font-semibold">{slot.label}</span>
@@ -525,13 +525,13 @@ export function MedicationsHub({
               />
             </FormField>
 
-            <div className="rounded-2xl border border-[#d6e4dc] bg-[#eff6f2] p-4">
+            <div className="rounded-2xl border border-[#cfe0c6] bg-[#eef3e8] p-4">
               <label className="flex cursor-pointer items-start gap-3 text-base leading-relaxed text-[#244437]">
                 <input
                   type="checkbox"
                   name="doctorConfirmed"
                   required
-                  className="mt-1 h-5 w-5 shrink-0 rounded accent-[#3d6b58]"
+                  className="mt-1 h-5 w-5 shrink-0 rounded accent-[#46613e]"
                 />
                 <span>
                   Girdiğim ilaç dozu ve kullanım talimatlarının{" "}
@@ -600,7 +600,7 @@ export function MedicationsHub({
               className={cn(
                 "inline-flex min-h-[48px] items-center rounded-2xl border px-4 py-2.5 text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#687c60]",
                 selected
-                  ? "border-[#687c60] bg-[#687c60] text-white shadow-xs"
+                  ? "border-[#687c60] bg-[#46613e] text-white shadow-xs"
                   : "border-[#dcd2c0] bg-[#fffdf9] text-[#403d35] hover:bg-[#ede5d8]",
               )}
             >
@@ -781,7 +781,7 @@ export function MedicationsHub({
         <section aria-label="Günlük ilaç saatleri" className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="font-heading text-2xl font-semibold text-[#2c2621]">
+              <h2 className="font-heading text-2xl font-semibold text-[#2d2a24]">
                 Günlük İlaç Takip Çizelgesi
               </h2>
               <p className="text-base text-[#5c5249]">
@@ -801,7 +801,7 @@ export function MedicationsHub({
                 <Card key={slot.id} className={cn("space-y-4", slot.surfaceClass)}>
                   <div className="flex items-center justify-between gap-2 border-b border-[#e4dbcd]/80 pb-3">
                     <div>
-                      <h3 className="font-heading text-xl font-semibold text-[#2c2621]">
+                      <h3 className="font-heading text-xl font-semibold text-[#2d2a24]">
                         {slot.label}
                       </h3>
                       <p className="text-sm text-[#5c5249]">{slot.timeHint}</p>
@@ -828,14 +828,14 @@ export function MedicationsHub({
                           >
                             <div className="space-y-1">
                               <div className="flex flex-wrap items-center gap-2">
-                                <span className="text-lg font-bold text-[#2c2621]">
+                                <span className="text-lg font-bold text-[#2d2a24]">
                                   {med.name}
                                 </span>
                                 <Badge variant={isTaken ? "active" : "neutral"}>
                                   {isTaken ? "Alındı" : "Bekliyor"}
                                 </Badge>
                               </div>
-                              <p className="text-base text-[#4a423b]">
+                              <p className="text-base text-[#464137]">
                                 Doz: <strong>{med.dosage}</strong>
                                 {med.schedule_times.length > 0
                                   ? ` · Saat: ${med.schedule_times.join(", ")}`
@@ -879,13 +879,13 @@ export function MedicationsHub({
       {/* TAB 2: İLAÇLARIM */}
       {activeTab === "list" ? (
         <section aria-label="Aktif ilaç listesi" className="space-y-4">
-          <h2 className="font-heading text-2xl font-semibold text-[#2c2621]">
+          <h2 className="font-heading text-2xl font-semibold text-[#2d2a24]">
             Düzenli Kullandığım İlaçlar
           </h2>
 
           {activeMedications.length === 0 ? (
             <Card className="space-y-4 bg-[#faf7f2] text-center">
-              <p className="text-lg font-semibold text-[#2c2621]">
+              <p className="text-lg font-semibold text-[#2d2a24]">
                 Henüz kayıtlı ilacınız bulunmuyor
               </p>
               <p className="mx-auto max-w-xl text-base text-[#5c5249]">
@@ -924,16 +924,16 @@ export function MedicationsHub({
                       </div>
                     </div>
 
-                    <dl className="space-y-1.5 text-base text-[#4a423b]">
+                    <dl className="space-y-1.5 text-base text-[#464137]">
                       <div>
-                        <dt className="inline font-semibold text-[#2c2621]">
+                        <dt className="inline font-semibold text-[#2d2a24]">
                           Doktor Dozu:{" "}
                         </dt>
                         <dd className="inline">{med.dosage}</dd>
                       </div>
                       {med.purpose ? (
                         <div>
-                          <dt className="inline font-semibold text-[#2c2621]">
+                          <dt className="inline font-semibold text-[#2d2a24]">
                             Kullanım Amacı:{" "}
                           </dt>
                           <dd className="inline">{med.purpose}</dd>
@@ -941,7 +941,7 @@ export function MedicationsHub({
                       ) : null}
                       {med.schedule_times.length > 0 ? (
                         <div>
-                          <dt className="inline font-semibold text-[#2c2621]">
+                          <dt className="inline font-semibold text-[#2d2a24]">
                             Saatler:{" "}
                           </dt>
                           <dd className="inline">
@@ -950,7 +950,7 @@ export function MedicationsHub({
                         </div>
                       ) : null}
                       <div>
-                        <dt className="inline font-semibold text-[#2c2621]">
+                        <dt className="inline font-semibold text-[#2d2a24]">
                           Başlama / Bitiş:{" "}
                         </dt>
                         <dd className="inline">
@@ -959,8 +959,8 @@ export function MedicationsHub({
                         </dd>
                       </div>
                       {med.usage_instructions ? (
-                        <div className="rounded-xl bg-[#f7f2e8] p-3 text-sm text-[#4a423b]">
-                          <strong className="text-[#2c2621]">
+                        <div className="rounded-xl bg-[#f7f2e8] p-3 text-sm text-[#464137]">
+                          <strong className="text-[#2d2a24]">
                             Kullanım Şekli:{" "}
                           </strong>
                           {med.usage_instructions}
@@ -1030,7 +1030,7 @@ export function MedicationsHub({
       {activeTab === "prescriptions" ? (
         <section aria-label="Geçmiş reçeteler ve kullanım kayıtları" className="space-y-6">
           <div className="space-y-2">
-            <h2 className="font-heading text-2xl font-semibold text-[#2c2621]">
+            <h2 className="font-heading text-2xl font-semibold text-[#2d2a24]">
               Geçmiş Reçetelerim ve İlaç Kayıtlarım
             </h2>
             <p className="text-base text-[#5c5249]">
@@ -1055,14 +1055,14 @@ export function MedicationsHub({
                 >
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-lg font-bold text-[#2c2621]">
+                      <h3 className="text-lg font-bold text-[#2d2a24]">
                         {med.name}
                       </h3>
                       <Badge variant={med.is_active ? "active" : "neutral"}>
                         {med.is_active ? "Aktif Reçete" : "Tamamlandı / Geçmiş"}
                       </Badge>
                     </div>
-                    <p className="text-base text-[#4a423b]">
+                    <p className="text-base text-[#464137]">
                       Doz: <strong>{med.dosage}</strong>
                       {med.prescribing_doctor
                         ? ` · Doktor: ${med.prescribing_doctor}`
@@ -1091,7 +1091,7 @@ export function MedicationsHub({
           )}
 
           <Card className="space-y-3">
-            <h3 className="font-heading text-xl font-semibold text-[#2c2621]">
+            <h3 className="font-heading text-xl font-semibold text-[#2d2a24]">
               Son İlaç Kullanım Kayıtları
             </h3>
             {recentLogs.length === 0 ? (
@@ -1106,7 +1106,7 @@ export function MedicationsHub({
                     className="flex flex-wrap items-center justify-between gap-2 py-3 text-base"
                   >
                     <div>
-                      <span className="font-semibold text-[#2c2621]">
+                      <span className="font-semibold text-[#2d2a24]">
                         {medNameById.get(log.medication_id) ?? "Kayıtlı İlaç"}
                       </span>{" "}
                       <span className="text-[#5c5249]">
@@ -1129,7 +1129,7 @@ export function MedicationsHub({
       {/* TAB 4: İLAÇ KULLANIM BİLGİLERİ */}
       {activeTab === "instructions" ? (
         <section aria-label="İlaç kullanım talimatları" className="space-y-4">
-          <h2 className="font-heading text-2xl font-semibold text-[#2c2621]">
+          <h2 className="font-heading text-2xl font-semibold text-[#2d2a24]">
             Doktorun Belirttiği Kullanım Bilgileri
           </h2>
 
@@ -1143,7 +1143,7 @@ export function MedicationsHub({
               {activeMedications.map((med) => (
                 <Card key={med.id} className="space-y-2 bg-[#fffdf9]">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-heading text-xl font-semibold text-[#2c2621]">
+                    <h3 className="font-heading text-xl font-semibold text-[#2d2a24]">
                       {med.name}
                     </h3>
                     <Badge variant="active">{med.dosage}</Badge>

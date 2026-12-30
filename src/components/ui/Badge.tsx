@@ -9,9 +9,9 @@ interface BadgeProps {
 }
 
 const VARIANT_STYLES: Record<StatusVariant, string> = {
-  active: "border-[#b5c4ae] bg-[#edf2ea] text-[#3a4d34]",
-  planned: "border-[#dfc2b8] bg-[#f6ebe7] text-[#72443a]",
-  neutral: "border-[#dcd2c0] bg-[#ede5d8] text-[#403d35]",
+  active: "border-[#cfe0c6] bg-[#eef3e8] text-[#354c2e]",
+  planned: "border-[#ecd3c8] bg-[#faeae2] text-[#7a3e31]",
+  neutral: "border-[#e2dacb] bg-[#f5f0e5] text-[#464137]",
 };
 
 export function Badge({

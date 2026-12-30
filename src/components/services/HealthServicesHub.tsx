@@ -139,13 +139,13 @@ export function HealthServicesHub({
               aria-selected={isSelected}
               onClick={() => setSection(item.id)}
               className={cn(
-                "flex min-h-[88px] flex-col items-start justify-center rounded-3xl border-2 px-5 py-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3d6b58]",
+                "flex min-h-[88px] flex-col items-start justify-center rounded-3xl border-2 px-5 py-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4c6844]",
                 isSelected
-                  ? "border-[#3d6b58] bg-[#eff6f2] shadow-sm"
+                  ? "border-[#46613e] bg-[#eef3e8] shadow-xs"
                   : "border-[#e4dbcd] bg-white hover:bg-[#faf7f2]",
               )}
             >
-              <span className="font-heading text-lg font-semibold text-[#2c2621]">
+              <span className="font-heading text-lg font-semibold text-[#2d2a24]">
                 {item.title}
               </span>
               <span className="mt-0.5 text-sm text-[#5c5249]">
@@ -162,7 +162,7 @@ export function HealthServicesHub({
           <Card className="space-y-3 border-[#e7cbbd] bg-[#f9ece8]">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="font-heading text-xl font-semibold text-[#2c2621]">
+                <h2 className="font-heading text-xl font-semibold text-[#2d2a24]">
                   Nöbetçi Eczaneler Hakkında Şeffaf Bilgilendirme
                 </h2>
                 <Badge variant="planned">Resmî Doğrulama Gerekir</Badge>
@@ -181,7 +181,7 @@ export function HealthServicesHub({
                 href="https://www.turkiye.gov.tr/saglik-titck-nobetci-eczane-sorgulama"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] items-center justify-center rounded-2xl bg-[#3d6b58] px-5 py-3 text-base font-semibold text-white hover:bg-[#2f5747]"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#46613e] px-5 py-3 text-base font-semibold text-white hover:bg-[#385031]"
               >
                 e-Devlet Nöbetçi Eczane Sorgula
               </a>
@@ -205,7 +205,7 @@ export function HealthServicesHub({
           className="space-y-5"
         >
           {preferredAsm ? (
-            <Card className="space-y-3 border-2 border-[#bfd7ca] bg-[#eff6f2]">
+            <Card className="space-y-3 border-2 border-[#cfe0c6] bg-[#eef3e8]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <Badge variant="active">Seçili Aile Sağlığı Merkezim</Badge>
@@ -218,7 +218,7 @@ export function HealthServicesHub({
                     href={preferredAsm.directionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-2xl bg-[#3d6b58] px-4 py-2 text-sm font-semibold text-white hover:bg-[#2f5747]"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#46613e] px-4 py-2 text-sm font-semibold text-white hover:bg-[#385031]"
                   >
                     Yol Tarifi Al
                   </a>
@@ -314,10 +314,10 @@ export function HealthServicesHub({
             <Card className="flex flex-col justify-between gap-4 bg-[#fffdf9]">
               <div className="space-y-2">
                 <Badge variant="active">Resmî Randevu Kanalı</Badge>
-                <h2 className="font-heading text-2xl font-semibold text-[#2c2621]">
+                <h2 className="font-heading text-2xl font-semibold text-[#2d2a24]">
                   Aile Hekimi ve Hastane Randevusu (MHRS 182)
                 </h2>
-                <p className="text-base leading-relaxed text-[#4a423b]">
+                <p className="text-base leading-relaxed text-[#464137]">
                   Kayıtlı aile hekiminizin görev yaptığı sağlık merkezini,
                   doğrulanmış muayene saatlerini görüntülemek ve resmî randevu
                   almak için Sağlık Bakanlığı MHRS sistemini kullanabilirsiniz.
@@ -326,7 +326,7 @@ export function HealthServicesHub({
               <div className="flex flex-wrap gap-3">
                 <a
                   href="tel:182"
-                  className="inline-flex min-h-[48px] items-center justify-center rounded-2xl bg-[#3d6b58] px-5 py-3 text-base font-semibold text-white hover:bg-[#2f5747]"
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#46613e] px-5 py-3 text-base font-semibold text-white hover:bg-[#385031]"
                 >
                   MHRS 182&apos;yi Ara
                 </a>
@@ -334,7 +334,7 @@ export function HealthServicesHub({
                   href="https://www.mhrs.gov.tr/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[48px] items-center justify-center rounded-2xl border border-[#d8cdbc] bg-white px-5 py-3 text-base font-semibold text-[#2c2621] hover:bg-[#f3ede3]"
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#dfd6c5] bg-[#f8f5ee] px-5 py-3 text-base font-semibold text-[#2d2a24] hover:bg-[#eee7d8]"
                 >
                   MHRS Web Sitesi
                 </a>
@@ -344,10 +344,10 @@ export function HealthServicesHub({
             <Card className="flex flex-col justify-between gap-4 bg-[#f9ece8]">
               <div className="space-y-2">
                 <Badge variant="planned">Hazırlık & Talep Altyapısı</Badge>
-                <h2 className="font-heading text-2xl font-semibold text-[#2c2621]">
+                <h2 className="font-heading text-2xl font-semibold text-[#2d2a24]">
                   Online Görüşme Talebi ve Şikâyet Hazırlığı
                 </h2>
-                <p className="text-base leading-relaxed text-[#4a423b]">
+                <p className="text-base leading-relaxed text-[#464137]">
                   Rutin kontrol sorularınızı, sağlık raporunuzu ve tercih
                   ettiğiniz görüşme zamanını şimdiden hazırlayıp saklayın.
                   Doktor muayenesine giderken de yazdırılabilir sağlık
@@ -357,13 +357,13 @@ export function HealthServicesHub({
               <div className="flex flex-wrap gap-3">
                 <Link
                   href="/consultations"
-                  className="inline-flex min-h-[48px] items-center justify-center rounded-2xl bg-[#3d6b58] px-5 py-3 text-base font-semibold text-white hover:bg-[#2f5747]"
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#46613e] px-5 py-3 text-base font-semibold text-white hover:bg-[#385031]"
                 >
                   Görüşme Talebi Oluştur
                 </Link>
                 <Link
                   href="/reports/new"
-                  className="inline-flex min-h-[48px] items-center justify-center rounded-2xl border border-[#d8cdbc] bg-white px-5 py-3 text-base font-semibold text-[#2c2621] hover:bg-[#f3ede3]"
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#dfd6c5] bg-[#f8f5ee] px-5 py-3 text-base font-semibold text-[#2d2a24] hover:bg-[#eee7d8]"
                 >
                   Doktor İçin Rapor Hazırla
                 </Link>

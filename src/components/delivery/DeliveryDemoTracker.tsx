@@ -164,7 +164,7 @@ export function DeliveryDemoTracker() {
                       className={cn(
                         "flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold",
                         isCurrent || isCompleted
-                          ? "bg-[#687c60] text-white"
+                          ? "bg-[#46613e] text-white"
                           : "bg-[#dcd2c0] text-[#403d35]",
                       )}
                     >

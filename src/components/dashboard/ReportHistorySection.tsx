@@ -134,7 +134,7 @@ export function ReportHistorySection({
 
         <Link
           href="/reports/new"
-          className="inline-flex min-h-[48px] items-center rounded-2xl bg-[#687c60] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#52644b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#687c60]"
+          className="inline-flex min-h-[48px] items-center rounded-2xl bg-[#46613e] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#385031] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#687c60]"
         >
           + Yeni Rapor Oluştur
         </Link>
@@ -230,7 +230,7 @@ export function ReportHistorySection({
                 <>
                   <Link
                     href="/chat"
-                    className="inline-flex min-h-[48px] items-center rounded-2xl bg-[#687c60] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#52644b]"
+                    className="inline-flex min-h-[48px] items-center rounded-2xl bg-[#46613e] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#385031]"
                   >
                     Sohbete Git
                   </Link>

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HealthStatusHub } from "@/components/health/HealthStatusHub";
-import { Container } from "@/components/layout/Container";
 import { Badge } from "@/components/ui/Badge";
 import { HeartVitalsIllustration } from "@/components/ui/BotanicalIllustrations";
 import { Card } from "@/components/ui/Card";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { loadHealthMeasurementsOverview } from "@/lib/health/measurementsService";
 import {
   getTodayIsoDate,
@@ -24,62 +24,60 @@ export default async function HealthStatusPage() {
   ]);
 
   return (
-    <div className="py-8 sm:py-12">
-      <Container className="max-w-6xl space-y-6">
-        <section className="flex flex-col justify-between gap-5 rounded-[2rem] border border-[#dcd2c0] bg-[#ede5d8] p-6 sm:flex-row sm:items-center sm:p-8">
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="active">Kişisel Sağlık Grafikleri</Badge>
-              <Badge variant="neutral">8 Ölçüm Türü · Haftalık & Aylık</Badge>
-            </div>
-            <h1 className="font-heading text-3xl font-semibold tracking-tight text-[#2e2b25] sm:text-4xl">
-              Sağlık Durumum ve <em className="italic">Ölçüm Grafiklerim</em>
-            </h1>
-            <p className="max-w-3xl text-base leading-relaxed text-[#403d35] sm:text-lg">
-              Tansiyon, nabız, kan şekeri, kilo, boy, uyku süresi, günlük su
-              tüketimi ve yürüyüş verilerinizi düzenli kaydedin; değişimleri
-              anlaşılır grafiklerle takip edin.
+    <div className="space-y-5">
+      <PageHeader
+        tone="sage"
+        badges={
+          <>
+            <Badge variant="active">Kişisel Sağlık Grafikleri</Badge>
+            <Badge variant="neutral">8 Ölçüm Türü · Haftalık & Aylık</Badge>
+          </>
+        }
+        title={
+          <>
+            Sağlık Durumum ve{" "}
+            <em className="italic text-[#364f2f]">Ölçüm Grafiklerim</em>
+          </>
+        }
+        description="Tansiyon, nabız, kan şekeri, kilo, boy, uyku süresi, günlük su tüketimi ve yürüyüş verilerinizi düzenli kaydedin; değişimleri anlaşılır grafiklerle takip edin."
+        aside={<HeartVitalsIllustration className="h-20 w-20" />}
+      />
+
+      {measurementsOverview.isAuthenticated ? (
+        <HealthStatusHub
+          schemaReady={measurementsOverview.schemaReady}
+          todayIso={getTodayIsoDate()}
+          measurements={measurementsOverview.measurements}
+          medicationAdherence={medicationsOverview.adherence}
+        />
+      ) : (
+        <Card className="space-y-5 p-6 sm:p-7">
+          <div className="space-y-2">
+            <h2 className="font-heading text-2xl font-semibold text-[#2d2a24]">
+              Sağlık ölçümlerinizi güvenle takip etmek için giriş yapın
+            </h2>
+            <p className="max-w-2xl text-[15px] leading-relaxed text-[#464137]">
+              Tansiyon, kan şekeri, nabız ve kilo gibi ölçümleriniz kişisel
+              sağlık verisidir ve yalnızca kendi oturumunuzda (RLS korumalı)
+              saklanır.
             </p>
           </div>
-          <HeartVitalsIllustration className="h-20 w-20 shrink-0" />
-        </section>
-
-        {measurementsOverview.isAuthenticated ? (
-          <HealthStatusHub
-            schemaReady={measurementsOverview.schemaReady}
-            todayIso={getTodayIsoDate()}
-            measurements={measurementsOverview.measurements}
-            medicationAdherence={medicationsOverview.adherence}
-          />
-        ) : (
-          <Card className="space-y-5 bg-[#fffdf9] p-6 sm:p-8">
-            <div className="space-y-2">
-              <h2 className="font-heading text-2xl font-semibold text-[#2e2b25]">
-                Sağlık ölçümlerinizi güvenle takip etmek için giriş yapın
-              </h2>
-              <p className="max-w-2xl text-base leading-relaxed text-[#403d35]">
-                Tansiyon, kan şekeri, nabız ve kilo gibi ölçümleriniz kişisel
-                sağlık verisidir ve yalnızca kendi oturumunuzda (RLS korumalı)
-                saklanır.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/login?next=/health-status"
-                className="inline-flex min-h-[48px] items-center justify-center rounded-2xl bg-[#687c60] px-6 py-3 text-base font-semibold text-white hover:bg-[#52644b]"
-              >
-                Giriş Yap
-              </Link>
-              <Link
-                href="/register"
-                className="inline-flex min-h-[48px] items-center justify-center rounded-2xl border border-[#d5cab7] bg-white px-6 py-3 text-base font-semibold text-[#403d35] hover:bg-[#ede5d8]"
-              >
-                Yeni Hesap Oluştur
-              </Link>
-            </div>
-          </Card>
-        )}
-      </Container>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/login?next=/health-status"
+              className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#46613e] px-6 py-2.5 text-[15px] font-semibold text-white shadow-[0_2px_8px_rgba(54,79,47,0.18)] transition-colors hover:bg-[#385031]"
+            >
+              Giriş Yap
+            </Link>
+            <Link
+              href="/register"
+              className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-[#dfd6c5] bg-[#f8f5ee] px-6 py-2.5 text-[15px] font-semibold text-[#2d2a24] transition-colors hover:bg-[#eee7d8]"
+            >
+              Yeni Hesap Oluştur
+            </Link>
+          </div>
+        </Card>
+      )}
     </div>
   );
 }

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { FormField } from "@/components/ui/FormField";
-import { Input } from "@/components/ui/Input";
+import { PasswordInput } from "@/components/ui/PasswordInput";
 import {
   updatePasswordAction,
   type AuthActionState,
@@ -48,10 +48,9 @@ export function UpdatePasswordForm() {
         hint="En az 8 karakter, 1 büyük harf, 1 küçük harf ve 1 rakam içermelidir."
         error={state.fieldErrors?.password}
       >
-        <Input
+        <PasswordInput
           id="new-password"
           name="password"
-          type="password"
           autoComplete="new-password"
           required
           placeholder="Yeni parolanızı girin"
@@ -70,10 +69,9 @@ export function UpdatePasswordForm() {
         required
         error={state.fieldErrors?.confirmPassword}
       >
-        <Input
+        <PasswordInput
           id="confirm-new-password"
           name="confirmPassword"
-          type="password"
           autoComplete="new-password"
           required
           placeholder="Yeni parolanızı tekrar girin"

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   SidebarBottomLeaves,
@@ -25,69 +26,96 @@ interface NavLinkItem {
   readonly label: string;
   readonly href: string;
   readonly icon: SidebarIconName;
-  readonly active?: boolean;
+  readonly matchPrefixes?: readonly string[];
   readonly isHelp?: boolean;
 }
 
 const SIDEBAR_ITEMS: readonly NavLinkItem[] = [
-  { id: "home", label: "Ana Sayfa", href: "/", icon: "home", active: true },
+  { id: "home", label: "Ana Sayfa", href: "/", icon: "home" },
   {
     id: "assistant",
     label: "Yapay Zekâ Asistanı",
     href: "/chat",
     icon: "assistant",
+    matchPrefixes: ["/chat"],
   },
   {
     id: "medications",
     label: "İlaç Takibi",
     href: "/medications",
     icon: "medications",
+    matchPrefixes: ["/medications"],
   },
   {
     id: "health",
     label: "Sağlık Durumum",
     href: "/health-status",
     icon: "health",
+    matchPrefixes: ["/health-status"],
   },
   {
     id: "doctors",
     label: "Doktor Görüşmeleri",
     href: "/consultations",
     icon: "doctors",
+    matchPrefixes: ["/consultations"],
   },
   {
     id: "notifications",
     label: "Bildirimler",
     href: "/notifications",
     icon: "notifications",
+    matchPrefixes: ["/notifications"],
   },
   {
     id: "reports",
     label: "Sağlık Raporları",
     href: "/dashboard",
     icon: "reports",
+    matchPrefixes: ["/dashboard", "/reports"],
   },
   {
     id: "services",
     label: "Sağlık Hizmetleri",
     href: "/services",
     icon: "services",
+    matchPrefixes: ["/services", "/facilities", "/duty-pharmacies"],
   },
   {
     id: "delivery",
     label: "İlaç Teslimatı",
     href: "/delivery",
     icon: "delivery",
+    matchPrefixes: ["/delivery"],
   },
-  { id: "settings", label: "Ayarlar", href: "/profile", icon: "settings" },
+  {
+    id: "settings",
+    label: "Ayarlar",
+    href: "/profile",
+    icon: "settings",
+    matchPrefixes: ["/profile"],
+  },
   { id: "help", label: "Yardım", href: "#yardim", icon: "help", isHelp: true },
 ];
+
+function isNavItemActive(item: NavLinkItem, pathname: string): boolean {
+  if (item.id === "home") {
+    return pathname === "/";
+  }
+  if (!item.matchPrefixes) {
+    return pathname === item.href;
+  }
+  return item.matchPrefixes.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+  );
+}
 
 export function HomeSidebar({
   unreadNotificationCount,
   mobileOpen,
   onCloseMobile,
 }: HomeSidebarProps) {
+  const pathname = usePathname() || "/";
   const [helpOpen, setHelpOpen] = useState(false);
 
   useEffect(() => {
@@ -127,6 +155,7 @@ export function HomeSidebar({
         <nav aria-label="Ana menü" className="mt-6 space-y-0.5">
           {SIDEBAR_ITEMS.map((item) => {
             const isNotifications = item.id === "notifications";
+            const isActive = isNavItemActive(item, pathname);
 
             if (item.isHelp) {
               return (
@@ -150,15 +179,15 @@ export function HomeSidebar({
                 key={item.id}
                 href={item.href}
                 onClick={onCloseMobile}
-                aria-current={item.active ? "page" : undefined}
+                aria-current={isActive ? "page" : undefined}
                 className={cn(
                   "relative flex min-h-[40px] items-center justify-between gap-2 rounded-xl px-3.5 py-2 text-[14px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4c6844]",
-                  item.active
+                  isActive
                     ? "bg-gradient-to-r from-[#d8e3cf] to-[#e4ebd9] font-semibold text-[#293924] shadow-[inset_0_0_0_1px_rgba(92,124,82,0.16)]"
                     : "font-medium text-[#37332b] hover:bg-[#efe9dc] hover:text-[#23201b]",
                 )}
               >
-                {item.active ? (
+                {isActive ? (
                   <span
                     aria-hidden="true"
                     className="absolute top-2 bottom-2 left-0 w-1 rounded-r-full bg-[#4b6a42]"
@@ -168,10 +197,10 @@ export function HomeSidebar({
                 <span className="flex min-w-0 items-center gap-3">
                   <span
                     className={cn(
-                      item.active ? "text-[#3f5e37]" : "text-[#4c473e]",
+                      isActive ? "text-[#3f5e37]" : "text-[#4c473e]",
                     )}
                   >
-                    <SidebarNavIcon name={item.icon} active={item.active} />
+                    <SidebarNavIcon name={item.icon} active={isActive} />
                   </span>
                   <span className="truncate">{item.label}</span>
                 </span>

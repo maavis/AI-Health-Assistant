@@ -1,6 +1,5 @@
 import { redirect } from "next/navigation";
 import { ChatWorkspaceWithEmergency } from "@/components/chat/ChatWorkspaceWithEmergency";
-import { Container } from "@/components/layout/Container";
 import { loadChatWorkspaceData } from "@/lib/chat/loader";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 
@@ -24,16 +23,12 @@ export async function ChatWorkspaceServer({
   }
 
   return (
-    <div className="py-4 sm:py-6">
-      <Container className="max-w-6xl">
-        <ChatWorkspaceWithEmergency
-          key={data.activeSessionId ?? "new-chat"}
-          initialSessions={data.sessions}
-          initialActiveSessionId={data.activeSessionId}
-          initialMessages={data.initialMessages}
-          sessionNotFound={data.sessionNotFound}
-        />
-      </Container>
-    </div>
+    <ChatWorkspaceWithEmergency
+      key={data.activeSessionId ?? "new-chat"}
+      initialSessions={data.sessions}
+      initialActiveSessionId={data.activeSessionId}
+      initialMessages={data.initialMessages}
+      sessionNotFound={data.sessionNotFound}
+    />
   );
 }

@@ -2,33 +2,52 @@
 
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { HomeShell } from "@/components/home/HomeShell";
+import { AuthShell } from "@/components/layout/AuthShell";
+import type { AppShellContextData } from "@/lib/home/shellContext";
 
 interface RootChromeProps {
-  readonly header: ReactNode;
-  readonly footer: ReactNode;
+  readonly shellContext: AppShellContextData;
   readonly children: ReactNode;
 }
 
-/**
- * Renders the standard site Header and Footer on sub-pages, while letting the
- * home dashboard ("/") render its dedicated reference sidebar + greeting shell
- * without duplicate headers or footers.
- */
-export function RootChrome({ header, footer, children }: RootChromeProps) {
-  const pathname = usePathname();
-  const isHomeDashboard = pathname === "/";
+function isAuthRoute(pathname: string): boolean {
+  return (
+    pathname === "/login" ||
+    pathname === "/register" ||
+    pathname === "/reset-password" ||
+    pathname.startsWith("/reset-password/")
+  );
+}
 
-  if (isHomeDashboard) {
+/**
+ * Unifies the entire application under the Home reference design language:
+ * - "/": renders its own dedicated HomeShell (unchanged reference dashboard).
+ * - Auth routes (/login, /register, /reset-password*): renders warm cream AuthShell.
+ * - All inner app routes: renders the exact same Sidebar + Top Header + Disclaimer HomeShell.
+ */
+export function RootChrome({ shellContext, children }: RootChromeProps) {
+  const pathname = usePathname() || "/";
+
+  if (pathname === "/") {
     return <>{children}</>;
   }
 
+  if (isAuthRoute(pathname)) {
+    return <AuthShell>{children}</AuthShell>;
+  }
+
   return (
-    <>
-      {header}
-      <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
-        {children}
-      </main>
-      {footer}
-    </>
+    <HomeShell
+      isAuthenticated={shellContext.isAuthenticated}
+      displayName={shellContext.displayName}
+      email={shellContext.email}
+      greetingPrefix={shellContext.greetingPrefix}
+      unreadNotificationCount={shellContext.unreadNotificationCount}
+      recentNotifications={shellContext.recentNotifications}
+      showBottomDisclaimer
+    >
+      {children}
+    </HomeShell>
   );
 }

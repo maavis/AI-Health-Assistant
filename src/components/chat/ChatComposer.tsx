@@ -98,10 +98,10 @@ export function ChatComposer({
             aria-invalid={isOverLimit || undefined}
             aria-describedby="chat-composer-meta"
             className={cn(
-              "block max-h-42 min-h-[48px] w-full resize-none rounded-2xl border bg-[#faf7f2] px-4 py-3 text-base leading-relaxed text-[#2c2621] placeholder:text-[#7c7166] transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3d6b58] disabled:cursor-not-allowed disabled:opacity-60",
+              "block max-h-42 min-h-[48px] w-full resize-none rounded-2xl border bg-[#f8f5ee] px-4 py-3 text-base leading-relaxed text-[#2d2a24] placeholder:text-[#736c61] transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4c6844] disabled:cursor-not-allowed disabled:opacity-60",
               isOverLimit
-                ? "border-[#c4453c] focus-visible:outline-[#a62b23]"
-                : "border-[#d8cdbc]",
+                ? "border-[#c0392b] focus-visible:outline-[#a82f25]"
+                : "border-[#dfd6c5]",
             )}
           />
         </div>

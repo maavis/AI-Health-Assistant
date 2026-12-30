@@ -223,7 +223,7 @@ export function DutyPharmaciesHub() {
             href="https://www.turkiye.gov.tr/saglik-titck-nobetci-eczane-sorgulama"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[48px] items-center justify-center rounded-2xl bg-[#687c60] px-5 py-3 text-base font-semibold text-white hover:bg-[#52644b]"
+            className="inline-flex min-h-[48px] items-center justify-center rounded-2xl bg-[#46613e] px-5 py-3 text-base font-semibold text-white hover:bg-[#385031]"
           >
             Resmî e-Devlet Nöbetçi Eczane Sorgula
           </a>

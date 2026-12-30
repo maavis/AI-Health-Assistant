@@ -55,17 +55,17 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
     >
       <div
         className={cn(
-          "max-w-[92%] space-y-2 rounded-3xl border px-5 py-4 text-base leading-relaxed shadow-2xs sm:max-w-prose",
+          "max-w-[92%] space-y-2 rounded-[22px] border px-5 py-4 text-base leading-relaxed shadow-2xs sm:max-w-prose",
           isUser
-            ? "rounded-br-md border-[#335a4a] bg-[#3d6b58] text-white"
-            : "rounded-bl-md border-[#e3d9c8] bg-[#fffdf9] text-[#2c2621]",
+            ? "rounded-br-md border-[#385031] bg-[#46613e] text-white"
+            : "rounded-bl-md border-[#e6dfd0] bg-[#fdfbf6] text-[#2d2a24]",
         )}
       >
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <span
             className={cn(
               "font-semibold",
-              isUser ? "text-[#e4f0ea]" : "text-[#355e4d]",
+              isUser ? "text-[#e6f0e2]" : "text-[#364f2f]",
             )}
           >
             {isUser ? "Siz" : "AI Sağlık Asistanı"}
@@ -75,7 +75,7 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
             {message.emergencyCategory ? (
               <Badge
                 variant="planned"
-                className="border-[#e3b5b0] bg-[#fdf0ee] text-[#8a261f]"
+                className="border-[#e8bdb7] bg-[#fdf1ef] text-[#84241d]"
               >
                 Acil Uyarı
               </Badge>
@@ -85,7 +85,7 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
                 dateTime={message.createdAt}
                 className={cn(
                   "tabular-nums",
-                  isUser ? "text-[#dbeae2]" : "text-[#6b6056]",
+                  isUser ? "text-[#ddebd8]" : "text-[#5c564b]",
                 )}
               >
                 {timeLabel}
@@ -117,11 +117,11 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
           ) : isStreaming ? (
             <p
               aria-live="polite"
-              className="flex items-center gap-2 text-sm text-[#5c5249]"
+              className="flex items-center gap-2 text-sm text-[#5c564b]"
             >
               <span
                 aria-hidden="true"
-                className="inline-block h-2.5 w-2.5 animate-pulse rounded-full bg-[#3d6b58]"
+                className="inline-block h-2.5 w-2.5 animate-pulse rounded-full bg-[#46613e]"
               />
               Yanıt hazırlanıyor...
             </p>

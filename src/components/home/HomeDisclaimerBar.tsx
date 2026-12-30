@@ -23,7 +23,7 @@ export function HomeDisclaimerBar() {
     <>
       <aside
         aria-label="Tıbbi sorumluluk uyarısı"
-        className="relative overflow-hidden rounded-[18px] border border-[#e7dac1] bg-gradient-to-r from-[#f7eedc] via-[#f5ebd6] to-[#f2e7cf] px-4 py-3.5 shadow-[0_1px_4px_rgba(62,56,44,0.03)] sm:px-5"
+        className="relative overflow-hidden rounded-[18px] border border-[#e7dac1] bg-gradient-to-r from-[#f7eedc] via-[#f5ebd6] to-[#f2e7cf] px-4 py-3.5 shadow-[0_1px_4px_rgba(62,56,44,0.03)] sm:px-5 print:hidden"
       >
         <div className="relative z-10 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div className="flex items-start gap-3 sm:items-center">

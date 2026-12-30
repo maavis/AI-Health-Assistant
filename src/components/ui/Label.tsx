@@ -14,12 +14,12 @@ export function Label({
 }: LabelProps) {
   return (
     <label
-      className={cn("block text-base font-semibold text-[#2c2621]", className)}
+      className={cn("block text-[15px] font-semibold text-[#2d2a24]", className)}
       {...props}
     >
       {children}
       {required ? (
-        <span aria-hidden="true" className="ml-1 text-[#a62b23]">
+        <span aria-hidden="true" className="ml-1 text-[#a82f25]">
           *
         </span>
       ) : null}

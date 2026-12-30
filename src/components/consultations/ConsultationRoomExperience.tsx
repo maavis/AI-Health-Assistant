@@ -337,7 +337,7 @@ export function ConsultationRoomExperience({
         <div className="flex flex-wrap gap-3">
           <Link
             href="/consultations"
-            className="inline-flex min-h-[48px] items-center justify-center rounded-2xl bg-[#687c60] px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-[#53664c]"
+            className="inline-flex min-h-[48px] items-center justify-center rounded-2xl bg-[#46613e] px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-[#385031]"
           >
             Doktor Görüşmelerime Dön
           </Link>
@@ -385,7 +385,7 @@ export function ConsultationRoomExperience({
                 {formatDuration(elapsedSeconds)}
               </span>
               <Badge variant={connBadge.variant}>{connBadge.label}</Badge>
-              <span className="rounded-xl border border-[#687c60] bg-[#3f4a3b] px-3 py-1.5 text-xs font-semibold text-[#edf2ea]">
+              <span className="rounded-xl border border-[#46613e] bg-[#3f4a3b] px-3 py-1.5 text-xs font-semibold text-[#edf2ea]">
                 Kayıt Yapılmıyor
               </span>
             </div>
@@ -489,7 +489,7 @@ export function ConsultationRoomExperience({
                   "inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl px-5 py-3 text-base font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f7f3ea]",
                   media.isCameraOn
                     ? "bg-[#edf2ea] text-[#2e2b25] hover:bg-[#dfe8da]"
-                    : "bg-[#687c60] text-white hover:bg-[#56684f]",
+                    : "bg-[#46613e] text-white hover:bg-[#56684f]",
                 )}
               >
                 {media.isCameraOn ? "Kamerayı Kapat" : "Kamerayı Aç"}
@@ -967,7 +967,7 @@ export function ConsultationRoomExperience({
                   className="h-3 w-full overflow-hidden rounded-full bg-[#ede5d8]"
                 >
                   <div
-                    className="h-full rounded-full bg-[#687c60] transition-all duration-100"
+                    className="h-full rounded-full bg-[#46613e] transition-all duration-100"
                     style={{ width: `${media.isMicOn ? media.audioLevel : 0}%` }}
                   />
                 </div>

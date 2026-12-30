@@ -5,6 +5,7 @@ import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { FormField } from "@/components/ui/FormField";
 import { Input } from "@/components/ui/Input";
+import { PasswordInput } from "@/components/ui/PasswordInput";
 import { signUpAction, type AuthActionState } from "@/lib/auth/actions";
 
 const INITIAL_STATE: AuthActionState = { status: "idle" };
@@ -79,10 +80,9 @@ export function RegisterForm() {
         hint="En az 8 karakter, 1 büyük harf, 1 küçük harf ve 1 rakam içermelidir."
         error={state.fieldErrors?.password}
       >
-        <Input
+        <PasswordInput
           id="register-password"
           name="password"
-          type="password"
           autoComplete="new-password"
           required
           placeholder="Güçlü bir parola belirleyin"
@@ -101,10 +101,9 @@ export function RegisterForm() {
         required
         error={state.fieldErrors?.confirmPassword}
       >
-        <Input
+        <PasswordInput
           id="register-confirm-password"
           name="confirmPassword"
-          type="password"
           autoComplete="new-password"
           required
           placeholder="Parolanızı tekrar girin"
@@ -117,10 +116,10 @@ export function RegisterForm() {
         />
       </FormField>
 
-      <div className="space-y-1.5 rounded-2xl border border-[#dcd2c0] bg-[#f7f3ea] p-4">
+      <div className="space-y-1.5 rounded-2xl border border-[#e6dfd0] bg-[#f8f5ee] p-4">
         <label
           htmlFor="register-kvkk"
-          className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-[#403d35]"
+          className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-[#464137]"
         >
           <input
             id="register-kvkk"
@@ -131,7 +130,7 @@ export function RegisterForm() {
             aria-describedby={
               state.fieldErrors?.kvkkConsent ? "register-kvkk-error" : undefined
             }
-            className="mt-1 h-4 w-4 shrink-0 rounded border-[#b8ae9e] accent-[#687c60] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#687c60]"
+            className="mt-1 h-4 w-4 shrink-0 rounded border-[#bfb49f] accent-[#46613e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4c6844]"
           />
           <span>
             Sağlık profili verilerimin yalnızca kendi hesabıma özel (RLS korumalı)
@@ -143,7 +142,7 @@ export function RegisterForm() {
           <p
             id="register-kvkk-error"
             role="alert"
-            className="text-sm font-semibold text-[#9c2b23]"
+            className="text-sm font-semibold text-[#a82f25]"
           >
             {state.fieldErrors.kvkkConsent}
           </p>

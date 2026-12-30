@@ -26,20 +26,20 @@ export function FacilityListCard({
   return (
     <article
       className={cn(
-        "space-y-3 rounded-2xl border bg-white p-4 transition-colors",
+        "space-y-3 rounded-[20px] border bg-[#fdfbf6] p-4 transition-colors",
         isSelected
-          ? "border-[#3d6b58] ring-2 ring-[#3d6b58]/20"
-          : "border-[#e4dbcd] hover:border-[#c9bda9]",
+          ? "border-[#46613e] ring-2 ring-[#46613e]/20"
+          : "border-[#e6dfd0] hover:border-[#cfc4b0]",
       )}
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0 flex-1 space-y-1.5">
-          <h3 className="text-base font-bold text-[#2c2621]">
+          <h3 className="text-base font-bold text-[#2d2a24]">
             {facility.name}
           </h3>
           <div className="flex flex-wrap items-center gap-1.5">
             {facility.hasVerifiedEmergency ? (
-              <Badge className="border-[#e3b5b0] bg-[#fdf0ee] text-[#8a261f]">
+              <Badge className="border-[#e8bdb7] bg-[#fdf1ef] text-[#84241d]">
                 Acil Servis (Doğrulandı)
               </Badge>
             ) : (
@@ -55,26 +55,26 @@ export function FacilityListCard({
           </div>
         </div>
 
-        <span className="shrink-0 rounded-xl bg-[#f5efe5] px-3 py-1 text-sm font-semibold tabular-nums text-[#3f3730]">
+        <span className="shrink-0 rounded-full border border-[#e6dfd0] bg-[#f8f5ee] px-3 py-1 text-sm font-semibold tabular-nums text-[#3d3930]">
           ~{formatDistanceTr(facility.distanceMeters)}
         </span>
       </div>
 
-      <dl className="space-y-1 text-sm leading-relaxed text-[#5c5249]">
+      <dl className="space-y-1 text-sm leading-relaxed text-[#5c564b]">
         {facility.address ? (
           <div>
-            <dt className="inline font-semibold text-[#2c2621]">Adres: </dt>
+            <dt className="inline font-semibold text-[#2d2a24]">Adres: </dt>
             <dd className="inline">{facility.address}</dd>
           </div>
         ) : null}
 
         {facility.phone ? (
           <div>
-            <dt className="inline font-semibold text-[#2c2621]">Telefon: </dt>
+            <dt className="inline font-semibold text-[#2d2a24]">Telefon: </dt>
             <dd className="inline">
               <a
                 href={`tel:${facility.phone.replace(/[^\d+]/g, "")}`}
-                className="font-semibold text-[#3d6b58] underline-offset-4 hover:underline"
+                className="font-semibold text-[#364f2f] underline-offset-4 hover:underline"
               >
                 {facility.phone}
               </a>
@@ -84,7 +84,7 @@ export function FacilityListCard({
 
         {facility.openingHours ? (
           <div>
-            <dt className="inline font-semibold text-[#2c2621]">
+            <dt className="inline font-semibold text-[#2d2a24]">
               Çalışma saatleri:{" "}
             </dt>
             <dd className="inline">{facility.openingHours}</dd>
@@ -97,7 +97,7 @@ export function FacilityListCard({
           type="button"
           variant="secondary"
           onClick={() => onSelect(facility.id)}
-          className="min-h-[44px] px-4 py-2 text-sm"
+          className="min-h-[42px] px-4 py-2 text-sm"
         >
           Haritada Göster
         </Button>
@@ -106,7 +106,7 @@ export function FacilityListCard({
           href={facility.directionsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[44px] items-center justify-center rounded-2xl bg-[#3d6b58] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#2f5747] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3d6b58]"
+          className="inline-flex min-h-[42px] items-center justify-center rounded-full bg-[#46613e] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#385031] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4c6844]"
         >
           Yol Tarifi Al
         </a>
@@ -116,7 +116,7 @@ export function FacilityListCard({
             type="button"
             variant={isPreferred ? "secondary" : "ghost"}
             onClick={() => onSavePreferred(facility)}
-            className="min-h-[44px] px-3.5 py-2 text-sm text-[#2d5444]"
+            className="min-h-[42px] px-3.5 py-2 text-sm text-[#364f2f]"
           >
             {isPreferred ? "✓ Seçili Merkezim" : preferredActionLabel}
           </Button>

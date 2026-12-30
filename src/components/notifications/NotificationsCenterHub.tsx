@@ -229,7 +229,7 @@ export function NotificationsCenterHub({
                   className={cn(
                     "min-h-[44px] rounded-xl px-4 py-2 text-sm font-semibold transition-colors",
                     filter === "all"
-                      ? "bg-[#687c60] text-white"
+                      ? "bg-[#46613e] text-white"
                       : "bg-[#ede5d8] text-[#403d35] hover:bg-[#e1d6c4]",
                   )}
                 >
@@ -242,7 +242,7 @@ export function NotificationsCenterHub({
                   className={cn(
                     "min-h-[44px] rounded-xl px-4 py-2 text-sm font-semibold transition-colors",
                     filter === "unread"
-                      ? "bg-[#687c60] text-white"
+                      ? "bg-[#46613e] text-white"
                       : "bg-[#ede5d8] text-[#403d35] hover:bg-[#e1d6c4]",
                   )}
                 >
@@ -341,7 +341,7 @@ export function NotificationsCenterHub({
                             onClick={() => {
                               if (!item.is_read) handleMarkSingleRead(item.id);
                             }}
-                            className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#687c60] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#53664c]"
+                            className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#46613e] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#385031]"
                           >
                             {item.type === "call_started"
                               ? "Görüşmeye Katıl"

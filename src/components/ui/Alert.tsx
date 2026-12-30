@@ -12,19 +12,19 @@ interface AlertProps {
 
 const ALERT_STYLES: Record<AlertVariant, { box: string; badge: string }> = {
   info: {
-    box: "border-[#dcd2c3] bg-[#f5efe5] text-[#3a332c]",
+    box: "border-[#e2dacb] bg-[#f8f5ee] text-[#3d3930]",
     badge: "Bilgi",
   },
   success: {
-    box: "border-[#b7d3c4] bg-[#e8f1ec] text-[#214536]",
+    box: "border-[#cfe0c6] bg-[#eef3e8] text-[#293d24]",
     badge: "Başarılı",
   },
   warning: {
-    box: "border-[#e5c8a6] bg-[#fdf5ea] text-[#6d4517]",
+    box: "border-[#e7d3ad] bg-[#faf2df] text-[#5e4016]",
     badge: "Uyarı",
   },
   error: {
-    box: "border-[#e3b5b0] bg-[#fdf0ee] text-[#8a261f]",
+    box: "border-[#e8bdb7] bg-[#fdf1ef] text-[#84241d]",
     badge: "Hata",
   },
 };
@@ -43,7 +43,7 @@ export function Alert({
       role={isAssertive ? "alert" : "status"}
       aria-live={isAssertive ? "assertive" : "polite"}
       className={cn(
-        "rounded-2xl border px-5 py-4 text-base leading-relaxed",
+        "rounded-[18px] border px-5 py-4 text-[15px] leading-relaxed",
         style.box,
         className,
       )}

@@ -6,6 +6,7 @@ import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { FormField } from "@/components/ui/FormField";
 import { Input } from "@/components/ui/Input";
+import { PasswordInput } from "@/components/ui/PasswordInput";
 import { signInAction, type AuthActionState } from "@/lib/auth/actions";
 
 interface LoginFormProps {
@@ -57,10 +58,9 @@ export function LoginForm({ nextPath }: LoginFormProps) {
         required
         error={state.fieldErrors?.password}
       >
-        <Input
+        <PasswordInput
           id="login-password"
           name="password"
-          type="password"
           autoComplete="current-password"
           required
           placeholder="••••••••"
@@ -74,7 +74,7 @@ export function LoginForm({ nextPath }: LoginFormProps) {
       <div className="flex items-center justify-end">
         <Link
           href="/reset-password"
-          className="text-sm font-semibold text-[#4f6148] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#687c60]"
+          className="text-sm font-semibold text-[#364f2f] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4c6844]"
         >
           Parolamı unuttum
         </Link>

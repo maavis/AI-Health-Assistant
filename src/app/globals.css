@@ -1,19 +1,40 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f7f3ea;
-  --foreground: #403d35;
-  --surface-card: #fffdf9;
-  --surface-beige: #ede5d8;
-  --accent-sage: #a3b49a;
-  --accent-olive: #687c60;
-  --accent-olive-dark: #4f6148;
-  --accent-blush: #e8cfc7;
-  --surface-blush: #f6ebe7;
-  --surface-sage: #edf2ea;
-  --border-warm: #dcd2c0;
-  --text-heading: #2e2b25;
-  --text-muted: #645e53;
+  /* Core Warm Cream & Sage Design System Tokens (Home Reference Source of Truth) */
+  --background: #f6f2e8;
+  --foreground: #2d2a24;
+  --surface-sidebar: #faf6ee;
+  --surface-header: #f8f4eb;
+  --surface-card: #fdfbf6;
+  --surface-soft: #f8f5ee;
+  --surface-beige: #efe9dc;
+  --surface-sage: #eef3e8;
+  --surface-sage-strong: #dce5d3;
+  --surface-blush: #faeae2;
+  --surface-sand: #f6edd9;
+
+  --accent-primary: #46613e;
+  --accent-primary-hover: #385031;
+  --accent-focus: #4c6844;
+  --accent-sage: #537249;
+  --accent-olive: #4f7e49;
+  --accent-olive-dark: #364f2f;
+  --accent-blush: #ecd1c4;
+  --accent-danger: #b8372c;
+  --accent-danger-dark: #a82f25;
+
+  --border-warm: #e6dfd0;
+  --border-control: #dfd6c5;
+  --border-sage: #d8e1cd;
+
+  --text-heading: #2d2a24;
+  --text-brand: #364f2f;
+  --text-body: #464137;
+  --text-muted: #5c564b;
+
+  --radius-card: 22px;
+  --shadow-card: 0 2px 10px rgba(62, 56, 44, 0.035);
 }
 
 @theme inline {
@@ -45,7 +66,7 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  line-height: 1.62;
+  line-height: 1.6;
 }
 
 .font-heading {
@@ -75,7 +96,7 @@ body {
 
   body {
     background: #ffffff !important;
-    color: #2e2b25 !important;
+    color: #2d2a24 !important;
     font-size: 11pt;
     line-height: 1.45;
   }
@@ -84,7 +105,7 @@ body {
     border: none !important;
     box-shadow: none !important;
     background: #ffffff !important;
-    color: #2e2b25 !important;
+    color: #2d2a24 !important;
     padding: 0 !important;
     margin: 0 !important;
   }

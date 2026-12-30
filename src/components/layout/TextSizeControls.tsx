@@ -104,7 +104,7 @@ export function TextSizeControls({
               isActive
                 ? isPill
                   ? "bg-[#4d6944] text-white shadow-xs"
-                  : "bg-[#3d6b58] text-white shadow-2xs"
+                  : "bg-[#46613e] text-white shadow-2xs"
                 : "text-[#3d3930] hover:bg-[#ebe3d4]",
             )}
           >
