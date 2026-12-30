@@ -3,12 +3,13 @@ import { Lora, Source_Sans_3 } from "next/font/google";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { RootChrome } from "@/components/layout/RootChrome";
 import { appConfig } from "@/lib/config";
 import "./globals.css";
 
 const lora = Lora({
   subsets: ["latin", "latin-ext"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-lora",
   display: "swap",
@@ -62,11 +63,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
         >
           Ana içeriğe atla
         </a>
-        <Header />
-        <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+        <RootChrome header={<Header />} footer={<Footer />}>
           {children}
-        </main>
-        <Footer />
+        </RootChrome>
       </body>
     </html>
   );

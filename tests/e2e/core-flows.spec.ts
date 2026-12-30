@@ -174,7 +174,7 @@ test.describe("Core Public, Security, A11y & Facilities Flows", () => {
     await expect(
       page.getByRole("heading", {
         level: 1,
-        name: /bugün kendinizi nasıl hissediyorsunuz/i,
+        name: /Şifayı Kaptım/i,
       }),
     ).toBeVisible();
 

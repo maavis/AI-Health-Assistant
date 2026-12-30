@@ -43,7 +43,13 @@ function applySizeToDocument(size: TextSizeOption): void {
   }
 }
 
-export function TextSizeControls() {
+interface TextSizeControlsProps {
+  readonly variant?: "default" | "pill";
+}
+
+export function TextSizeControls({
+  variant = "default",
+}: TextSizeControlsProps) {
   const [size, setSize] = useState<TextSizeOption>("normal");
 
   useEffect(() => {
@@ -67,11 +73,18 @@ export function TextSizeControls() {
     }
   };
 
+  const isPill = variant === "pill";
+
   return (
     <div
       role="group"
       aria-label="Yazı boyutu ayarı"
-      className="inline-flex items-center rounded-xl border border-[#dfd5c5] bg-[#f6f1e8] p-0.5"
+      className={cn(
+        "inline-flex items-center border",
+        isPill
+          ? "gap-0.5 rounded-full border-[#dfd6c5] bg-[#f8f4eb] p-1 shadow-[0_1px_2px_rgba(45,42,36,0.04)]"
+          : "rounded-xl border-[#dfd5c5] bg-[#f6f1e8] p-0.5",
+      )}
     >
       {OPTIONS.map((option) => {
         const isActive = size === option.id;
@@ -84,10 +97,15 @@ export function TextSizeControls() {
             aria-label={option.ariaLabel}
             title={option.ariaLabel}
             className={cn(
-              "inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-lg px-2 text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3d6b58]",
+              "inline-flex items-center justify-center font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4c6844]",
+              isPill
+                ? "min-h-[34px] min-w-[38px] rounded-full px-3 text-xs sm:text-[13px]"
+                : "min-h-[38px] min-w-[38px] rounded-lg px-2 text-xs font-bold",
               isActive
-                ? "bg-[#3d6b58] text-white shadow-2xs"
-                : "text-[#4a423b] hover:bg-[#eae2d4]",
+                ? isPill
+                  ? "bg-[#4d6944] text-white shadow-xs"
+                  : "bg-[#3d6b58] text-white shadow-2xs"
+                : "text-[#3d3930] hover:bg-[#ebe3d4]",
             )}
           >
             {option.label}

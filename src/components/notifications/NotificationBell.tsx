@@ -14,6 +14,7 @@ interface NotificationBellProps {
   readonly isAuthenticated: boolean;
   readonly initialUnreadCount: number;
   readonly initialNotifications: readonly NotificationRow[];
+  readonly variant?: "default" | "minimal";
 }
 
 function formatShortTime(iso: string): string {
@@ -40,6 +41,7 @@ export function NotificationBell({
   isAuthenticated,
   initialUnreadCount,
   initialNotifications,
+  variant = "default",
 }: NotificationBellProps) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -118,8 +120,14 @@ export function NotificationBell({
         aria-haspopup="dialog"
         aria-label={ariaLabel}
         className={cn(
-          "relative inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#d6cbb7] bg-[#fffdf9] px-2.5 text-[#403d35] transition-colors hover:bg-[#ede5d8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#687c60]",
-          open && "border-[#687c60] bg-[#edf2ea]",
+          "relative inline-flex min-h-[42px] min-w-[42px] items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4c6844]",
+          variant === "minimal"
+            ? "rounded-full text-[#37332b] hover:bg-[#ebe4d6]"
+            : "min-h-[44px] min-w-[44px] rounded-xl border border-[#d6cbb7] bg-[#fffdf9] px-2.5 text-[#403d35] hover:bg-[#ede5d8]",
+          open &&
+            (variant === "minimal"
+              ? "bg-[#e5ecde] text-[#2e3b29]"
+              : "border-[#687c60] bg-[#edf2ea]"),
         )}
       >
         <svg
@@ -128,7 +136,7 @@ export function NotificationBell({
           fill="none"
           stroke="currentColor"
           strokeWidth="1.9"
-          className="h-5 w-5"
+          className={variant === "minimal" ? "h-[22px] w-[22px]" : "h-5 w-5"}
         >
           <path
             d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2c0 .5-.2 1-.6 1.4L4 17h5m6 0a3 3 0 1 1-6 0"
@@ -139,7 +147,12 @@ export function NotificationBell({
         {unreadCount > 0 ? (
           <span
             aria-hidden="true"
-            className="absolute -top-1 -right-1 flex min-h-[20px] min-w-[20px] items-center justify-center rounded-full bg-[#9c2b23] px-1 text-[11px] font-bold text-white shadow-xs"
+            className={cn(
+              "absolute flex items-center justify-center rounded-full bg-[#c0392b] px-1 text-[11px] font-bold text-white shadow-xs",
+              variant === "minimal"
+                ? "top-0.5 right-0.5 min-h-[19px] min-w-[19px]"
+                : "-top-1 -right-1 min-h-[20px] min-w-[20px]",
+            )}
           >
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
